@@ -4,9 +4,8 @@
 // A skidpad run in metres. --d is how far the car has driven, everything else follows from it.
 
 $start: 22; // metres from the start of the path to the crossing
-$laps: 2 * 2 * math.$pi * (9.4 + 8.9); // two laps on each side, the timed one is tighter
+$laps: 2 * 2 * math.$pi * 9.125; // one on each side
 $end: $start + $laps;
-$steer: 9.6deg; // atan(wheelbase / radius) = atan(1.55 / 9.125)
 
 @property --d {
   syntax: "<number>";
@@ -122,16 +121,22 @@ main {
     opacity: 1;
   }
 
-  // Front wheels: right for two laps, left for two, straight at both ends.
-  .steer {
-    transform-box: fill-box;
-    transform-origin: center;
-    rotate: calc(
-      #{$steer} *
-        (
-          clamp(0, (var(--d) - #{$start - 1.5}) / 1.5, 1) - 2 * clamp(0, (var(--d) - #{$start + $laps * 0.5 - 0.75}) / 1.5, 1) + clamp(0, (var(--d) - #{$end}) / 1.5, 1)
-        )
-    );
+  // Front wheels: right on the first circle, left on the second, straight at both ends. Three drawings that
+  // fade into each other, because Firefox misplaces anything that is turned inside the car while it moves.
+  --steer: calc(
+    clamp(0, (var(--d) - #{$start - 1.5}) / 1.5, 1) - 2 * clamp(0, (var(--d) - #{$start + $laps * 0.5 - 0.75}) / 1.5, 1) + clamp(0, (var(--d) - #{$end}) / 1.5, 1)
+  );
+
+  .left {
+    opacity: calc(-1 * var(--steer));
+  }
+
+  .straight {
+    opacity: calc(1 - max(var(--steer), -1 * var(--steer)));
+  }
+
+  .right {
+    opacity: var(--steer);
   }
 }
 
@@ -175,7 +180,7 @@ main {
   }
 
   .skidpad {
-    height: 480svh;
+    height: 280svh;
     view-timeline: --fs 50%, --run;
 
     .stage {
