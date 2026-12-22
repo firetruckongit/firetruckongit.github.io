@@ -8,7 +8,7 @@ npm run dev     # rebuilds css/ while you edit scss/
 npm run build   # the same once, compressed
 ```
 
-GitHub Pages serves the files as they are, so run the build and commit `css/main.css` together with the SCSS.
+GitHub Pages serves the files as they are, so run the build and commit `css/` together with the SCSS.
 
 ## Where things are
 
@@ -16,6 +16,7 @@ GitHub Pages serves the files as they are, so run the build and commit `css/main
 |---|---|
 | `index.html` | All the text. College projects wait in a comment, ready to fill in. |
 | `scss/_tokens.scss` | Colours, screen shapes, and when the page moves at all |
+| `scss/_fonts.scss` | The two font files |
 | `scss/_base.scss` | Type and navigation |
 | `scss/_pencil.scss` | The pencil, its line and its handwriting |
 | `scss/_dawn.scss` | The name, the line under it, about me |
@@ -24,7 +25,8 @@ GitHub Pages serves the files as they are, so run the build and commit `css/main
 | `scss/_projects.scss` | College projects |
 | `scss/_skidpad.scss` | Formula Student |
 | `scss/_history.scss` | Commit messages and the signature |
-| `archive/` | The old versions |
+| `archive/` | The old site as it was in 2019, 2020 and 2024 |
+| `scss/archive.scss` | The ruler with the years on those pages |
 
 ## Good to know
 

@@ -1,0 +1,17 @@
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("../fonts/hubot-sans-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("../fonts/hubot-sans-latin-ext.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA;
+}

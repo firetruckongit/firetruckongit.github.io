@@ -1,14 +1,19 @@
-# Archive
+# The old site
 
-Old versions of this site, kept working.
+My site before the current one, at its three big releases. The ruler at the bottom of every page switches between the years.
 
-| Folder | What it is | Original commit |
+| | Commit | |
 |---|---|---|
-| `2024/` | The last full version. Same site as the high school final project (v1.0, 26 May 2020, commit `6e8fc10`) after a light facelift. | `dc93681` |
-| `2025/` | The "Page under construction" page that replaced it. | `80ea97a` |
+| `2019/` | `506e150`, 16 June 2019, "fix on firefox" | The first complete version: "A place for enthusiasts." |
+| `2020/` | `6e8fc10`, 26 May 2020, "v1.0 is out without bugs(i hope)" | My high school final project, with Unreal Engine |
+| `2024/` | `dc93681`, 24 April 2024, "New facelift 2024" | The last one |
+
+`media/` holds the pictures they share. The ruler is `../scss/archive.scss`.
 
 ## What differs from the originals
 
-- Pictures and videos made by other people are replaced with my own renders or left out. The Unreal Engine page went with them, it was already switched off in 2024.
-- Renders are JPEGs without the watermark. They used to be 6 to 16 MB each.
-- Footers and meta tags are shorter. Every page links back to the current site and asks search engines to skip it.
+- Nothing redirects to "Page under construction" any more.
+- Two videos made by other people are gone. A render of mine stands in for the mountains, and a picture from the same page for the Unreal Engine trailer.
+- Pictures are smaller files. My renders have a small signature in the corner instead of the watermark across the middle.
+- 2019 had no phone layout, so phones show it the way it looked on a computer.
+- Footers are shorter, and search engines are asked to skip these pages.

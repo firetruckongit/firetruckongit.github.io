@@ -1,0 +1,116 @@
+@use "fonts";
+@use "tokens" as *;
+
+// The ruler at the bottom of the old site, one tick a month. It is the only new thing on those pages.
+
+$from: 2019;
+$years: 8;
+$height: 68px;
+
+.years {
+  position: fixed;
+  z-index: 10000;
+  inset: auto 0 0;
+  height: $height;
+  color: $ground;
+  font: 500 15px/20px "Hubot Sans", system-ui, sans-serif;
+  text-shadow: none;
+  background:
+    repeating-linear-gradient(90deg, $ground 0 1.5px, #0000 1.5px calc(100% / #{$years})) 0 0 / 100% 14px no-repeat,
+    repeating-linear-gradient(90deg, $ground 0 1px, #0000 1px calc(100% / #{$years * 12})) 0 0 / 100% 7px no-repeat,
+    $paper;
+  view-transition-name: years;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ground;
+      outline-offset: -2px;
+    }
+  }
+
+  // The years stand where they belong on the scale.
+  > a {
+    position: absolute;
+    top: 0;
+    left: calc((var(--at) - #{$from}) / #{$years} * 100%);
+    padding: 16px 4px 4px;
+    translate: -50%;
+    font-weight: 600;
+
+    &[aria-current] {
+      font-weight: 800;
+
+      // The pencil mark: this is the one you are looking at.
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: calc(50% - 2px);
+        width: 4px;
+        height: 16px;
+        background: $pencil;
+      }
+    }
+  }
+
+  > b,
+  > span {
+    position: absolute;
+    bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  > b {
+    left: 16px;
+  }
+
+  > span {
+    right: 16px;
+
+    a {
+      margin-left: 12px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// The code that types itself on the 2019 page used to push the page sideways.
+html {
+  overflow-x: clip;
+}
+
+// The last lines of the page and the arrows at the bottom of the first screen stay above the ruler.
+body::after {
+  content: "";
+  display: block;
+  height: $height;
+}
+
+.arrow:has(span),
+.arrow-container {
+  translate: 0 -#{$height};
+}
+
+// 2019 had no phone layout, so phones get it as it looked on a computer. Only the ruler stays readable.
+@media (orientation: portrait) and (max-device-width: 500px) and (min-width: 1000px) {
+  .years,
+  body::after {
+    zoom: 3.4;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
