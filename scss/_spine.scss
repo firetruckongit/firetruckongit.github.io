@@ -1,0 +1,197 @@
+@use "tokens" as *;
+
+// The line down the left side, with the projects on its right. At the end of the page it turns into the
+// first letter of the last words, so its place depends on how wide those are (--word).
+
+body {
+  --unit: min(64vw / var(--word, 280), 0.45svh);
+  --spine: calc(50vw - (0.5 * var(--word, 280) - 19.65) * var(--unit)); // the words end up in the middle
+  --column: calc(var(--spine) + var(--quill) + 1rem); // the text starts where the pencil ends
+
+  @include tall {
+    --unit: calc((100vw - 3.75rem) / (var(--word, 280) - 19.65));
+    --spine: 2.75rem;
+    --column: 4.5rem;
+  }
+}
+
+.spine {
+  position: relative;
+  padding-bottom: 50svh;
+}
+
+// Down past the projects and over to the middle, where the car takes over.
+.thread-work {
+  --bend: calc(50svh + var(--gap));
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--gap)) var(--spine);
+
+  .line {
+    inset: 0 auto var(--bend) 0;
+  }
+
+  .bend {
+    bottom: 0;
+    left: 0;
+  }
+}
+
+// From the middle back to the left, and on to the end of the page.
+.thread-site {
+  --bend: calc(var(--gap) + 45svh);
+  position: absolute;
+  inset: calc(-1 * var(--gap)) 0 -50svh var(--spine);
+
+  .line {
+    top: var(--bend);
+    left: 0;
+  }
+
+  .bend {
+    top: 0;
+    left: 0;
+  }
+}
+
+.thread-work,
+.thread-site {
+  .bend {
+    width: calc(50vw - var(--spine));
+    height: var(--bend);
+  }
+
+  .quill {
+    left: 0;
+  }
+}
+
+// A project: a big picture and a few words under it.
+.piece {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 1.75rem clamp(1.25rem, 3vw, 3rem);
+  padding: 16svh var(--gutter) 14svh var(--column);
+
+  figure {
+    grid-column: 1 / -1;
+  }
+
+  > div:last-child {
+    max-width: 32rem;
+    color: $muted;
+  }
+
+  @media (max-width: 60rem) {
+    display: block;
+
+    h2 {
+      margin: 1.5rem 0 0.75rem;
+    }
+  }
+}
+
+.site {
+  position: relative;
+  padding-top: 55svh;
+}
+
+.more {
+  margin-top: 0.75rem;
+  color: $paper;
+  font-weight: 500;
+}
+
+// Two screens of one website, the phone in front.
+.screens {
+  padding: 0 8% 5% 0;
+
+  img + img {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 19%;
+    box-shadow: 0 0 0 0.4vw #111;
+  }
+}
+
+// The old site, one screen of it. The rest of its page goes by while you scroll.
+.old img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+@include moves {
+  .thread-work,
+  .thread-site {
+    timeline-scope: --bend;
+
+    .bend {
+      view-timeline: --bend 50%;
+    }
+  }
+
+  .thread-work .quill {
+    --out-by: calc(50vw - var(--spine));
+    @include scrub(quill-out, --bend, cover);
+
+    img {
+      animation: put-down linear backwards, lift linear forwards;
+      animation-timeline: --work, --bend;
+      animation-range: cover 0% cover 2%, cover 92% cover 100%;
+    }
+  }
+
+  .thread-work {
+    timeline-scope: --bend;
+    view-timeline: --work 50%;
+  }
+
+  .thread-site .quill {
+    --in-by: calc(var(--spine) - 50vw);
+    left: 50vw;
+    animation: quill-in linear both, vanish linear forwards;
+    animation-timeline: --bend, --end;
+    animation-range: cover, contain 0% contain 0.5%;
+  }
+
+  // No room for the pencil on the right of the line, so it leans to the left, and stands up again to write.
+  @include tall {
+    .thread-work .quill {
+      animation: quill-out linear both, lean linear both;
+      animation-timeline: --bend;
+      animation-range: cover, cover 0% cover 60%;
+      animation-direction: normal, reverse;
+    }
+
+    .thread-site .quill {
+      animation: quill-in linear both, lean linear both, upright linear forwards, vanish linear forwards;
+      animation-timeline: --bend, --bend, --end, --end;
+      animation-range: cover, cover 40% cover 100%, entry 55% entry 98%, contain 0% contain 0.5%;
+    }
+  }
+
+  .old img {
+    animation: look-down linear both;
+    animation-timeline: view();
+    animation-range: cover 45% exit 40%;
+  }
+}
+
+@keyframes look-down {
+  to {
+    object-position: 0 100%;
+  }
+}
+
+@keyframes lean {
+  to {
+    rotate: -73deg;
+  }
+}
+
+@keyframes upright {
+  to {
+    rotate: 0deg;
+  }
+}

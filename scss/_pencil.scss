@@ -12,8 +12,6 @@
 }
 
 .hand path,
-.label path,
-.ring,
 .bend,
 .trace {
   fill: none;
@@ -22,12 +20,17 @@
   stroke-linejoin: round;
 }
 
+// --unit is one unit of the drawing on the screen, --width how many of them it is wide.
 .hand {
+  --pen: tan(atan2(var(--quill), 275 * var(--unit))); // the pencil and its line stay the same, whatever the size of the letters
+  position: absolute;
+  width: calc(var(--width) * var(--unit));
+  max-width: none;
   overflow: visible;
 
   // --t goes from 0 to 1. A stroke starts at --a and takes --d of it, the nib is always at --t.
   path {
-    stroke-width: 5.5;
+    stroke-width: calc(5.5px * var(--pen));
     stroke-dasharray: 1 1.1;
     stroke-dashoffset: calc(1.05px * (1 - clamp(0, (var(--t) - var(--a)) / var(--d), 1)));
   }
@@ -35,6 +38,7 @@
   .nib {
     offset-distance: calc(var(--t) * 100%);
     offset-rotate: 0deg;
+    transform: scale(var(--pen));
   }
 }
 

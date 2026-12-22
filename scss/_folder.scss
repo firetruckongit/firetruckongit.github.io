@@ -15,14 +15,18 @@
   gap: clamp(3rem, 7vw, 7rem) clamp(1.25rem, 3vw, 3rem);
   padding: 22svh var(--gutter) 18svh;
 
-  h2 {
+  .folder-head {
     grid-column: 1 / span 4;
     align-self: end;
     margin-bottom: 2.25rem; // sits on the bottom edge of the first picture
+
+    p {
+      margin-top: 1rem;
+    }
   }
 }
 
-.sheet {
+.folder .sheet {
   // First column and width of each picture.
   $spots: 5 8, 1 4, 5 8, 1 7, 8 5, 3 8;
 
@@ -32,6 +36,13 @@
     }
   }
 
+  &:nth-of-type(3),
+  &:nth-of-type(5) {
+    align-self: end;
+  }
+}
+
+.sheet {
   img {
     width: 100%;
   }
@@ -47,26 +58,21 @@
     color: $paper;
     font-weight: 500;
   }
-
-  &:nth-of-type(3),
-  &:nth-of-type(5) {
-    align-self: end;
-  }
 }
 
 @media (max-width: 45rem) {
   .folder {
-    h2 {
+    .folder-head {
       grid-column: 1 / -1;
       margin-bottom: 0;
     }
 
-    .sheet {
+    .sheet:nth-of-type(odd) {
       grid-column: 1 / -1;
+    }
 
-      &:nth-of-type(even) {
-        grid-column: 3 / -1;
-      }
+    .sheet:nth-of-type(even) {
+      grid-column: 3 / -1;
     }
   }
 }
@@ -93,7 +99,7 @@
 
     &::before {
       @include outlined;
-      aspect-ratio: 16 / 9;
+      aspect-ratio: var(--ratio, 16 / 9);
     }
   }
 }

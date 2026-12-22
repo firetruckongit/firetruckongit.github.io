@@ -1,0 +1,197 @@
+@use "tokens" as *;
+
+// Charts, in plain HTML and SVG. Grey is before, the pencil is after.
+
+// A table with a bar in the last cell of every row, as long as its number (--v of --max).
+.bars,
+.limit {
+  --label: 8.5rem;
+  --number: 6.5rem; // room for it after the longest bar
+
+  @media (max-width: 40rem) {
+    --label: 6.25rem;
+    --number: 5.5rem;
+  }
+}
+
+.bars {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+
+  caption {
+    margin-bottom: 1.5rem;
+    color: $muted;
+    text-align: left;
+  }
+
+  tbody {
+    display: grid;
+    gap: 2px;
+
+    & + tbody {
+      margin-top: 1.75rem;
+    }
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+    align-items: center;
+  }
+
+  th[scope="rowgroup"] {
+    grid-column: 1 / -1;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+  }
+
+  th[scope="row"] {
+    color: $muted;
+    font-weight: 400;
+  }
+
+  td {
+    --length: calc(var(--v) / var(--max));
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    &::before {
+      content: "";
+      flex: none;
+      width: calc(var(--length) * (100% - var(--number)));
+      height: 1.25rem;
+      background: #787d7a;
+      transform-origin: 0 50%;
+    }
+  }
+
+  .after td::before {
+    background: repeating-linear-gradient(122deg, $pencil 0 2px, #0000 3px 7px), rgb(47 179 71 / 0.25);
+  }
+}
+
+// A line that has to be stayed under, across all the rows.
+.limit {
+  position: relative;
+  margin-top: 1.5rem;
+  padding-bottom: 2rem;
+
+  &::after {
+    content: attr(data-limit);
+    position: absolute;
+    inset: 0 auto 0 calc(var(--label) + var(--limit) / var(--max) * (100% - var(--label) - var(--number)));
+    display: flex;
+    align-items: flex-end;
+    padding-left: 0.5rem;
+    border-left: 1.5px dashed $muted;
+    color: $muted;
+    font-size: 0.875rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+// Line charts. The drawings are in the units of the data (or hundredths of them), only the lines have to stay thin.
+.plot {
+  position: relative;
+  height: clamp(14rem, 44svh, 26rem);
+  color: $muted;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+
+  margin-bottom: 2rem;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  // A label at --x and --y percent of the drawing.
+  span {
+    position: absolute;
+    left: calc(var(--x) * 1%);
+    bottom: calc(var(--y) * 1%);
+    color: $paper;
+    line-height: 1.4;
+    white-space: nowrap;
+    translate: -50%;
+  }
+
+  .axis {
+    bottom: auto;
+    top: calc(100% + 0.5rem);
+    color: $muted;
+  }
+
+  .at-end {
+    color: $muted;
+    translate: -100%;
+  }
+
+  span[style*="--x:0"] {
+    translate: 0;
+  }
+
+  .axis[style*="--x:100"] {
+    translate: -100%;
+  }
+
+  path,
+  line {
+    fill: none;
+    stroke: #4a4d4b;
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .data {
+    stroke: $pencil;
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .other {
+    stroke: $paper;
+  }
+
+  .mark {
+    stroke: $muted;
+    stroke-width: 1.5px;
+    stroke-dasharray: 6 4;
+  }
+}
+
+@include moves {
+  .bars td::before {
+    @include scrub(grow, view(), entry 40% cover 38%);
+  }
+
+  .plot .data {
+    @include scrub(plot, view(), entry 25% cover 34%);
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+// Measured on the whole drawing, so lines above each other reach the same second together.
+@keyframes plot {
+  from {
+    clip-path: inset(-10% 100% -10% 0) view-box;
+  }
+
+  to {
+    clip-path: inset(-10% 0) view-box;
+  }
+}

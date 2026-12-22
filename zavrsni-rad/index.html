@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Završni rad – Dino</title>
+  <meta name="description" content="Simulacija punionice za električne automobile koja sama dijeli snagu. MATLAB Simulink i Siemens PLC, TVZ 2025.">
+  <link rel="alternate" hreflang="hr" href="https://firetruckongit.github.io/zavrsni-rad/">
+  <link rel="alternate" hreflang="en" href="https://firetruckongit.github.io/en/thesis/">
+  <link rel="alternate" hreflang="x-default" href="https://firetruckongit.github.io/en/thesis/">
+  <meta name="theme-color" content="#222222">
+  <meta property="og:title" content="Završni rad – Dino">
+  <meta property="og:description" content="Simulacija punionice za električne automobile koja sama dijeli snagu. MATLAB Simulink i Siemens PLC, TVZ 2025.">
+  <meta property="og:url" content="https://firetruckongit.github.io/zavrsni-rad/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://firetruckongit.github.io/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/hubot-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/hubot-sans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<!-- Izbornik. Novi projekt dodaj u popis ispod, na svakoj stranici. -->
+<nav class="nav" aria-label="Glavni izbornik">
+  <a class="home" href="../">Dino</a>
+  <button type="button" popovertarget="projekti">Projekti</button>
+  <span class="lang"><a href="../zavrsni-rad/" lang="hr" hreflang="hr" title="Hrvatski" aria-current="true">HR</a> <a href="../en/thesis/" lang="en" hreflang="en" title="English">EN</a></span>
+</nav>
+<div class="menu" id="projekti" popover>
+  <ul>
+    <li><a href="../zvucne-novosti/"><img style="--shot:shot-zn" src="../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Stranica za Hi-Fi trgovinu, 2026.</span></a></li>
+    <li><a href="../zavrsni-rad/" aria-current="page"><img style="--shot:shot-thesis" src="../img/menu-thesis.avif" width="480" height="270" alt="" loading="lazy"><b>Završni rad</b> <span>Pametna punionica, 2025.</span></a></li>
+    <li><a href="../blender/"><img style="--shot:shot-blender" src="../img/menu-blender.avif" width="480" height="270" alt="" loading="lazy"><b>Blender</b> <span>Renderi, od 2017.</span></a></li>
+    <li><a href="../archive/2024/"><img style="--shot:shot-old" src="../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>Stara stranica</b> <span>2019. – 2024.</span></a></li>
+  </ul>
+</div>
+
+<main>
+
+  <header class="title">
+    <h1>Završni rad
+      <svg class="hand" style="--em:6.28" viewBox="0 0 1000 40" aria-hidden="true">
+        <path pathLength="1" style="--a:0;--d:1" d="M4 23C160 5 330 33 520 17S850 9 992 21"/>
+        <image class="nib" href="../img/pencil.avif" width="275" height="360" x="-24.668" y="-335.329" style="offset-path:path('M4 23C160 5 330 33 520 17S850 9 992 21')"/>
+      </svg>
+    </h1>
+    <p class="lead">Punionica za električne automobile koja sama dijeli snagu. Četiri auta pune se iz istog ormara, a PLC odlučuje koliko tko dobiva.</p>
+    <dl>
+      <div><dt>Kada</dt><dd>ožujak – srpanj 2025.</dd></div>
+      <div><dt>Gdje</dt><dd>TVZ, preddiplomski studij elektrotehnike</dd></div>
+      <div><dt>Alati</dt><dd>MATLAB Simulink, Simscape, Siemens TIA Portal, PLCSIM Advanced, EPLAN</dd></div>
+    </dl>
+  </header>
+
+  <section class="part">
+    <figure class="sheet wide" style="--ratio:1.946">
+      <a href="../img/thesis-model.avif"><img style="--shot:shot-thesis" src="../img/thesis-model.avif" width="3200" height="1644" alt="Cijeli model u Simulinku: lijevo simulirani PLC, u sredini četiri modula od 60 kW i 28 sklopki, desno četiri priključka i baterije."></a>
+      <figcaption>Cijeli model. Lijevo je PLC, u sredini moduli i sklopke, desno automobili. Klikni za punu veličinu.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Problem</h2>
+      <p>Automobil punu snagu prima samo dok mu je baterija prazna. Volkswagen ID.3 na 70&nbsp;% prima tek pola.</p>
+      <p>Ostatak skupog brzog punjača tada stoji, iako auto na susjednom mjestu možda čeka baš tu snagu.</p>
+    </div>
+    <figure>
+      <div class="plot">
+        <svg viewBox="0 0 100 120" preserveAspectRatio="none" role="img" aria-label="Snaga punjenja ID.3: oko 104 kilovata do 30 posto, 80 na 40 posto, 53 na 70 posto i 23 na kraju. Od 65 posto dovoljan je jedan modul od 60 kilovata.">
+          <g transform="matrix(1 0 0 -1 0 120)">
+            <path d="M0 0H100M0 120H100"/>
+            <path class="mark" d="M0 60H100"/>
+            <path class="data" d="M2 100.7L8 102.7L10 103.8L30 104.2L35 98.3L37 89.9L39 85.8L40 79.5L54 74.2L57 70.1L62 64.0L66 57.7L70 53.5L73 51.5L83 49.7L86 36.3L90 30.9L92 27.3L99 22.8L100 0.0"/>
+          </g>
+        </svg>
+        <span style="--x:31;--y:89">104 kW</span>
+        <span style="--x:71;--y:31">53 kW</span>
+        <span class="at-end" style="--x:100;--y:52">jedan modul, 60 kW</span>
+        <span class="axis" style="--x:0">0&nbsp;%</span><span class="axis" style="--x:50">50&nbsp;%</span><span class="axis" style="--x:100">100&nbsp;%</span>
+      </div>
+      <figcaption>Koliko snage ID.3 prima dok se puni, iz modela baterije u radu.</figcaption>
+    </figure>
+  </section>
+
+  <section class="thesis" aria-labelledby="sharing-title">
+    <div class="stage">
+      <h2 id="sharing-title">Rješenje: četiri modula, a PLC ih stalno preslaguje</h2>
+      <ol class="beats">
+        <li>Dva auta i četiri modula od 60&nbsp;kW. Svaki auto uzme dva.</li>
+        <li>Dođe treći. PLC mu vrati njegov modul, pa Audi dobiva manje.</li>
+        <li>ID.3 je na 65&nbsp;% i treba sve manje. Višak odlazi Audiju.</li>
+        <li>Na 80&nbsp;% punjenje stane i mjesto je slobodno za sljedećeg.</li>
+      </ol>
+          <div class="station" aria-hidden="true">
+            <span class="module">60 kW</span><span class="module">60 kW</span><span class="module">60 kW</span><span class="module">60 kW</span>
+            <svg class="bend cable-1-1" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0V100"/></svg>
+            <svg class="bend cable-3-1" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
+            <svg class="bend cable-2-2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0V100"/></svg>
+            <svg class="bend cable-4-2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
+            <svg class="bend cable-3-2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
+            <svg class="bend cable-4-4" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0V100"/></svg>
+            <div class="port port-1"><i></i><b></b><span></span>VW ID.3</div>
+            <div class="port port-2"><i></i><b></b><span></span>Audi Q6</div>
+            <div class="port port-3"><i></i>slobodno</div>
+            <div class="port port-4"><i></i><b></b><span></span>Renault Zoe</div>
+          </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Pogledaj kako radi</h2>
+      <p>Cijela simulacija uživo: četiri zaslona punjača, PLC i Simulink rade zajedno.</p>
+    </div>
+    <!-- YouTube se učita tek na klik. -->
+    <details class="film">
+      <summary><img src="../img/thesis-video.avif" width="1280" height="720" alt="Četiri zaslona punjača. Dva pune: jedan daje 81,1, a drugi 120 kilovata." loading="lazy"><span>Pusti video, 13&nbsp;min</span></summary>
+      <iframe src="https://www.youtube-nocookie.com/embed/GLd8O2XFY9M?autoplay=1&amp;rel=0" title="Simulacija rada punjača za električno vozilo s dinamičkom alokacijom snage punjenja" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </details>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Upravljanje</h2>
+      <p>Logika je na simuliranom Siemens PLC-u <span class="nowrap">S7-1500</span>, napisana u SCL-u i LAD-u. Svaki priključak ima prednost na svom modulu, a slobodne posuđuje drugima.</p>
+      <p>Strujni krug i baterije su u Simulinku. Dva programa cijelo vrijeme razmjenjuju napon, struju i stanje sklopki.</p>
+    </div>
+    <figure>
+<pre tabindex="0"><code>IF #PORT1.Wanted_WATTS &lt;= #"60kW" THEN
+	#DC1_STATE := #Single;
+ELSIF #PORT1.Wanted_WATTS &gt; #"60kW"
+	AND (#DC2_STATE = #Off OR #DC3_STATE = #Off OR #DC4_STATE = #Off)
+	AND #DC1_STATE &lt;&gt; #Zauzet THEN
+	#DC1_STATE := #Multi_120kW;
+	IF #DC2_STATE = #Off AND #MedusklopkaDC1_2 = FALSE THEN
+		#DC2_STATE := #Zauzet;
+		#MedusklopkaDC1_2 := TRUE;</code></pre>
+      <figcaption>Djelić pravog koda: priključak 1 treba više od 60&nbsp;kW pa posuđuje modul.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Zaslon</h2>
+      <p>Vozač na punjaču vidi napunjenost, snagu i napon, na hrvatskom ili engleskom.</p>
+      <p>Na 80&nbsp;% punjenje stane samo. Zadnjih 20&nbsp;% kod ID.3 traje 25 minuta, a sve prije toga 33, pa se isplati pustiti sljedećeg. Tko ipak želi do kraja, pritisne gumb.</p>
+    </div>
+    <div class="facing">
+      <img src="../img/thesis-screen-1.avif" width="800" height="480" alt="Zaslon tijekom punjenja: 11 posto, 116,6 kilovata, gumb Prekini punjenje." loading="lazy">
+      <img src="../img/thesis-screen-2.avif" width="800" height="480" alt="Zaslon na 80 posto: snaga je nula, gumb nudi nastavak iznad 80 posto." loading="lazy">
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Rezultat</h2>
+      <p>Drugi modul Audiju skrati punjenje za 43 minute, a ID.3 za samo 8. Zato ga ne treba držati uz jedno mjesto, nego dati onome kome vrijedi.</p>
+    </div>
+    <table class="bars" style="--max:140">
+      <caption>Od 2 do 100&nbsp;%</caption>
+      <tbody>
+        <tr><th scope="rowgroup">Audi Q6 E-tron</th></tr>
+        <tr><th scope="row">jedan modul</th><td style="--v:140">2 h 20 min</td></tr>
+        <tr class="after"><th scope="row">dva modula</th><td style="--v:97">1 h 37 min</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup">Volkswagen ID.3</th></tr>
+        <tr><th scope="row">jedan modul</th><td style="--v:68">1 h 8 min</td></tr>
+        <tr class="after"><th scope="row">dva modula</th><td style="--v:60">1 h</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Što bih dalje</h2>
+      <p>Precizniji BMS, regulator u modulima da struja ne skače naglo i više od četiri modula.</p>
+      <!-- Kad odlučiš koji mail, makni oznake komentara i upiši ga.
+      <p>Želiš pročitati cijeli rad? <a href="mailto:">Javi mi se</a>.</p> -->
+    </div>
+  </section>
+
+  <a class="next" href="../blender/"><span>Sljedeće</span> <b>Blender</b></a>
+
+</main>
+
+</body>
+</html>

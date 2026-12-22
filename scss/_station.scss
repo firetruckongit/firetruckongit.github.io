@@ -1,0 +1,354 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "tokens" as *;
+
+// The charging station from the thesis. Scrolling is time, 52 minutes of it.
+//
+// The numbers are not made up. They come from the tables and the PLC rules in the thesis, calculated second by
+// second: the ID.3 arrives with 6% in its battery, the Audi with 4%, and eight minutes later the Zoe with 20%.
+$end: 52;
+$minutes: 0, 5, 8, 8.5, 12, 16, 20, 24, 24.5, 28, 32, 34, 34.5, 40, 45, 49, 49.5, 52;
+$station: (
+  "min": (0, 5, 8, 8, 12, 16, 20, 24, 24, 28, 32, 34, 34, 40, 45, 49, 49, 52),
+  "soc-1": (6, 19, 27, 28, 37, 47, 57, 65, 65, 71, 77, 80, 80, 80, 80, 80, 80, 80),
+  "kw-1": (81, 84, 85, 85, 86, 77, 71, 60, 59, 52, 51, 50, 0, 0, 0, 0, 0, 0),
+  "soc-2": (4, 14, 20, 20, 23, 27, 31, 35, 35, 42, 49, 53, 54, 64, 73, 80, 80, 80),
+  "kw-2": (120, 120, 120, 60, 60, 60, 60, 60, 120, 120, 120, 120, 120, 120, 120, 104, 0, 0),
+  "soc-4": (20, 20, 20, 21, 26, 32, 38, 45, 45, 51, 57, 59, 60, 67, 73, 77, 77, 80),
+  "kw-4": (0, 0, 0, 45, 46, 46, 46, 47, 47, 47, 45, 42, 42, 38, 35, 32, 32, 30),
+);
+// Which module feeds which car, from minute to minute.
+$cables: (
+  "1-1": 0 34,
+  "3-1": 0 24,
+  "2-2": 0 49,
+  "4-2": 0 8,
+  "3-2": 24 49,
+  "4-4": 8 52,
+);
+
+// A minute as a point on the scroll timeline. Before the first one the cars get plugged in.
+@function minute($m) {
+  @return math.percentage(math.div(math.round((0.1 + 0.84 * math.div($m, $end)) * 1000), 1000));
+}
+
+@each $name, $values in $station {
+  @property --#{$name} {
+    syntax: "<integer>";
+    inherits: true;
+    initial-value: 0;
+  }
+}
+
+.thesis {
+  padding: 20svh var(--gutter) 10svh var(--column);
+
+  h2 {
+    max-width: 18em;
+  }
+
+  ol {
+    padding: 0;
+    margin: 1.25rem 0;
+    max-width: 42rem;
+    list-style: none;
+    font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  }
+}
+
+// On its own page it follows the columns of the other parts.
+.title ~ .thesis {
+  --column: var(--gutter);
+
+  @media (min-width: 60.01rem) {
+    .stage {
+      display: grid;
+      grid-template: auto 1fr / repeat(12, 1fr);
+      column-gap: clamp(1.25rem, 3vw, 3rem);
+    }
+
+    h2,
+    ol {
+      grid-column: 1 / span 4;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    }
+
+    .station {
+      grid-area: 1 / 5 / 3 / -1;
+    }
+  }
+}
+
+.station {
+  // The still picture: half an hour in, the module has just moved from the first car to the second.
+  @each $name, $values in $station {
+    --#{$name}: #{list.nth($values, 10)};
+  }
+
+  position: relative;
+  display: grid;
+  grid-template: auto minmax(5rem, 1fr) auto / repeat(4, 1fr);
+  height: clamp(20rem, 56svh, 40rem);
+  max-width: 60rem;
+  line-height: 1.3;
+  text-align: center;
+
+  // The clock, over the free place.
+  &::before {
+    counter-reset: n calc(var(--min) + 0);
+    content: counter(n) " min";
+    grid-area: 2 / 3 / 3 / 4;
+    align-self: end;
+    padding-bottom: 0.75rem;
+    color: $muted;
+    font-size: clamp(0.8125rem, 1.1vw, 1rem);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Out of the flow, so the row doesn't have to make room for it. Its place is still a cell of the grid.
+  .bend {
+    grid-row: 2 / 3;
+    inset: 0;
+    width: 2px;
+    height: 100%;
+    margin: 0 auto;
+  }
+
+  .cable-1-1 {
+    grid-column: 1 / 2;
+  }
+
+  .cable-2-2 {
+    grid-column: 2 / 3;
+  }
+
+  .cable-4-4 {
+    grid-column: 4 / 5;
+  }
+
+  // From the middle of one column to the middle of another.
+  .cable-3-1 {
+    grid-column: 1 / 4;
+    width: math.percentage(math.div(2, 3));
+  }
+
+  .cable-4-2 {
+    grid-column: 2 / 5;
+    width: math.percentage(math.div(2, 3));
+  }
+
+  .cable-3-2 {
+    grid-column: 2 / 4;
+    width: 50%;
+  }
+
+  .cable-3-1,
+  .cable-4-2 {
+    clip-path: inset(100% 0 0);
+  }
+}
+
+.module {
+  grid-row: 1;
+  justify-self: center;
+  min-width: 62%;
+  padding: 0.5em 0.25em;
+  border: 1.5px solid $paper;
+  font-size: clamp(0.8125rem, 1.2vw, 1.125rem);
+  font-weight: 500;
+}
+
+.port {
+  grid-row: 3;
+  color: $muted;
+  font-size: clamp(0.8125rem, 1.1vw, 1rem);
+
+  @each $i in (1, 2, 4) {
+    &-#{$i} {
+      --soc: var(--soc-#{$i});
+      --kw: var(--kw-#{$i});
+    }
+  }
+
+  // The battery, filled up in pencil. The dashes are at 80%, where charging stops.
+  i {
+    display: block;
+    position: relative;
+    width: 56%;
+    height: 17svh;
+    margin: 0 auto 0.6rem;
+    border: 1.5px solid $paper;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: calc(100% - var(--soc) * 1%) 0 0;
+      background: repeating-linear-gradient(122deg, $pencil 0 2px, #0000 3px 7px) 0 100% / 100% 17svh;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 20% -12% auto;
+      border-top: 1.5px dashed $muted;
+    }
+  }
+
+  b,
+  span {
+    display: block;
+    color: $paper;
+    font-variant-numeric: tabular-nums;
+  }
+
+  b {
+    font-size: 1.5em;
+    line-height: 1.1;
+
+    &::before {
+      counter-reset: n calc(var(--soc) + 0); // Safari only rounds it in a calculation
+      content: counter(n) " %";
+    }
+
+    &:lang(en)::before {
+      content: counter(n) "%";
+    }
+  }
+
+  span::before {
+    counter-reset: n calc(var(--kw) + 0);
+    content: counter(n) " kW";
+  }
+
+  &-3 {
+    i {
+      border-style: dashed;
+      opacity: 0.45;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+    }
+  }
+}
+
+@include moves {
+  .thesis {
+    height: 340svh;
+    padding-block: 0;
+    view-timeline: --station;
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: 13svh 0 5svh;
+    }
+
+    // One sentence at a time, all of them in the same place.
+    ol {
+      display: grid;
+      flex: none;
+    }
+
+    li {
+      grid-area: 1 / 1;
+      mask: linear-gradient(90deg, #0000 30%, #000 40% 60%, #0000 70%) 50% 0 / 500% 100% no-repeat;
+      animation: caption linear both;
+      animation-timeline: --station;
+    }
+
+    $beats: 0, 8, 24, 34;
+
+    @for $i from 1 through 4 {
+      li:nth-child(#{$i}) {
+        $from: if(sass($i == 1): 2%; else: minute(list.nth($beats, $i)));
+        $to: if(sass($i == 4): 100%; else: minute(list.nth($beats, $i + 1)) + 0.5%);
+        animation-range: contain $from contain $to;
+      }
+    }
+
+    li:last-child {
+      animation-name: caption-stays;
+    }
+  }
+
+  .station {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    @include scrub(station, --station, contain);
+
+    .bend {
+      animation: linear both;
+      animation-timeline: --station;
+      animation-range: contain;
+    }
+
+    @each $name, $times in $cables {
+      .cable-#{$name} {
+        clip-path: none;
+        animation-name: cable-#{$name};
+      }
+    }
+  }
+
+  .port-4 {
+    @include scrub(appear, --station, contain minute(6.5) contain minute(8));
+  }
+}
+
+@keyframes station {
+  @for $i from 1 through list.length($minutes) {
+    #{if(sass($i == 1): "0%, "; else: "")}#{minute(list.nth($minutes, $i))}#{if(sass($i == list.length($minutes)): ", 100%"; else: "")} {
+      @each $name, $values in $station {
+        --#{$name}: #{list.nth($values, $i)};
+      }
+    }
+  }
+}
+
+// A cable grows from the module to the car. When the module is needed elsewhere, it lets go at the same end.
+@each $name, $times in $cables {
+  $on: list.nth($times, 1);
+  $off: list.nth($times, 2);
+
+  @keyframes cable-#{$name} {
+    0%,
+    #{if(sass($on == 0): 3%; else: minute($on))} {
+      clip-path: inset(0 -9px 100%);
+    }
+
+    #{if(sass($on == 0): minute(0); else: minute($on + 1.5))} {
+      clip-path: inset(0 -9px);
+    }
+
+    #{minute($off - 1)} {
+      clip-path: inset(0 -9px);
+    }
+
+    #{minute($off)},
+    100% {
+      clip-path: inset(100% -9px 0);
+    }
+  }
+}
+
+@keyframes caption-stays {
+  from {
+    mask-position: 87.5% 0;
+  }
+
+  25%,
+  to {
+    mask-position: 50% 0;
+  }
+}

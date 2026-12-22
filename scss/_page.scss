@@ -1,0 +1,423 @@
+@use "tokens" as *;
+
+// The page of one project: a title the pencil has just underlined, then text on the left and pictures on the right.
+
+.title {
+  padding: max(20svh, 7rem) var(--gutter) 12svh;
+
+  h1 {
+    width: fit-content;
+    margin-left: -0.05em; // the letters start a little to the right of their box
+    font-size: clamp(2.6rem, 8.4vw, 9rem);
+    font-weight: 700;
+    font-stretch: 125%;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  // The line is as long as the name, --em. On a phone the pencil at its end needs some room too.
+  .hand {
+    --width: 1000;
+    --unit: min(var(--em) * 0.001em, (100vw - 2 * var(--gutter) - 0.75 * var(--quill)) / 1000);
+    position: static;
+    margin: 0.75rem 0 0;
+  }
+
+  .lead {
+    max-width: 27em;
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: clamp(1.375rem, 2.3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(2rem, 5vw, 5rem);
+    margin-top: 2.5rem;
+  }
+
+  dt {
+    color: $muted;
+    font-size: 0.9375rem;
+  }
+
+  dd {
+    max-width: 24em;
+    margin: 0;
+  }
+}
+
+.part {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2rem clamp(1.25rem, 3vw, 3rem);
+  padding: 0 var(--gutter) 16svh;
+
+  > .words {
+    grid-column: 1 / span 4;
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+    }
+
+    p + p,
+    ul {
+      margin-top: 1rem;
+    }
+
+    ul {
+      padding-left: 1.1em;
+    }
+  }
+
+  > :not(.words) {
+    grid-column: 5 / -1;
+  }
+
+  // Nothing beside it, or a picture that needs all the room.
+  > .wide,
+  > .words:only-child {
+    grid-column: 1 / -1;
+  }
+
+  > .words:only-child {
+    max-width: 42rem;
+  }
+
+  @media (max-width: 60rem) {
+    display: block;
+
+    > * + * {
+      margin-top: 2rem;
+    }
+  }
+
+  // Here the pictures are there to be read, so the pencil is quicker.
+  @include moves {
+    .sheet {
+      animation-range: entry 5% cover 40%;
+    }
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    color: $muted;
+    font-size: 1rem;
+  }
+
+  a:has(> img) {
+    display: block;
+  }
+
+  video {
+    width: 100%;
+    background: #000;
+  }
+
+  pre {
+    overflow-x: auto;
+    padding: 1.25rem 1.5rem;
+    color: $paper;
+    background: #1a1a1a;
+    font: 400 0.875rem/1.6 ui-monospace, "SF Mono", Consolas, monospace;
+    tab-size: 2;
+  }
+}
+
+.facing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem clamp(1.25rem, 3vw, 3rem);
+  align-items: end;
+
+  @media (max-width: 40rem) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.phones {
+  grid-template-columns: 1fr 1fr;
+
+  img {
+    max-width: min(20rem, 100%);
+  }
+}
+
+.second {
+  margin-top: 3rem;
+}
+
+.who {
+  align-items: start;
+
+  h3 + ul {
+    margin: 0.5rem 0 1.5rem;
+    padding-left: 1.1em;
+  }
+
+  li {
+    margin-bottom: 0.35rem;
+  }
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+// One picture at a time. Radio buttons, so the arrow keys work too.
+.steps {
+  width: min(100% - 2 * var(--gutter), (100svh - 9rem) * 16 / 9);
+  margin: 0 auto 16svh;
+
+  .frames {
+    display: grid;
+
+    img {
+      grid-area: 1 / 1;
+      width: 100%;
+      opacity: 0;
+    }
+  }
+
+  @for $i from 1 through 5 {
+    &:has(label:nth-of-type(#{$i}) :checked) img:nth-of-type(#{$i}) {
+      opacity: 1;
+    }
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem clamp(1rem, 2.4vw, 2.25rem);
+    margin-top: 0.75rem;
+    padding: 0;
+    border: 0;
+  }
+
+  label {
+    padding: 0.35rem 0;
+    color: $muted;
+    cursor: pointer;
+    background: linear-gradient($pencil, $pencil) 0 100% / 0 2px no-repeat;
+
+    &:hover,
+    &:has(:checked) {
+      color: $paper;
+    }
+
+    &:has(:checked) {
+      background-size: 100% 2px;
+    }
+
+    &:has(:focus-visible) {
+      outline: 2px solid $paper;
+      outline-offset: 4px;
+    }
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  time {
+    font-size: 0.875rem;
+    color: $muted;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      transition: opacity 0.5s;
+    }
+
+    label {
+      transition: background-size 0.3s;
+    }
+  }
+}
+
+.renders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(1.25rem, 3vw, 3rem);
+  padding: 0 var(--gutter) 16svh;
+
+  h2,
+  .sheet:first-of-type {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 40rem) {
+    display: block;
+
+    figure {
+      margin-top: 2.5rem;
+    }
+  }
+}
+
+// One drive, three lines above each other with the same seconds.
+.drive {
+  padding: 0 var(--gutter) 18svh;
+
+  h2 {
+    margin-bottom: 2.5rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 1rem clamp(1.25rem, 3vw, 3rem);
+    align-items: end;
+
+    & + & {
+      margin-top: 3.5rem;
+    }
+  }
+
+  p {
+    margin-top: 0.35rem;
+    color: $muted;
+  }
+
+  .plot {
+    height: clamp(7rem, 20svh, 12rem);
+
+    // The seconds go by at the same time in all three, where they fit on the screen together.
+    @include moves {
+      @media (min-width: 60.01rem) {
+        .data {
+          animation-timeline: --drive;
+          animation-range: cover 24% cover 48%;
+        }
+      }
+    }
+  }
+
+  @include moves {
+    view-timeline: --drive;
+  }
+
+  @media (max-width: 60rem) {
+    .row {
+      display: block;
+    }
+
+    .plot {
+      margin-top: 1.5rem;
+    }
+  }
+}
+
+figcaption time,
+.nowrap {
+  white-space: nowrap;
+}
+
+// A YouTube video. Nothing is loaded from there before you press the picture.
+.film {
+  position: relative;
+  aspect-ratio: 16 / 9;
+
+  summary {
+    display: block;
+    height: 100%;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  img,
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  &[open] summary {
+    display: none;
+  }
+
+  span {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    background: $ground;
+    font-weight: 500;
+
+    &::before {
+      content: "";
+      width: 0.8em;
+      height: 0.95em;
+      background: $paper;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+  }
+
+  summary:hover span {
+    background: #000;
+  }
+}
+
+.next {
+  display: block;
+  padding: 10svh var(--gutter) 14svh;
+  border-top: 1px solid #3a3a3a;
+  text-decoration: none;
+
+  span {
+    color: $muted;
+  }
+
+  b {
+    display: block;
+    width: fit-content;
+    font-size: clamp(2rem, 5vw, 5rem);
+    font-weight: 700;
+    font-stretch: 125%;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    background: linear-gradient($pencil, $pencil) 0 100% / 0 0.05em no-repeat;
+  }
+
+  &:hover b {
+    background-size: 100% 0.05em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title .hand {
+    animation: underline-title 0.9s 0.35s cubic-bezier(0.5, 0, 0.3, 1) both;
+  }
+
+  .title .nib {
+    animation: appear 0.25s 0.2s both;
+  }
+
+  .next b {
+    transition: background-size 0.4s;
+  }
+}
+
+@keyframes underline-title {
+  from {
+    --t: 0;
+  }
+
+  to {
+    --t: 1;
+  }
+}

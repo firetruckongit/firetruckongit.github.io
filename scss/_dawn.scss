@@ -1,10 +1,9 @@
 @use "sass:list";
-@use "sass:math";
 @use "tokens" as *;
 
 // Name, sunrise and the first lines about me.
 
-$words: "beginners", "experiments", "tests", "learning"; // the old tagline went through these
+$delay: 1.2s;
 $handwriting: 2.4s;
 
 .dawn {
@@ -13,9 +12,10 @@ $handwriting: 2.4s;
   --ridge: max(100vw, 150svh); // width of the mountains
   --top: calc(57svh - 0.082 * var(--ridge)); // top edge of the ground on the first screen
   --tag-top: calc(100svh - 5.4 * var(--tag) - var(--top));
-  // Where the handwriting ends: after 4.05em of "Website " and 500.5 / 72 em of strokes, 207.8 / 72 em down.
-  --tail-x: calc(var(--gutter) + 11 * var(--tag));
-  --tail-y: calc(var(--tag-top) + 2.72 * var(--tag)); // a hair higher, so the two lines overlap
+  --unit: calc(var(--tag) / 42);
+  // Where the handwriting ends. The HTML knows, because it depends on the words.
+  --tail-x: calc(var(--gutter) + var(--end-x) * var(--unit));
+  --tail-y: calc(var(--tag-top) + var(--end-y) * var(--unit) - 1px); // a hair higher, so the two lines overlap
   --line-x: 72vw;
   --bend-out: 34svh;
   --bend-in: 62svh;
@@ -102,33 +102,9 @@ $handwriting: 2.4s;
     linear-gradient($ground, $ground) 0 calc(2 * var(--fade) - 1px) / 100% 100% no-repeat;
 }
 
-.tagline {
-  position: absolute;
+.tagline .hand {
   top: var(--tag-top);
   left: var(--gutter);
-  font-size: var(--tag);
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-
-  del,
-  ins {
-    text-decoration: none;
-  }
-
-  .edit {
-    position: relative;
-    display: inline-block;
-  }
-
-  // 72 SVG units are 1em, so the strokes always fit the words they cross out.
-  .hand {
-    position: absolute;
-    top: -0.134em;
-    left: 0;
-    width: math.div(520em, 72);
-    max-width: none;
-  }
 }
 
 .about {
@@ -143,6 +119,14 @@ $handwriting: 2.4s;
   font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.015em;
+}
+
+.details {
+  position: relative;
+  max-width: min(34em, var(--line-x) - var(--gutter) - 4vw);
+  margin-top: clamp(1.5rem, 2.6vw, 2.75rem);
+  color: $muted;
+  font-size: clamp(1.125rem, 1.45vw, 1.5rem);
 }
 
 .thread-about {
@@ -175,27 +159,12 @@ $handwriting: 2.4s;
     animation: sunrise 1.8s cubic-bezier(0.16, 0.8, 0.3, 1) both;
   }
 
-  .words {
-    position: relative;
-    animation: word-shown 2s step-end both;
-
-    &::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      color: $paper;
-      animation:
-        word-list 2s step-end both,
-        word-typed 0.5s steps(9) 4 both;
-    }
-  }
-
   .tagline .hand {
-    animation: write $handwriting linear 2.2s both;
+    animation: write $handwriting linear $delay both;
   }
 
   .tagline .nib {
-    animation: appear 0.4s 2.2s both;
+    animation: appear 0.4s $delay both;
   }
 }
 
@@ -205,43 +174,14 @@ $handwriting: 2.4s;
   }
 }
 
-@keyframes word-shown {
-  from {
-    color: transparent;
-  }
-}
-
-@keyframes word-list {
-  @each $word in $words {
-    #{math.div(list.index($words, $word) - 1, list.length($words)) * 100%} {
-      content: $word;
-    }
-  }
-
-  to {
-    content: "";
-  }
-}
-
-@keyframes word-typed {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  50%,
-  to {
-    clip-path: inset(0 -1em 0 0);
-  }
-}
-
-// The pencil flies in fast (the first fifth of its route), then writes at an even speed.
+// The pencil flies in fast (the first quarter of its route), then writes at an even speed.
 @keyframes write {
   from {
     --t: 0;
   }
 
   14% {
-    --t: 0.2057;
+    --t: 0.25;
   }
 
   to {
@@ -262,7 +202,7 @@ $handwriting: 2.4s;
 
   // From here on the pencil follows the scroll (see .thread-about), so this one hands over.
   .tagline .nib {
-    animation: appear 0.4s 2.2s both, vanish 0s (2.2s + $handwriting) forwards;
+    animation: appear 0.4s $delay both, vanish 0s ($delay + $handwriting) forwards;
   }
 
   // No sun, no light on the letters.

@@ -14,23 +14,20 @@ $room-2: 0.27174 0.1084 0.82125;
 $tv: 0 0 1;
 $screen: 0.20938 0.01738 0.56211;
 $screen-crop: 0.2163 0.01738 0.54827; // the 16:9 part of the screen
-$names-crop: 0.5104 0.01738 0.2611; // its top right corner
 
 // How long everything takes, in svh of scrolling.
 $beats: (
   "pencils": 45,
-  "to speaker": 65,
-  "speaker": 50,
-  "to room": 65,
-  "room": 35,
-  "to room-2": 25,
-  "room-2": 40,
+  "to speaker": 60,
+  "speaker": 25,
+  "to room": 60,
+  "room": 10,
+  "to room-2": 20,
+  "room-2": 10,
   "to tv": 45,
   "tv": 50,
   "to screen": 55,
-  "screen": 45,
-  "to names": 45,
-  "names": 55,
+  "screen": 60,
   "out": 35,
 );
 
@@ -75,9 +72,8 @@ $wide: (
   "room-2": ($room, 1.14 0.08 0.65 0 0.8, 1.12 0 0.6 0 0.8),
   "tv": ($tv, 1 0.5 0.35, 1.03 0.5 0.3),
   "screen": ($screen-crop, 1 1 0, 1.04 1 0),
-  "names": ($names-crop, 1 1 0, 1.06 1 0),
 );
-// On a phone the camera has to turn its head: from the pencils to the speaker, from me to the list.
+// On a phone the camera has to turn its head: from the pencils to the speaker, from one side of the screen to the other.
 $tall: (
   "pencils": ($pencils, 0.7 0.06 0 11, 0.68 0.06 0 11),
   "speaker": ($speaker, 0.66 0 0.32, 0.62 1 0.32),
@@ -85,7 +81,6 @@ $tall: (
   "room-2": ($room, 0.385 0.43 0.36, 0.38 0.43 0.36),
   "tv": ($tv, 0.29 0.5 0.36, 0.3 0.5 0.36),
   "screen": ($screen-crop, 0.42 0.42 0.36, 0.46 1 0.34),
-  "names": ($names-crop, 0.72 1 0.3, 0.78 1 0.28),
 );
 // Half a desktop screen, or anything else close to a square. Also with the text under the picture.
 $square: (
@@ -95,7 +90,6 @@ $square: (
   "room-2": ($room, 0.73 0.38 0.36, 0.72 0.38 0.36),
   "tv": ($tv, 0.54 0.5 0.36, 0.56 0.5 0.36),
   "screen": ($screen-crop, 0.5 0.5 0.28, 0.54 0.5 0.26),
-  "names": ($names-crop, 0.78 1 0.3, 0.84 1 0.28),
 );
 
 // Top left corner of a picture at zoom $k.
@@ -185,15 +179,6 @@ $square: (
   --s: #{list.nth($frame, 3)};
 }
 
-// Things drawn on the pictures: a box around a point of the world, sized for the zoom it is seen at.
-@mixin mark($x, $y, $width, $height, $frame, $zoom: 1.1) {
-  $z: math.div($zoom, list.nth($frame, 3));
-  @include place(($x - $width * 0.5) ($y - $height * 0.5) math.div(1, $z));
-  width: calc(#{$width * $z} * var(--w));
-  height: calc(#{$height * $z} * var(--w));
-  stroke-width: math.div(0.3, $width * $z); // about 4px at any size
-}
-
 // Without scroll animations: the renders one under another.
 
 .journey {
@@ -240,19 +225,6 @@ $square: (
   input {
     accent-color: $paper;
     cursor: inherit;
-  }
-
-  .label,
-  .ring {
-    display: none;
-  }
-
-  // The top right corner of that picture in its real size, to read the list.
-  .names img {
-    max-width: min(100%, 40rem);
-    aspect-ratio: 16 / 9;
-    object-fit: none;
-    object-position: 100% 0;
   }
 
   // Without the video its caption belongs to the picture above.
@@ -306,7 +278,7 @@ main {
     height: calc(#{total() * 1svh} + 100svh);
     padding: 0;
     scroll-margin-top: -40svh; // the link in the nav goes to the first caption, fully written
-    view-timeline: --blender 50%, --journey;
+    view-timeline: --journey;
 
     .stage {
       position: sticky;
@@ -323,8 +295,6 @@ main {
     // Everything the camera sees.
     img,
     video,
-    .label,
-    .ring,
     .stage::before {
       display: block;
       position: absolute;
@@ -400,60 +370,12 @@ main {
       @include on-camera((enter, moment("to tv"), moment("to tv", 0.08)));
     }
 
-    video,
-    .names img {
-      max-width: none;
+    video {
+      z-index: 2;
       height: calc(0.5486 * var(--w));
       object-fit: fill;
       @include place($screen);
-    }
-
-    video {
-      z-index: 2;
       @include on-camera((enter, moment("to tv"), moment("to tv", 0.08)));
-    }
-
-    .names img {
-      mask: none;
-      z-index: 3;
-      @include on-camera((enter, moment("to names", 0.1), moment("to names", 0.6)));
-    }
-
-    .label,
-    .ring {
-      z-index: 9;
-      overflow: visible;
-      stroke-dasharray: 1 1.1;
-    }
-
-    .label {
-      @include mark(0.42086, 0.47945, 0.01185, 0.00345, $pencils);
-      @include on-camera(
-        (draw, contain 0%, moment("pencils", 0.7)),
-        (vanish, moment("to speaker", 0.1), moment("to speaker", 0.4))
-      );
-      stroke-width: 7;
-    }
-
-    // Place and size on the pictures, then when it gets drawn and when it goes.
-    $rings: (
-      "speaker": (0.41429 0.4925 0.0285 0.033, $speaker, moment("to speaker", 0.8), moment("speaker", 0.2), "to room"),
-      "room": (0.41429 0.4972 0.036 0.055, $room, moment("room", 0.05), moment("room", 0.5), "to tv"),
-      "tv": (0.69375 0.3723 0.041 0.05, $tv, moment("tv", 0.05), moment("tv", 0.4), "to screen"),
-      "names": (0.7305 0.0622 0.038 0.0162, $names-crop, moment("names", 0.05), moment("names", 0.4), "out"),
-    );
-
-    @each $name, $ring in $rings {
-      $box: list.nth($ring, 1);
-      $out: list.nth($ring, 5);
-
-      .ring-#{$name} {
-        @include mark(list.nth($box, 1), list.nth($box, 2), list.nth($box, 3), list.nth($box, 4), list.nth($ring, 2));
-        @include on-camera(
-          (draw, list.nth($ring, 3), list.nth($ring, 4)),
-          (erase, moment($out), moment($out, 0.3))
-        );
-      }
     }
 
     @include tall("4/3") {
@@ -500,7 +422,7 @@ main {
       animation-range: entry 86% contain 2.5%, moment("out") contain 100%;
     }
 
-    .names::after {
+    .modelling::after {
       z-index: 7;
       pointer-events: none;
       @include outlined;
@@ -525,12 +447,9 @@ main {
   // It comes while the camera arrives and goes when it leaves.
   $captions: (
     "pencils": moment("pencils") moment("to speaker", 0.28),
-    "speaker": moment("to speaker", 0.7) moment("to room", 0.28),
-    "room": moment("to room", 0.7) moment("to room-2", 0.28),
-    "room-2": moment("to room-2", 0.7) moment("to tv", 0.28),
+    "speaker": moment("to speaker", 0.7) moment("to room", 0.6),
     "tv": moment("to tv", 0.7) moment("to screen", 0.28),
-    "modelling": moment("to screen", 0.7) moment("to names", 0.28),
-    "names": moment("to names", 0.7) moment("out", 0.28),
+    "modelling": moment("to screen", 0.7) moment("out", 0.28),
   );
 
   @each $name, $range in $captions {
@@ -577,9 +496,6 @@ main {
       bottom: 12svh;
     }
 
-    .journey .names figcaption {
-      top: 34svh;
-    }
   }
 
   @include tall("4/3") {
@@ -587,15 +503,6 @@ main {
       top: 80svh;
       max-width: calc(26ch + 3rem);
       font-size: clamp(1.375rem, 5.6vw, 2.5rem);
-    }
-
-    // This picture goes on under the text.
-    .journey .names figcaption {
-      inset: 70svh 0 0;
-      max-width: none;
-      margin: 0;
-      padding: 10svh var(--gutter) 0;
-      background: linear-gradient(rgb(34 34 34 / 0), $ground 9svh);
     }
   }
 
@@ -609,7 +516,7 @@ main {
     animation-composition: replace, add;
 
     img {
-      animation: appear 0s 4.6s both, quill-lands linear both, vanish linear forwards;
+      animation: appear 0s 3.6s both, quill-lands linear both, vanish linear forwards;
       animation-timeline: auto, --journey, --journey;
       animation-range: normal, entry 58% entry 88%, entry 90% entry 100%;
     }
@@ -656,18 +563,6 @@ main {
   to {
     opacity: 0;
     visibility: hidden;
-  }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1.05px;
-  }
-}
-
-@keyframes erase {
-  to {
-    stroke-dashoffset: -1.05px;
   }
 }
 

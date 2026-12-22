@@ -1,0 +1,105 @@
+@use "tokens" as *;
+
+// The first screen again, the other way round: the sun comes down and ends up as the dot of the last word.
+
+.end {
+  // The first letter starts where the line ends: 19.65 units into the drawing, in the middle of the screen.
+  --x: calc(var(--spine) - 19.65 * var(--unit));
+  --y: calc(50svh - var(--top-y) * var(--unit));
+  --ridge: max(100vw, 150svh);
+
+  .stage {
+    position: relative;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .hand {
+    --width: var(--word);
+    left: var(--x);
+    top: var(--y);
+  }
+
+  .sun,
+  .glow {
+    left: calc(var(--x) + var(--dot-x) * var(--unit));
+    top: calc(var(--y) + var(--dot-y) * var(--unit));
+    animation: none;
+  }
+
+  .sun {
+    width: calc(14 * var(--unit));
+    margin: calc(-7 * var(--unit));
+    box-shadow: 0 0 calc(9 * var(--unit)) rgb(255 255 255 / 0.55);
+  }
+
+  .glow {
+    opacity: 0.6;
+  }
+
+  .ridge {
+    top: calc(64svh - 0.082 * var(--ridge));
+  }
+
+  .ridge-far {
+    top: calc(56svh - 0.1 * var(--ridge));
+  }
+}
+
+@include moves {
+  .end {
+    height: 180svh;
+    view-timeline: --end;
+
+    .stage {
+      position: sticky;
+      top: 0;
+
+      // The line stays with the words while the rest of the page scrolls on.
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0 auto 50% var(--spine);
+        width: var(--line);
+        margin-left: calc(-0.5 * var(--line));
+        background: $pencil;
+        @include scrub(appear, --end, entry 99.5% entry 100%);
+      }
+    }
+
+    .hand {
+      @include scrub(sign, --end, contain 0% contain 80%);
+    }
+
+    .nib {
+      @include scrub(appear, --end, entry 99.5% entry 100%);
+    }
+
+    .sun {
+      @include scrub(sundown, --end, contain 0% contain 80%);
+    }
+
+    .glow {
+      animation: sundown linear both, appear linear both;
+      animation-timeline: --end;
+      animation-range: contain 0% contain 80%, contain 0% contain 45%;
+    }
+  }
+}
+
+@keyframes sign {
+  from {
+    --t: 0;
+  }
+
+  to {
+    --t: 1;
+  }
+}
+
+@keyframes sundown {
+  from {
+    translate: 0 -58svh;
+  }
+}

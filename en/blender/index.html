@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blender – Dino</title>
+  <meta name="description" content="Dino’s Blender renders since 2017: a room that grew step by step, and the rest of the folder.">
+  <link rel="alternate" hreflang="hr" href="https://firetruckongit.github.io/blender/">
+  <link rel="alternate" hreflang="en" href="https://firetruckongit.github.io/en/blender/">
+  <link rel="alternate" hreflang="x-default" href="https://firetruckongit.github.io/en/blender/">
+  <meta name="theme-color" content="#222222">
+  <meta property="og:title" content="Blender – Dino">
+  <meta property="og:description" content="Dino’s Blender renders since 2017: a room that grew step by step, and the rest of the folder.">
+  <meta property="og:url" content="https://firetruckongit.github.io/en/blender/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://firetruckongit.github.io/img/share-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/hubot-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<!-- The menu. A new project goes into the list below, on every page. -->
+<nav class="nav" aria-label="Main menu">
+  <a class="home" href="../../en/">Dino</a>
+  <button type="button" popovertarget="projects">Projects</button>
+  <span class="lang"><a href="../../blender/" lang="hr" hreflang="hr" title="Hrvatski">HR</a> <a href="../../en/blender/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></span>
+</nav>
+<div class="menu" id="projects" popover>
+  <ul>
+    <li><a href="../../en/zvucne-novosti/"><img style="--shot:shot-zn" src="../../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Website of a Hi-Fi shop, 2026</span></a></li>
+    <li><a href="../../en/thesis/"><img style="--shot:shot-thesis" src="../../img/menu-thesis.avif" width="480" height="270" alt="" loading="lazy"><b>Thesis</b> <span>Smart charging station, 2025</span></a></li>
+    <li><a href="../../en/blender/" aria-current="page"><img style="--shot:shot-blender" src="../../img/menu-blender.avif" width="480" height="270" alt="" loading="lazy"><b>Blender</b> <span>Renders, since 2017</span></a></li>
+    <li><a href="../../archive/2024/"><img style="--shot:shot-old" src="../../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>The old site</b> <span>2019. – 2024.</span></a></li>
+  </ul>
+</div>
+
+<main>
+
+  <header class="title">
+    <h1>Blender
+      <svg class="hand" style="--em:4.34" viewBox="0 0 1000 40" aria-hidden="true">
+        <path pathLength="1" style="--a:0;--d:1" d="M4 23C160 5 330 33 520 17S850 9 992 21"/>
+        <image class="nib" href="../../img/pencil.avif" width="275" height="360" x="-24.668" y="-335.329" style="offset-path:path('M4 23C160 5 330 33 520 17S850 9 992 21')"/>
+      </svg>
+    </h1>
+    <p class="lead">I’ve been building 3D scenes since high school. This room is the first project of my own. It began with a pencil holder, and I kept adding until it was done.</p>
+  </header>
+
+  <!-- The steps: click, or use the arrow keys. -->
+  <section class="steps" aria-label="How the room came together">
+    <div class="frames">
+      <img src="../../img/pencils.avif" width="1920" height="1080" alt="A holder with two green pencils on a parquet floor." loading="lazy">
+      <img src="../../img/speaker.avif" width="1920" height="1080" alt="The same holder, small, in front of a large black speaker." loading="lazy">
+      <img src="../../img/room.avif" width="1920" height="1080" alt="A dark room with a white floor, the holder on the left and the speaker on the right." loading="lazy">
+      <img src="../../img/room-2.avif" width="1920" height="1080" alt="The same room with a taller speaker." loading="lazy">
+      <img style="--shot:shot-blender" src="../../img/room-finished.avif" width="2560" height="1440" alt="The finished room: a large TV showing a city at night, a shelf and two speakers.">
+    </div>
+    <fieldset>
+      <legend class="sr">Step</legend>
+      <label><input type="radio" name="step"> First render</label>
+      <label><input type="radio" name="step"> Speaker <time datetime="2019-04-13">13 Apr 2019</time></label>
+      <label><input type="radio" name="step"> Room <time datetime="2019-04-16">16 Apr 2019</time></label>
+      <label><input type="radio" name="step"> Better speaker</label>
+      <label><input type="radio" name="step" checked> Finished</label>
+    </fieldset>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>How the speaker is made</h2>
+      <p>A recording of the modelling from 2019. It is also what plays on the TV on the home page.</p>
+    </div>
+    <video width="1600" height="878" poster="../../img/modelling.avif" controls muted playsinline preload="none" aria-label="Modelling the speaker in Blender"><source src="../../img/modelling.mp4" type="video/mp4"></video>
+  </section>
+
+  <section class="renders" aria-labelledby="renders-title">
+    <h2 id="renders-title">The other renders</h2>
+    <figure class="sheet">
+      <a href="../../img/island.avif"><img src="../../img/island.avif" width="1920" height="1080" alt="A rocky island under a sky full of clouds." loading="lazy"></a>
+      <figcaption><b>procedural_island</b></figcaption>
+    </figure>
+    <figure class="sheet">
+      <a href="../../img/mountains.avif"><img src="../../img/mountains.avif" width="1920" height="1080" alt="Outlines of mountains in fog, with a bright sun behind them." loading="lazy"></a>
+      <figcaption><b>testing_volumetric_lighting</b> The mountains from the home page.</figcaption>
+    </figure>
+    <figure class="sheet">
+      <a href="../../img/alien-world.avif"><img src="../../img/alien-world.avif" width="1920" height="1080" alt="Pointed rocks in blue fog, with a glowing sphere and a yellow wireframe ball." loading="lazy"></a>
+      <figcaption><b>alien_world_EEVEE</b></figcaption>
+    </figure>
+    <figure class="sheet">
+      <a href="../../img/chair.avif"><img src="../../img/chair.avif" width="1920" height="1080" alt="An angular dark armchair with blue light strips, in a room lit by tall lamps." loading="lazy"></a>
+      <figcaption><b>sci-fi(stolica)</b> Stolica is a chair.</figcaption>
+    </figure>
+    <figure class="sheet">
+      <a href="../../img/glass.avif"><img src="../../img/glass.avif" width="1920" height="1080" alt="Water poured into a glass with ice cubes, in black and white." loading="lazy"></a>
+      <figcaption><b>glassofwater</b> 18 June 2017, rendered in 1&nbsp;h 39&nbsp;min.</figcaption>
+    </figure>
+    <figure class="sheet">
+      <a href="../../img/cloth.avif"><img src="../../img/cloth.avif" width="1920" height="1080" alt="A green cloth falling over a glass bowl." loading="lazy"></a>
+      <figcaption><b>3_sata_je_trebalo</b> “It took 3 hours.” 16 June 2017, 3&nbsp;h 24&nbsp;min to be exact.</figcaption>
+    </figure>
+    <figure class="sheet">
+      <a href="../../img/mug.avif"><img src="../../img/mug.avif" width="960" height="540" alt="A shiny grey mug on a blue table." loading="lazy"></a>
+      <figcaption><b>DDDDDDDDDDDDDDDDD<wbr>cup</b> 16 June 2017, rendered in 2&nbsp;min 13&nbsp;s. Yes, that is the real file name.</figcaption>
+    </figure>
+  </section>
+
+  <a class="next" href="../../archive/2024/"><span>Next</span> <b>The old site</b></a>
+
+</main>
+
+</body>
+</html>

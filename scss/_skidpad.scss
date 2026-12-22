@@ -40,11 +40,6 @@ main {
   }
 }
 
-.thread-track {
-  height: calc(80svh + var(--gap));
-  margin-bottom: calc(-1 * var(--gap));
-}
-
 .skidpad {
   .stage {
     position: relative;
@@ -197,17 +192,7 @@ main {
     animation-range: cover 0% cover 0.6%, cover 99.4% cover 100%;
   }
 
-  .thread-track .quill img {
-    animation: put-down linear backwards, lift linear forwards;
-    animation-timeline: --track;
-    animation-range: cover 0% cover 7%, cover 95% cover 100%;
-  }
-
-  .thread-track {
-    view-timeline: --track 50%;
-  }
-
-  .thread-history .quill img {
+  .thread-site .quill img {
     @include scrub(put-down, --fs, cover 98.8% cover 100%);
   }
 

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My thesis – Dino</title>
+  <meta name="description" content="Simulation of a charging station for electric cars that shares its power by itself. MATLAB Simulink and a Siemens PLC, TVZ 2025.">
+  <link rel="alternate" hreflang="hr" href="https://firetruckongit.github.io/zavrsni-rad/">
+  <link rel="alternate" hreflang="en" href="https://firetruckongit.github.io/en/thesis/">
+  <link rel="alternate" hreflang="x-default" href="https://firetruckongit.github.io/en/thesis/">
+  <meta name="theme-color" content="#222222">
+  <meta property="og:title" content="My thesis – Dino">
+  <meta property="og:description" content="Simulation of a charging station for electric cars that shares its power by itself. MATLAB Simulink and a Siemens PLC, TVZ 2025.">
+  <meta property="og:url" content="https://firetruckongit.github.io/en/thesis/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://firetruckongit.github.io/img/share-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/hubot-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<!-- The menu. A new project goes into the list below, on every page. -->
+<nav class="nav" aria-label="Main menu">
+  <a class="home" href="../../en/">Dino</a>
+  <button type="button" popovertarget="projects">Projects</button>
+  <span class="lang"><a href="../../zavrsni-rad/" lang="hr" hreflang="hr" title="Hrvatski">HR</a> <a href="../../en/thesis/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></span>
+</nav>
+<div class="menu" id="projects" popover>
+  <ul>
+    <li><a href="../../en/zvucne-novosti/"><img style="--shot:shot-zn" src="../../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Website of a Hi-Fi shop, 2026</span></a></li>
+    <li><a href="../../en/thesis/" aria-current="page"><img style="--shot:shot-thesis" src="../../img/menu-thesis.avif" width="480" height="270" alt="" loading="lazy"><b>Thesis</b> <span>Smart charging station, 2025</span></a></li>
+    <li><a href="../../en/blender/"><img style="--shot:shot-blender" src="../../img/menu-blender.avif" width="480" height="270" alt="" loading="lazy"><b>Blender</b> <span>Renders, since 2017</span></a></li>
+    <li><a href="../../archive/2024/"><img style="--shot:shot-old" src="../../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>The old site</b> <span>2019. – 2024.</span></a></li>
+  </ul>
+</div>
+
+<main>
+
+  <header class="title">
+    <h1>My thesis
+      <svg class="hand" style="--em:5.37" viewBox="0 0 1000 40" aria-hidden="true">
+        <path pathLength="1" style="--a:0;--d:1" d="M4 23C160 5 330 33 520 17S850 9 992 21"/>
+        <image class="nib" href="../../img/pencil.avif" width="275" height="360" x="-24.668" y="-335.329" style="offset-path:path('M4 23C160 5 330 33 520 17S850 9 992 21')"/>
+      </svg>
+    </h1>
+    <p class="lead">A charging station for electric cars that shares its power by itself. Four cars charge from the same cabinet, and a PLC decides who gets how much.</p>
+    <dl>
+      <div><dt>When</dt><dd>March – July 2025</dd></div>
+      <div><dt>Where</dt><dd>TVZ, bachelor’s degree in electrical engineering</dd></div>
+      <div><dt>Tools</dt><dd>MATLAB Simulink, Simscape, Siemens TIA Portal, PLCSIM Advanced, EPLAN</dd></div>
+    </dl>
+  </header>
+
+  <section class="part">
+    <figure class="sheet wide" style="--ratio:1.946">
+      <a href="../../img/thesis-model.avif"><img style="--shot:shot-thesis" src="../../img/thesis-model.avif" width="3200" height="1644" alt="The whole Simulink model: the simulated PLC on the left, four 60 kW modules and 28 switches in the middle, four charging ports and batteries on the right."></a>
+      <figcaption>The whole model. The PLC is on the left, the modules and switches in the middle, the cars on the right. Click for full size.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>The problem</h2>
+      <p>A car only takes full power while its battery is nearly empty. At 70% a Volkswagen ID.3 takes half of it.</p>
+      <p>The rest of an expensive fast charger then stands idle, even if the car next to it is waiting for exactly that power.</p>
+    </div>
+    <figure>
+      <div class="plot">
+        <svg viewBox="0 0 100 120" preserveAspectRatio="none" role="img" aria-label="Charging power of the ID.3: about 104 kilowatts up to 30 percent, 80 at 40 percent, 53 at 70 percent and 23 at the end. From 65 percent on, one 60 kilowatt module is enough.">
+          <g transform="matrix(1 0 0 -1 0 120)">
+            <path d="M0 0H100M0 120H100"/>
+            <path class="mark" d="M0 60H100"/>
+            <path class="data" d="M2 100.7L8 102.7L10 103.8L30 104.2L35 98.3L37 89.9L39 85.8L40 79.5L54 74.2L57 70.1L62 64.0L66 57.7L70 53.5L73 51.5L83 49.7L86 36.3L90 30.9L92 27.3L99 22.8L100 0.0"/>
+          </g>
+        </svg>
+        <span style="--x:31;--y:89">104 kW</span>
+        <span style="--x:71;--y:31">53 kW</span>
+        <span class="at-end" style="--x:100;--y:52">one module, 60 kW</span>
+        <span class="axis" style="--x:0">0&nbsp;%</span><span class="axis" style="--x:50">50&nbsp;%</span><span class="axis" style="--x:100">100&nbsp;%</span>
+      </div>
+      <figcaption>How much power the ID.3 takes as it fills up, from the battery model in the thesis.</figcaption>
+    </figure>
+  </section>
+
+  <section class="thesis" aria-labelledby="sharing-title">
+    <div class="stage">
+      <h2 id="sharing-title">The solution: four modules, and a PLC that keeps rearranging them</h2>
+      <ol class="beats">
+        <li>Two cars and four 60&nbsp;kW modules. Each car takes two.</li>
+        <li>A third one arrives. The PLC gives its module back to it, so the Audi gets less.</li>
+        <li>The ID.3 is at 65% and needs less and less. What it can spare goes to the Audi.</li>
+        <li>At 80% charging stops, and the spot is free for the next one.</li>
+      </ol>
+          <div class="station" aria-hidden="true">
+            <span class="module">60 kW</span><span class="module">60 kW</span><span class="module">60 kW</span><span class="module">60 kW</span>
+            <svg class="bend cable-1-1" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0V100"/></svg>
+            <svg class="bend cable-3-1" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
+            <svg class="bend cable-2-2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0V100"/></svg>
+            <svg class="bend cable-4-2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
+            <svg class="bend cable-3-2" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
+            <svg class="bend cable-4-4" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0V100"/></svg>
+            <div class="port port-1"><i></i><b></b><span></span>VW ID.3</div>
+            <div class="port port-2"><i></i><b></b><span></span>Audi Q6</div>
+            <div class="port port-3"><i></i>free</div>
+            <div class="port port-4"><i></i><b></b><span></span>Renault Zoe</div>
+          </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>See it work</h2>
+      <p>The whole simulation live: four charger screens, the PLC and Simulink working together.</p>
+    </div>
+    <!-- YouTube only loads when you click. -->
+    <details class="film">
+      <summary><img src="../../img/thesis-video.avif" width="1280" height="720" alt="Four charger screens. Two are charging: one gives 81.1 and the other 120 kilowatts." loading="lazy"><span>Play the video, 13&nbsp;min, in Croatian</span></summary>
+      <iframe src="https://www.youtube-nocookie.com/embed/GLd8O2XFY9M?autoplay=1&amp;rel=0" title="Simulation of an electric vehicle charger with dynamic power allocation" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </details>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>The control</h2>
+      <p>The logic runs on a simulated Siemens <span class="nowrap">S7-1500</span> PLC, written in SCL and LAD. Every port comes first on its own module and lends it out while it is free.</p>
+      <p>The circuit and the batteries are in Simulink. The two programs keep exchanging voltage, current and the state of the switches.</p>
+    </div>
+    <figure>
+<pre tabindex="0"><code>IF #PORT1.Wanted_WATTS &lt;= #"60kW" THEN
+	#DC1_STATE := #Single;
+ELSIF #PORT1.Wanted_WATTS &gt; #"60kW"
+	AND (#DC2_STATE = #Off OR #DC3_STATE = #Off OR #DC4_STATE = #Off)
+	AND #DC1_STATE &lt;&gt; #Zauzet THEN
+	#DC1_STATE := #Multi_120kW;
+	IF #DC2_STATE = #Off AND #MedusklopkaDC1_2 = FALSE THEN
+		#DC2_STATE := #Zauzet;
+		#MedusklopkaDC1_2 := TRUE;</code></pre>
+      <figcaption>A piece of the real code: port 1 needs more than 60&nbsp;kW, so it borrows a module.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>The screen</h2>
+      <p>At the charger the driver sees the state of charge, the power and the voltage, in Croatian or English.</p>
+      <p>Charging stops by itself at 80%. For the ID.3 the last 20% takes 25 minutes and everything before that 33, so it is better to let the next car in. If you want a full battery anyway, there is a button.</p>
+    </div>
+    <div class="facing">
+      <img src="../../img/thesis-screen-1.avif" width="800" height="480" alt="The screen while charging: 11 percent, 116.6 kilowatts, a button to stop." loading="lazy">
+      <img src="../../img/thesis-screen-2.avif" width="800" height="480" alt="The screen at 80 percent: the power is zero and a button offers to go on past 80 percent." loading="lazy">
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>The result</h2>
+      <p>A second module makes charging 43 minutes shorter for the Audi, and only 8 for the ID.3. So it shouldn’t be tied to one place, but go to the car that gains from it.</p>
+    </div>
+    <table class="bars" style="--max:140">
+      <caption>From 2 to 100%</caption>
+      <tbody>
+        <tr><th scope="rowgroup">Audi Q6 E-tron</th></tr>
+        <tr><th scope="row">one module</th><td style="--v:140">2 h 20 min</td></tr>
+        <tr class="after"><th scope="row">two modules</th><td style="--v:97">1 h 37 min</td></tr>
+      </tbody>
+      <tbody>
+        <tr><th scope="rowgroup">Volkswagen ID.3</th></tr>
+        <tr><th scope="row">one module</th><td style="--v:68">1 h 8 min</td></tr>
+        <tr class="after"><th scope="row">two modules</th><td style="--v:60">1 h</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>What I would do next</h2>
+      <p>A more precise BMS, a controller in the modules so that the current doesn’t jump, and more than four modules.</p>
+      <!-- Remove the comment marks once there is an address.
+      <p>Would you like to read the whole thesis? <a href="mailto:">Write to me</a>.</p> -->
+    </div>
+  </section>
+
+  <a class="next" href="../../en/blender/"><span>Next</span> <b>Blender</b></a>
+
+</main>
+
+</body>
+</html>
