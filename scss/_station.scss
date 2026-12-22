@@ -45,6 +45,11 @@ $cables: (
 .thesis {
   padding: 20svh var(--gutter) 10svh var(--column);
 
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
   h2 {
     max-width: 18em;
   }
@@ -58,29 +63,41 @@ $cables: (
   }
 }
 
-// On its own page it follows the columns of the other parts.
+// The text on the left and the station on the right.
+@mixin columns {
+  .stage {
+    display: grid;
+    grid-template: auto auto 1fr / repeat(12, 1fr);
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+  }
+
+  h2,
+  ol,
+  .more {
+    grid-column: 1 / span 4;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  }
+
+  .station {
+    grid-area: 1 / 5 / 4 / -1;
+  }
+}
+
+// On its own page, like the other parts there, and in low windows, where they don't fit under each other.
 .title ~ .thesis {
   --column: var(--gutter);
 
   @media (min-width: 60.01rem) {
-    .stage {
-      display: grid;
-      grid-template: auto 1fr / repeat(12, 1fr);
-      column-gap: clamp(1.25rem, 3vw, 3rem);
-    }
+    @include columns;
+  }
+}
 
-    h2,
-    ol {
-      grid-column: 1 / span 4;
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 2.4vw, 2.25rem);
-    }
-
-    .station {
-      grid-area: 1 / 5 / 3 / -1;
-    }
+@media (min-width: 60.01rem) and (max-height: 46rem) {
+  .thesis {
+    @include columns;
   }
 }
 
@@ -238,71 +255,72 @@ $cables: (
   }
 }
 
+// A phone on its side is too low for all of this, it gets the still picture.
 @include moves {
-  .thesis {
-    height: 340svh;
-    padding-block: 0;
-    view-timeline: --station;
+  @media (min-height: 32rem) {
+    .thesis {
+      height: 340svh;
+      padding-block: 0;
+      view-timeline: --station;
 
-    .stage {
-      position: sticky;
-      top: 0;
-      height: 100svh;
-      display: flex;
-      flex-direction: column;
-      padding: 13svh 0 5svh;
-    }
+      .stage {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        padding: 13svh 0 5svh;
+      }
 
-    // One sentence at a time, all of them in the same place.
-    ol {
-      display: grid;
-      flex: none;
-    }
+      // One sentence at a time, all of them in the same place.
+      ol {
+        display: grid;
+        flex: none;
+      }
 
-    li {
-      grid-area: 1 / 1;
-      mask: linear-gradient(90deg, #0000 30%, #000 40% 60%, #0000 70%) 50% 0 / 500% 100% no-repeat;
-      animation: caption linear both;
-      animation-timeline: --station;
-    }
+      li {
+        grid-area: 1 / 1;
+        mask: linear-gradient(90deg, #0000 30%, #000 40% 60%, #0000 70%) 50% 0 / 500% 100% no-repeat;
+        animation: caption linear both;
+        animation-timeline: --station;
+      }
 
-    $beats: 0, 8, 24, 34;
+      $beats: 0, 8, 24, 34;
 
-    @for $i from 1 through 4 {
-      li:nth-child(#{$i}) {
-        $from: if(sass($i == 1): 2%; else: minute(list.nth($beats, $i)));
-        $to: if(sass($i == 4): 100%; else: minute(list.nth($beats, $i + 1)) + 0.5%);
-        animation-range: contain $from contain $to;
+      @for $i from 1 through 4 {
+        li:nth-child(#{$i}) {
+          $from: if(sass($i == 1): 2%; else: minute(list.nth($beats, $i)));
+          $to: if(sass($i == 4): 100%; else: minute(list.nth($beats, $i + 1)) + 0.5%);
+          animation-range: contain $from contain $to;
+        }
+      }
+
+      li:last-child {
+        animation-name: caption-stays;
       }
     }
 
-    li:last-child {
-      animation-name: caption-stays;
-    }
-  }
+    .station {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+      @include scrub(station, --station, contain);
 
-  .station {
-    flex: 1;
-    height: auto;
-    min-height: 0;
-    @include scrub(station, --station, contain);
+      .bend {
+        animation: linear both;
+        animation-timeline: --station;
+        animation-range: contain;
+      }
 
-    .bend {
-      animation: linear both;
-      animation-timeline: --station;
-      animation-range: contain;
-    }
-
-    @each $name, $times in $cables {
-      .cable-#{$name} {
-        clip-path: none;
-        animation-name: cable-#{$name};
+      @each $name, $times in $cables {
+        .cable-#{$name} {
+          clip-path: none;
+          animation-name: cable-#{$name};
+        }
       }
     }
-  }
 
-  .port-4 {
-    @include scrub(appear, --station, contain minute(6.5) contain minute(8));
+    .port-4 {
+      @include scrub(appear, --station, contain minute(6.5) contain minute(8));
+    }
   }
 }
 

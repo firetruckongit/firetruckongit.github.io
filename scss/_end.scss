@@ -35,6 +35,7 @@
 
   .glow {
     opacity: 0.6;
+    mask: linear-gradient(#0000 calc(55vmax - 50svh), #000 calc(55vmax - 20svh)); // nothing at the top edge of this screen
   }
 
   .ridge {

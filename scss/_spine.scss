@@ -9,9 +9,9 @@ body {
   --column: calc(var(--spine) + var(--quill) + 1rem); // the text starts where the pencil ends
 
   @include tall {
-    --unit: calc((100vw - 3.75rem) / (var(--word, 280) - 19.65));
-    --spine: 2.75rem;
-    --column: 4.5rem;
+    --unit: calc((100vw - 2rem) / var(--word, 280));
+    --spine: calc(1rem + 19.65 * var(--unit));
+    --column: calc(var(--spine) + 1.75rem);
   }
 }
 
@@ -103,6 +103,7 @@ body {
 
 // Two screens of one website, the phone in front.
 .screens {
+  position: relative;
   padding: 0 8% 5% 0;
 
   img + img {
