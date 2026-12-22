@@ -1,0 +1,77 @@
+@use "sass:list";
+@use "sass:math";
+
+$ground: #222; // the original background of this site
+$muted: #9da39f;
+$dim: #868b87; // text the pencil has not reached yet, the darkest that is still easy to read
+$paper: #e6e9e6;
+$pencil: #2fb347; // sampled from the first render. Only the pencil may be green.
+
+// Everything that moves goes in here. Without it the page is a normal, readable, static page.
+// The pinned scenes need some room, so tiny windows and very big text get the static page too.
+@mixin moves {
+  @media (prefers-reduced-motion: no-preference) and ((min-height: 32rem) or ((min-height: 18rem) and (min-width: 40.01rem))) {
+    @supports (animation-timeline: view()) {
+      @content;
+    }
+  }
+}
+
+// Phones and other narrow windows, and all the others.
+@mixin tall($ratio: "1/1") {
+  @media (max-aspect-ratio: #{$ratio}), (max-width: 40rem) {
+    @content;
+  }
+}
+
+@mixin wide($ratio: "1/1") {
+  @media not ((max-aspect-ratio: #{$ratio}) or (max-width: 40rem)) {
+    @content;
+  }
+}
+
+// Plays an animation while an element (or a named timeline) scrolls through a range.
+@mixin scrub($name, $timeline: view(), $range: cover) {
+  animation: $name linear both;
+  animation-timeline: $timeline;
+  animation-range: $range;
+}
+
+// Same x for the same scroll distance: how far along the bend M0 0C0 .55 1 .45 1 1 is at height $y.
+@function bend($y) {
+  $lo: 0;
+  $hi: 1;
+
+  @for $i from 1 through 24 {
+    $t: math.div($lo + $hi, 2);
+
+    @if 1.65 * $t * (1 - $t) * (1 - $t) + 1.35 * $t * $t * (1 - $t) + $t * $t * $t < $y {
+      $lo: $t;
+    } @else {
+      $hi: $t;
+    }
+  }
+
+  @return $lo * $lo * (3 - 2 * $lo);
+}
+
+// Shading with the pencil. --shade goes from 0 to 1 and moves from the top left to the bottom right.
+$strokes: 11px; // from one stroke to the next
+
+// The strokes get wider until they touch.
+@mixin shaded {
+  mask:
+    linear-gradient(122deg, #000 calc(var(--shade) * 130% - 30%), #0000 calc(var(--shade) * 130%)),
+    repeating-linear-gradient(122deg, #000 0 calc(var(--shade) * #{$strokes}), #0000 min(var(--shade) * #{$strokes} + 1px, #{$strokes}) #{$strokes});
+  mask-composite: intersect;
+}
+
+// The green lines that go first.
+@mixin outlined {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(122deg, $pencil 0 1.5px, #0000 2.5px #{$strokes});
+  mask: linear-gradient(122deg, #000 calc(var(--shade) * 170% - 25%), #0000 calc(var(--shade) * 170%));
+  opacity: 0.55;
+}

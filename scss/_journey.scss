@@ -1,0 +1,734 @@
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "tokens" as *;
+
+// Five renders of the same scene, one camera.
+//
+// Every picture has a place in one shared world: x, y and width, where 1 is the width of the last render.
+// I matched them on the things they have in common (the pencil holder, then the speaker on the right).
+$pencils: 0.40256 0.4763 0.06864;
+$speaker: 0.39692 0.41456 0.17246;
+$room: 0.27174 0.12038 0.82125;
+$room-2: 0.27174 0.1084 0.82125;
+$tv: 0 0 1;
+$screen: 0.20938 0.01738 0.56211;
+$screen-crop: 0.2163 0.01738 0.54827; // the 16:9 part of the screen
+$names-crop: 0.5104 0.01738 0.2611; // its top right corner
+
+// How long everything takes, in svh of scrolling.
+$beats: (
+  "pencils": 45,
+  "to speaker": 65,
+  "speaker": 50,
+  "to room": 65,
+  "room": 35,
+  "to room-2": 25,
+  "room-2": 40,
+  "to tv": 45,
+  "tv": 50,
+  "to screen": 55,
+  "screen": 45,
+  "to names": 45,
+  "names": 55,
+  "out": 35,
+);
+
+@function total() {
+  $sum: 0;
+
+  @each $svh in map.values($beats) {
+    $sum: $sum + $svh;
+  }
+
+  @return $sum;
+}
+
+// at("room", 0.5) is the scroll position in the middle of that beat.
+@function at($beat, $part: 0) {
+  $sum: 0;
+
+  @each $name, $svh in $beats {
+    @if $name == $beat {
+      @return math.percentage(math.div($sum + $part * $svh, total()));
+    }
+
+    $sum: $sum + $svh;
+  }
+
+  @error "No beat called #{$beat}";
+}
+
+// The same as a point on the scroll timeline.
+@function moment($beat, $part: 0) {
+  @return contain at($beat, $part);
+}
+
+// The camera. For each stop: what it looks at, then "zoom, x, y" when it arrives and when it leaves.
+// Zoom 1 fills the screen. x and y work like object-position, a 4th number moves the picture down by svh.
+// On a screen that is less wide the camera turns right until the 5th, a part of the picture's width, fits.
+$wide: (
+  "pencils": ($pencils, 1.14 0.25 0 9, 1.1 0.2 0 8),
+  "speaker": ($speaker, 1.12 0.05 1, 1.08 0.3 0.95 0 0.945),
+  // Never further right or down than the last render, which has to fill the screen next.
+  "room": ($room, 1.16 0.15 0.68 0 0.8, 1.14 0.08 0.65 0 0.8),
+  "room-2": ($room, 1.14 0.08 0.65 0 0.8, 1.12 0 0.6 0 0.8),
+  "tv": ($tv, 1 0.5 0.35, 1.03 0.5 0.3),
+  "screen": ($screen-crop, 1 1 0, 1.04 1 0),
+  "names": ($names-crop, 1 1 0, 1.06 1 0),
+);
+// On a phone the camera has to turn its head: from the pencils to the speaker, from me to the list.
+$tall: (
+  "pencils": ($pencils, 0.7 0.06 0 11, 0.68 0.06 0 11),
+  "speaker": ($speaker, 0.66 0 0.32, 0.62 1 0.32),
+  "room": ($room, 0.39 0.43 0.36, 0.385 0.43 0.36),
+  "room-2": ($room, 0.385 0.43 0.36, 0.38 0.43 0.36),
+  "tv": ($tv, 0.29 0.5 0.36, 0.3 0.5 0.36),
+  "screen": ($screen-crop, 0.42 0.42 0.36, 0.46 1 0.34),
+  "names": ($names-crop, 0.72 1 0.3, 0.78 1 0.28),
+);
+// Half a desktop screen, or anything else close to a square. Also with the text under the picture.
+$square: (
+  "pencils": ($pencils, 0.74 0.06 0 11, 0.72 0.06 0 11),
+  "speaker": ($speaker, 0.74 0 0.32, 0.7 1 0.32),
+  "room": ($room, 0.74 0.38 0.36, 0.73 0.38 0.36),
+  "room-2": ($room, 0.73 0.38 0.36, 0.72 0.38 0.36),
+  "tv": ($tv, 0.54 0.5 0.36, 0.56 0.5 0.36),
+  "screen": ($screen-crop, 0.5 0.5 0.28, 0.54 0.5 0.26),
+  "names": ($names-crop, 0.78 1 0.3, 0.84 1 0.28),
+);
+
+// Top left corner of a picture at zoom $k.
+@function left($k, $x, $fits: 0) {
+  @return min(#{$x} * (100vw - #{$k} * var(--w)), 100vw - #{$k * $fits} * var(--w));
+}
+
+@function top($k, $y, $down: 0) {
+  @return calc(#{$down * 1svh} + #{$y} * (100svh - #{$k * 0.5625} * var(--w)));
+}
+
+@mixin look($frame, $view) {
+  $k: list.nth($view, 1);
+  $z: math.div($k, list.nth($frame, 3));
+  $down: if(sass(list.length($view) > 3): list.nth($view, 4); else: 0);
+  $fits: if(sass(list.length($view) > 4): list.nth($view, 5); else: 0);
+
+  transform: translate(
+      calc(#{left($k, list.nth($view, 2), $fits)} + #{$z} * var(--w) * (var(--x) - #{list.nth($frame, 1)})),
+      calc(#{top($k, list.nth($view, 3), $down)} + #{$z} * var(--w) * (var(--y) - #{list.nth($frame, 2)}))
+    )
+    scale(calc(#{$z} * var(--s)));
+}
+
+// A steady zoom multiplies, it doesn't add. This easing turns the browser's straight line between two
+// scales into that curve, with a soft start and stop.
+@function zoom-ease($ratio) {
+  $points: ();
+
+  @for $i from 0 through 20 {
+    $t: math.div($i, 20);
+    $soft: $t * $t * (3 - 2 * $t);
+    $points: list.append($points, math.div(math.round(math.div(math.pow($ratio, $soft) - 1, $ratio - 1) * 10000), 10000), comma);
+  }
+
+  @return linear(#{$points});
+}
+
+@mixin camera($name, $stops, $inside: linear) {
+  @keyframes #{$name} {
+    $beat-names: map.keys($stops);
+
+    @each $beat, $stop in $stops {
+      $i: list.index($beat-names, $beat);
+      $frame: list.nth($stop, 1);
+
+      #{at($beat, 0)} {
+        @include look($frame, list.nth($stop, 2));
+        animation-timing-function: $inside;
+      }
+
+      #{if(sass($i == list.length($beat-names)): 100%; else: at($beat, 1))} {
+        @include look($frame, list.nth($stop, 3));
+
+        @if $i < list.length($beat-names) {
+          $next: map.get($stops, list.nth($beat-names, $i + 1));
+          $z0: math.div(list.nth(list.nth($stop, 3), 1), list.nth($frame, 3));
+          $z1: math.div(list.nth(list.nth($next, 2), 1), list.nth(list.nth($next, 1), 3));
+
+          @if math.abs($z1 - $z0) > 0.001 {
+            animation-timing-function: zoom-ease(math.div($z1, $z0));
+          }
+        }
+      }
+    }
+  }
+}
+
+// What the camera sees moves with it. On top of that everything has a moment to come and one to go.
+@mixin on-camera($moments...) {
+  $animations: (var(--camera) linear both,);
+  $ranges: (contain,);
+
+  @each $name, $from, $to in $moments {
+    $animations: list.append($animations, $name linear both, comma);
+    $ranges: list.append($ranges, #{$from} #{$to}, comma);
+  }
+
+  animation: $animations;
+  animation-timeline: --journey;
+  animation-range: $ranges;
+}
+
+@mixin place($frame) {
+  --x: #{list.nth($frame, 1)};
+  --y: #{list.nth($frame, 2)};
+  --s: #{list.nth($frame, 3)};
+}
+
+// Things drawn on the pictures: a box around a point of the world, sized for the zoom it is seen at.
+@mixin mark($x, $y, $width, $height, $frame, $zoom: 1.1) {
+  $z: math.div($zoom, list.nth($frame, 3));
+  @include place(($x - $width * 0.5) ($y - $height * 0.5) math.div(1, $z));
+  width: calc(#{$width * $z} * var(--w));
+  height: calc(#{$height * $z} * var(--w));
+  stroke-width: math.div(0.3, $width * $z); // about 4px at any size
+}
+
+// Without scroll animations: the renders one under another.
+
+.journey {
+  padding: 20svh var(--gutter) 10svh;
+
+  figure {
+    max-width: 80rem;
+    margin: 0 auto 4rem;
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    max-width: 24ch;
+    font-size: clamp(1.375rem, 2.5vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  // The video starts by itself, so it needs a switch. Stopping it moves its frames out of the box,
+  // and then you see the background: the same picture, standing still.
+  video {
+    width: 100%;
+    background: url("../img/modelling.avif") 0 0 / 100% 100%;
+  }
+
+  &:has(:checked) video {
+    object-position: 0 200vh;
+  }
+
+  .stop {
+    display: flex;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-top: 0.5rem;
+    padding: 0.25rem 0;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    cursor: pointer;
+  }
+
+  input {
+    accent-color: $paper;
+    cursor: inherit;
+  }
+
+  .label,
+  .ring {
+    display: none;
+  }
+
+  // The top right corner of that picture in its real size, to read the list.
+  .names img {
+    max-width: min(100%, 40rem);
+    aspect-ratio: 16 / 9;
+    object-fit: none;
+    object-position: 100% 0;
+  }
+
+  // Without the video its caption belongs to the picture above.
+  @media (prefers-reduced-motion: reduce) {
+    video,
+    .stop {
+      display: none;
+    }
+
+    .modelling {
+      margin-top: -4rem;
+    }
+  }
+}
+
+// Where the tip of the first pencil is on the screen, and how much bigger it is than the one that draws.
+@mixin tip($stops) {
+  $view: list.nth(map.get($stops, "pencils"), 2);
+  $k: list.nth($view, 1);
+
+  --tip-x: calc(#{left($k, list.nth($view, 2))} + #{$k * 0.13125} * var(--w));
+  --tip-y: calc(#{top($k, list.nth($view, 3), list.nth($view, 4))} + #{$k * 0.03229} * var(--w));
+  --tip-size: calc(#{$k * 0.2024} * var(--w));
+}
+
+main {
+  --w: min(100vw - 2 * var(--gutter), 80rem);
+  --tip-x: calc(50vw - 0.36875 * var(--w));
+  --tip-y: calc(20svh + 0.03229 * var(--w));
+}
+
+@include moves {
+  main {
+    --w: max(100vw, 177.78svh); // width of a 16:9 picture that fills the screen
+    --camera: camera-wide;
+    @include tip($wide);
+
+    @include tall("4/3") {
+      --camera: camera-tall;
+      --w: min(380vw, 177.78svh); // as high as the screen, unless that shows too little of its width
+      @include tip($tall);
+    }
+
+    @media (min-aspect-ratio: 9/10) and (max-aspect-ratio: 4/3) {
+      --camera: camera-square;
+      @include tip($square);
+    }
+  }
+
+  .journey {
+    height: calc(#{total() * 1svh} + 100svh);
+    padding: 0;
+    scroll-margin-top: -40svh; // the link in the nav goes to the first caption, fully written
+    view-timeline: --blender 50%, --journey;
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+      isolation: isolate;
+    }
+
+    figure {
+      display: contents;
+    }
+
+    // Everything the camera sees.
+    img,
+    video,
+    .label,
+    .ring,
+    .stage::before {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: var(--w);
+      max-width: none;
+      transform-origin: 0 0;
+      pointer-events: none;
+    }
+
+    // Soft edges, so a picture that no longer fills the screen melts into the next one.
+    img {
+      --left: 6%;
+      --right: 6%;
+      --top: 6%;
+      --bottom: 0%;
+      mask:
+        linear-gradient(90deg, #0000, #000 var(--left) calc(100% - var(--right)), #0000),
+        linear-gradient(#0000, #000 var(--top) calc(100% - var(--bottom)), #0000);
+      mask-composite: intersect;
+    }
+
+    .pencils img {
+      --left: 3%;
+      --right: 22%;
+      --top: 17%;
+      z-index: 6;
+      @include place($pencils);
+      @include on-camera((leave, moment("to speaker", 0.12), moment("to speaker", 0.62)));
+    }
+
+    // Edges that touch the edge of the screen only get soft when the camera leaves.
+    .speaker img {
+      --left: var(--soft);
+      --bottom: var(--soft);
+      z-index: 5;
+      @include place($speaker);
+      @include on-camera(
+        (enter, moment("to speaker"), moment("to speaker", 0.12)),
+        (soften, moment("to room"), moment("to room", 0.25)),
+        (leave, moment("to room", 0.25), moment("to room", 0.8))
+      );
+    }
+
+    .room img {
+      --left: 0%;
+      z-index: 4;
+      @include place($room);
+      @include on-camera(
+        (enter, moment("to room"), moment("to room", 0.25)),
+        (leave, moment("to room-2", 0.1), moment("to room-2", 0.9))
+      );
+    }
+
+    .room-2 img {
+      --left: var(--soft);
+      z-index: 3;
+      @include place($room-2);
+      @include on-camera(
+        (enter, moment("to room-2"), moment("to room-2", 0.1)),
+        (soften, moment("to tv"), moment("to tv", 0.08)),
+        (leave, moment("to tv", 0.08), moment("to tv", 0.55))
+      );
+    }
+
+    .tv img {
+      --left: 0%;
+      --right: 0%;
+      --top: 0%;
+      z-index: 1;
+      @include place($tv);
+      @include on-camera((enter, moment("to tv"), moment("to tv", 0.08)));
+    }
+
+    video,
+    .names img {
+      max-width: none;
+      height: calc(0.5486 * var(--w));
+      object-fit: fill;
+      @include place($screen);
+    }
+
+    video {
+      z-index: 2;
+      @include on-camera((enter, moment("to tv"), moment("to tv", 0.08)));
+    }
+
+    .names img {
+      mask: none;
+      z-index: 3;
+      @include on-camera((enter, moment("to names", 0.1), moment("to names", 0.6)));
+    }
+
+    .label,
+    .ring {
+      z-index: 9;
+      overflow: visible;
+      stroke-dasharray: 1 1.1;
+    }
+
+    .label {
+      @include mark(0.42086, 0.47945, 0.01185, 0.00345, $pencils);
+      @include on-camera(
+        (draw, contain 0%, moment("pencils", 0.7)),
+        (vanish, moment("to speaker", 0.1), moment("to speaker", 0.4))
+      );
+      stroke-width: 7;
+    }
+
+    // Place and size on the pictures, then when it gets drawn and when it goes.
+    $rings: (
+      "speaker": (0.41429 0.4925 0.0285 0.033, $speaker, moment("to speaker", 0.8), moment("speaker", 0.2), "to room"),
+      "room": (0.41429 0.4972 0.036 0.055, $room, moment("room", 0.05), moment("room", 0.5), "to tv"),
+      "tv": (0.69375 0.3723 0.041 0.05, $tv, moment("tv", 0.05), moment("tv", 0.4), "to screen"),
+      "names": (0.7305 0.0622 0.038 0.0162, $names-crop, moment("names", 0.05), moment("names", 0.4), "out"),
+    );
+
+    @each $name, $ring in $rings {
+      $box: list.nth($ring, 1);
+      $out: list.nth($ring, 5);
+
+      .ring-#{$name} {
+        @include mark(list.nth($box, 1), list.nth($box, 2), list.nth($box, 3), list.nth($box, 4), list.nth($ring, 2));
+        @include on-camera(
+          (draw, list.nth($ring, 3), list.nth($ring, 4)),
+          (erase, moment($out), moment($out, 0.3))
+        );
+      }
+    }
+
+    @include tall("4/3") {
+      .pencils img {
+        --bottom: 14%;
+      }
+
+      .speaker img,
+      .room img,
+      .room-2 img,
+      .tv img {
+        --left: 3%;
+        --right: 3%;
+        --top: 16%;
+        --bottom: 16%;
+      }
+    }
+
+    // The pencil alone, cut out of the first render, over the veil. It is there before the floor is.
+    .stage::before {
+      content: "";
+      z-index: 9;
+      aspect-ratio: 16 / 9;
+      background: url("../img/pencils.avif") 0 0 / 100% 100%;
+      clip-path: polygon(13.09% 5.6%, 13.18% 5.6%, 14.2% 7.9%, 15.72% 11.3%, 18.4% 24%, 18.93% 26.6%, 15.95% 24.9%, 13.22% 12.6%, 13.1% 8.4%);
+      @include place($pencils);
+      @include on-camera(
+        (appear, entry 86%, entry 92%),
+        (leave, moment("to speaker", 0.12), moment("to speaker", 0.62))
+      );
+    }
+
+    // The ground colour over the pictures. It fades away on arrival, at the end the pencil shades it back in.
+    .stage::after {
+      content: "";
+      position: absolute;
+      z-index: 8;
+      inset: 0;
+      background: $ground;
+      pointer-events: none;
+      @include shaded;
+      animation: vanish linear both, shade-over linear forwards;
+      animation-timeline: --journey;
+      animation-range: entry 86% contain 2.5%, moment("out") contain 100%;
+    }
+
+    .names::after {
+      z-index: 7;
+      pointer-events: none;
+      @include outlined;
+      @include scrub(shade, --journey, moment("out") contain 100%);
+    }
+
+    figcaption {
+      position: absolute;
+      z-index: 10;
+      // Room for the shadow, the mask would cut it off.
+      padding: 1.5rem;
+      margin: -1.5rem;
+      text-shadow: 0 0 1.25rem rgb(34 34 34 / 0.9), 0 0 0.25rem rgb(34 34 34 / 0.6);
+      pointer-events: none;
+      // An opaque window with soft sides, 5 times as wide as the text. Sliding it writes the text and wipes it.
+      mask: linear-gradient(90deg, #0000 30%, #000 40% 60%, #0000 70%) 50% 0 / 500% 100% no-repeat;
+      animation: caption linear both;
+      animation-timeline: --journey;
+    }
+  }
+
+  // It comes while the camera arrives and goes when it leaves.
+  $captions: (
+    "pencils": moment("pencils") moment("to speaker", 0.28),
+    "speaker": moment("to speaker", 0.7) moment("to room", 0.28),
+    "room": moment("to room", 0.7) moment("to room-2", 0.28),
+    "room-2": moment("to room-2", 0.7) moment("to tv", 0.28),
+    "tv": moment("to tv", 0.7) moment("to screen", 0.28),
+    "modelling": moment("to screen", 0.7) moment("to names", 0.28),
+    "names": moment("to names", 0.7) moment("out", 0.28),
+  );
+
+  @each $name, $range in $captions {
+    .journey .#{$name} figcaption {
+      animation-range: $range;
+    }
+  }
+
+  // Tab only stops at the switch while you can see it.
+  .stop {
+    pointer-events: auto;
+    animation: present linear both;
+    animation-timeline: --journey;
+    animation-range: map.get($captions, "modelling");
+  }
+
+  // Each caption sits where its picture leaves room.
+  .journey figcaption {
+    left: var(--gutter);
+    top: 27svh;
+    max-width: calc(18ch + 3rem);
+    font-size: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  @include wide("4/3") {
+    .journey .pencils figcaption {
+      left: 47vw;
+      top: 60svh;
+    }
+
+    .journey .tv figcaption {
+      // On the wall between the shelf and the floor.
+      left: 50%;
+      top: min(0.35 * (100svh - 0.5625 * var(--w)) + 0.445 * var(--w), 100svh - 3rem);
+      width: max-content;
+      max-width: 60vw;
+      margin: 0;
+      translate: -50% -50%;
+      font-size: clamp(1.25rem, 2.2vw, 2.25rem);
+    }
+
+    .journey .modelling figcaption {
+      top: auto;
+      bottom: 12svh;
+    }
+
+    .journey .names figcaption {
+      top: 34svh;
+    }
+  }
+
+  @include tall("4/3") {
+    .journey figcaption {
+      top: 80svh;
+      max-width: calc(26ch + 3rem);
+      font-size: clamp(1.375rem, 5.6vw, 2.5rem);
+    }
+
+    // This picture goes on under the text.
+    .journey .names figcaption {
+      inset: 70svh 0 0;
+      max-width: none;
+      margin: 0;
+      padding: 10svh var(--gutter) 0;
+      background: linear-gradient(rgb(34 34 34 / 0), $ground 9svh);
+    }
+  }
+
+  // The landing: the pencil that drew the line turns over and drops into the holder.
+  .thread-about .quill {
+    --out-by: calc(var(--line-x) - var(--tail-x));
+    --in-by: calc(var(--tip-x) - var(--line-x));
+    left: var(--tail-x);
+    animation: quill-out linear both, quill-in linear both;
+    animation-timeline: --bend-out, --bend-in;
+    animation-composition: replace, add;
+
+    img {
+      animation: appear 0s 4.6s both, quill-lands linear both, vanish linear forwards;
+      animation-timeline: auto, --journey, --journey;
+      animation-range: normal, entry 58% entry 88%, entry 90% entry 100%;
+    }
+  }
+
+  .thread-about {
+    timeline-scope: --bend-out, --bend-in;
+  }
+
+  .bend-out {
+    view-timeline: --bend-out 50%;
+  }
+
+  .bend-in {
+    view-timeline: --bend-in 50%;
+  }
+}
+
+@include camera(camera-wide, $wide);
+@include camera(camera-tall, $tall, cubic-bezier(1, 0, 0.4, 1));
+@include camera(camera-square, $square, cubic-bezier(1, 0, 0.4, 1));
+
+@property --soft {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes soften {
+  to {
+    --soft: 7%;
+  }
+}
+
+// Hidden pictures cost nothing.
+@keyframes enter {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1.05px;
+  }
+}
+
+@keyframes erase {
+  to {
+    stroke-dashoffset: -1.05px;
+  }
+}
+
+@keyframes caption {
+  from {
+    mask-position: 87.5% 0;
+  }
+
+  38%,
+  76% {
+    mask-position: 50% 0;
+  }
+
+  to {
+    mask-position: 12.5% 0;
+  }
+}
+
+@keyframes present {
+  from,
+  to {
+    visibility: hidden;
+  }
+
+  1%,
+  99% {
+    visibility: visible;
+  }
+}
+
+@keyframes shade-over {
+  from {
+    --shade: 0;
+    opacity: 1;
+  }
+
+  to {
+    --shade: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes quill-lands {
+  to {
+    rotate: 123deg;
+    scale: tan(atan2(var(--tip-size), var(--quill)));
+  }
+}
+
+@keyframes quill-out {
+  @for $i from 0 through 12 {
+    #{math.percentage(math.div($i, 12))} {
+      translate: calc(#{bend(math.div($i, 12))} * var(--out-by));
+    }
+  }
+}
+
+@keyframes quill-in {
+  @for $i from 0 through 12 {
+    #{math.percentage(math.div($i, 12))} {
+      translate: calc(#{bend(math.div($i, 12))} * var(--in-by));
+    }
+  }
+}

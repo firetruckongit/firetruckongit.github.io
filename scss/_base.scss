@@ -1,0 +1,175 @@
+@use "tokens" as *;
+
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("../fonts/hubot-sans-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
+@font-face {
+  font-family: "Hubot Sans";
+  src: url("../fonts/hubot-sans-latin-ext.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA;
+}
+
+// tan(atan2(a, b)) is how CSS divides two lengths. Safari only gets it right when it knows they are lengths.
+@each $name in (--quill, --tip-size, --reach, --metre) {
+  @property #{$name} {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 1px;
+  }
+}
+
+:root {
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --tag: clamp(min(1.4rem, 6.9vw), 2.6vw, 2.75rem); // the line under the name
+  --quill: calc(3.82 * var(--tag)); // width of the pencil picture, 275 / 72 em
+  --line: calc(0.0764 * var(--tag)); // width of its line, 5.5 / 72 em
+  color-scheme: dark;
+  scrollbar-color: #555 $ground;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: $ground;
+  color: $paper;
+  font: 400 1.125rem/1.5 "Hubot Sans", system-ui, sans-serif;
+  text-wrap: pretty;
+  // The sections name their scroll timelines, the nav and the pencils listen to them.
+  timeline-scope: --about, --blender, --journey, --fs, --site, --end;
+}
+
+main {
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid $paper;
+  outline-offset: 4px;
+}
+
+abbr[title] {
+  text-decoration: none;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.nav {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(0.5rem, 3.1vw, 2.5rem);
+  padding: 1.1rem var(--gutter);
+  font-size: clamp(min(0.875rem, 4.2vw), 1.1vw, 1.0625rem);
+  font-weight: 500;
+  pointer-events: none;
+
+  // Keeps the links readable over the renders.
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 -1.5rem;
+    background: linear-gradient($ground 55%, rgb(34 34 34 / 0));
+  }
+
+  a {
+    padding-block: 0.25rem;
+    text-decoration: none;
+    pointer-events: auto;
+    background: linear-gradient($pencil, $pencil) 0 100% / 0 2px no-repeat;
+
+    &:hover {
+      background-size: 100% 2px;
+    }
+  }
+}
+
+@include moves {
+  .nav::before {
+    @include scrub(appear, scroll(root), 0 50svh);
+  }
+
+  // Underlines the section you are in, as far as you have read it.
+  .nav a {
+    animation: underline linear;
+
+    @each $id, $timeline in ("about": --about, "blender": --blender, "formula-student": --fs, "site": --site) {
+      &[href="##{$id}"] {
+        animation-timeline: $timeline;
+      }
+    }
+
+    &:last-child {
+      animation-fill-mode: forwards; // nothing comes after it
+    }
+  }
+}
+
+@keyframes underline {
+  from {
+    background-size: 0 2px;
+  }
+
+  to {
+    background-size: 100% 2px;
+  }
+}

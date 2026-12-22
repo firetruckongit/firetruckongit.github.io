@@ -1,0 +1,149 @@
+@use "sass:math";
+@use "tokens" as *;
+
+// One pencil draws the whole page. Its parts:
+//   .hand    a word made of single strokes, written by .nib
+//   .thread  the line between sections, followed by .quill, always in the middle of the screen
+
+@property --t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+.hand path,
+.label path,
+.ring,
+.bend,
+.trace {
+  fill: none;
+  stroke: $pencil;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hand {
+  overflow: visible;
+
+  // --t goes from 0 to 1. A stroke starts at --a and takes --d of it, the nib is always at --t.
+  path {
+    stroke-width: 5.5;
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: calc(1.05px * (1 - clamp(0, (var(--t) - var(--a)) / var(--d), 1)));
+  }
+
+  .nib {
+    offset-distance: calc(var(--t) * 100%);
+    offset-rotate: 0deg;
+  }
+}
+
+.thread {
+  position: relative;
+  pointer-events: none;
+
+  .line {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: var(--line);
+    margin-left: calc(-0.5 * var(--line));
+    background: $pencil;
+  }
+
+  .quill {
+    display: none;
+  }
+}
+
+.bend {
+  position: absolute;
+  overflow: visible;
+  max-width: none;
+
+  path {
+    stroke-width: var(--line);
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+// The pencil leaves the paper and comes back to it.
+@keyframes lift {
+  to {
+    opacity: 0;
+    translate: 1.5rem -2rem;
+  }
+}
+
+@keyframes put-down {
+  from {
+    opacity: 0;
+    translate: 1.5rem -2rem;
+  }
+}
+
+@keyframes draw-down {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes bend-down {
+  from {
+    clip-path: inset(0 -9px 100%);
+  }
+
+  to {
+    clip-path: inset(0 -9px);
+  }
+}
+
+@include moves {
+  .thread {
+    .line,
+    .bend {
+      // A timeline that is one line high: 0% when the top edge crosses mid-screen, 100% when the bottom does.
+      view-timeline-inset: 50%;
+    }
+
+    .line {
+      view-timeline-name: --line;
+      transform-origin: top;
+      @include scrub(draw-down, --line);
+    }
+
+    .bend {
+      @include scrub(bend-down, view(50%));
+    }
+
+    .quill {
+      display: block;
+      position: sticky;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+
+      // The tip is at 8.97% / 93.15% of the picture. That point sits on the line.
+      img {
+        position: absolute;
+        width: var(--quill);
+        max-width: none;
+        left: calc(var(--quill) * -0.0897);
+        bottom: calc(var(--quill) * -0.0898);
+        transform-origin: 8.97% 93.15%;
+      }
+    }
+  }
+}

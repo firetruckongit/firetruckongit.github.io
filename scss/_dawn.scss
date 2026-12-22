@@ -1,0 +1,301 @@
+@use "sass:list";
+@use "sass:math";
+@use "tokens" as *;
+
+// Name, sunrise and the first lines about me.
+
+$words: "beginners", "experiments", "tests", "learning"; // the old tagline went through these
+$handwriting: 2.4s;
+
+.dawn {
+  --name: min(38.9vw, 72svh);
+  --base: min(66svh, 100svh - 6.2 * var(--tag)); // where the name stands
+  --ridge: max(100vw, 150svh); // width of the mountains
+  --top: calc(57svh - 0.082 * var(--ridge)); // top edge of the ground on the first screen
+  --tag-top: calc(100svh - 5.4 * var(--tag) - var(--top));
+  // Where the handwriting ends: after 4.05em of "Website " and 500.5 / 72 em of strokes, 207.8 / 72 em down.
+  --tail-x: calc(var(--gutter) + 11 * var(--tag));
+  --tail-y: calc(var(--tag-top) + 2.72 * var(--tag)); // a hair higher, so the two lines overlap
+  --line-x: 72vw;
+  --bend-out: 34svh;
+  --bend-in: 62svh;
+
+  @include tall {
+    --line-x: calc(100vw - 2.75rem);
+  }
+}
+
+.sky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.name {
+  position: absolute;
+  // The ink of "dıno" is 2.3625em wide and starts 0.03em in, so this centres what you see.
+  left: calc(50% - 1.2112 * var(--name));
+  top: calc(var(--base) - 0.884 * var(--name)); // 0.884em is where this font keeps its baseline
+  font-size: var(--name);
+  font-weight: 700;
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+// The dot of the i is the sun. Both layers share its centre.
+.sun,
+.glow {
+  position: absolute;
+  left: calc(50% - 0.351 * var(--name));
+  top: calc(var(--base) - 0.7 * var(--name));
+  border-radius: 50%;
+}
+
+.sun {
+  width: calc(0.2 * var(--name));
+  aspect-ratio: 1;
+  margin: calc(-0.1 * var(--name));
+  background: #fff;
+  box-shadow: 0 0 calc(0.12 * var(--name)) rgb(255 255 255 / 0.55);
+}
+
+// The light in the fog, measured from my own render every 100px away from its sun, then dimmed for the letters.
+.glow {
+  $grey: 125, 121, 109, 89, 72, 60, 52, 45, 40, 36, 34;
+  $stops: ();
+
+  @for $i from 1 through list.length($grey) {
+    $v: list.nth($grey, $i);
+    $stops: list.append($stops, rgb($v, $v, $v) ($i - 1) * 5.2vmax, comma);
+  }
+
+  width: 110vmax;
+  aspect-ratio: 1;
+  margin: -55vmax;
+  background: radial-gradient(circle, $stops);
+}
+
+.ridge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--ridge);
+  max-width: none;
+  translate: -50%;
+}
+
+.ridge-far {
+  top: calc(50svh - 0.1 * var(--ridge));
+  scale: -0.92 0.92;
+  opacity: 0.5;
+}
+
+.ground {
+  --fade: calc(0.2 * var(--ridge));
+  position: relative;
+  margin-top: calc(var(--top) - 100svh);
+  background:
+    linear-gradient(transparent, $ground) 0 var(--fade) / 100% var(--fade) no-repeat,
+    linear-gradient($ground, $ground) 0 calc(2 * var(--fade) - 1px) / 100% 100% no-repeat;
+}
+
+.tagline {
+  position: absolute;
+  top: var(--tag-top);
+  left: var(--gutter);
+  font-size: var(--tag);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+
+  del,
+  ins {
+    text-decoration: none;
+  }
+
+  .edit {
+    position: relative;
+    display: inline-block;
+  }
+
+  // 72 SVG units are 1em, so the strokes always fit the words they cross out.
+  .hand {
+    position: absolute;
+    top: -0.134em;
+    left: 0;
+    width: math.div(520em, 72);
+    max-width: none;
+  }
+}
+
+.about {
+  padding: calc(var(--tail-y) + 0.8 * var(--bend-out)) var(--gutter) calc(var(--bend-in) - 8svh);
+}
+
+.statement {
+  position: relative; // above the mountains, which reach this far on wide screens
+  max-width: calc(var(--line-x) - var(--gutter) - 4vw);
+  scroll-margin-top: max(10svh, 6rem);
+  font-size: clamp(1.75rem, 4.3vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.thread-about {
+  position: absolute;
+  z-index: 2;
+  inset: var(--tail-y) 0 calc(-1 * var(--tip-y));
+
+  .bend-out {
+    top: 0;
+    left: var(--tail-x);
+    width: calc(var(--line-x) - var(--tail-x));
+    height: var(--bend-out);
+  }
+
+  .line {
+    inset: var(--bend-out) auto var(--bend-in) var(--line-x);
+  }
+
+  .bend-in {
+    bottom: 0;
+    left: var(--tip-x);
+    width: calc(var(--line-x) - var(--tip-x));
+    height: var(--bend-in);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sun,
+  .glow {
+    animation: sunrise 1.8s cubic-bezier(0.16, 0.8, 0.3, 1) both;
+  }
+
+  .words {
+    position: relative;
+    animation: word-shown 2s step-end both;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      color: $paper;
+      animation:
+        word-list 2s step-end both,
+        word-typed 0.5s steps(9) 4 both;
+    }
+  }
+
+  .tagline .hand {
+    animation: write $handwriting linear 2.2s both;
+  }
+
+  .tagline .nib {
+    animation: appear 0.4s 2.2s both;
+  }
+}
+
+@keyframes sunrise {
+  from {
+    translate: 0 52svh;
+  }
+}
+
+@keyframes word-shown {
+  from {
+    color: transparent;
+  }
+}
+
+@keyframes word-list {
+  @each $word in $words {
+    #{math.div(list.index($words, $word) - 1, list.length($words)) * 100%} {
+      content: $word;
+    }
+  }
+
+  to {
+    content: "";
+  }
+}
+
+@keyframes word-typed {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  50%,
+  to {
+    clip-path: inset(0 -1em 0 0);
+  }
+}
+
+// The pencil flies in fast (the first fifth of its route), then writes at an even speed.
+@keyframes write {
+  from {
+    --t: 0;
+  }
+
+  14% {
+    --t: 0.2057;
+  }
+
+  to {
+    --t: 1;
+  }
+}
+
+@include moves {
+  .sun,
+  .glow {
+    animation-name: sunrise, sunset;
+    animation-duration: 1.8s, auto;
+    animation-timing-function: cubic-bezier(0.16, 0.8, 0.3, 1), linear;
+    animation-fill-mode: both;
+    animation-timeline: auto, scroll(root);
+    animation-range: normal, 0 90svh;
+  }
+
+  // From here on the pencil follows the scroll (see .thread-about), so this one hands over.
+  .tagline .nib {
+    animation: appear 0.4s 2.2s both, vanish 0s (2.2s + $handwriting) forwards;
+  }
+
+  // No sun, no light on the letters.
+  .name {
+    @include scrub(vanish, scroll(root), 15svh 58svh);
+  }
+
+  .about {
+    view-timeline: --about 50%;
+  }
+
+  .statement {
+    view-timeline: --ink 50%;
+  }
+
+  // The grey is 3:1 on the ground, enough for letters this big.
+  .ink {
+    color: transparent;
+    background: linear-gradient(90deg, $paper 49.6%, #6a6f6c 50.4%) 100% 0 / 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    @include scrub(ink, --ink);
+  }
+}
+
+@keyframes sunset {
+  to {
+    transform: translateY(46svh);
+  }
+}
+
+@keyframes ink {
+  to {
+    background-position: 0 0;
+  }
+}

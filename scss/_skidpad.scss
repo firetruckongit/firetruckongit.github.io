@@ -1,0 +1,245 @@
+@use "sass:math";
+@use "tokens" as *;
+
+// A skidpad run in metres. --d is how far the car has driven, everything else follows from it.
+
+$start: 22; // metres from the start of the path to the crossing
+$laps: 2 * 2 * math.$pi * (9.4 + 8.9); // two laps on each side, the timed one is tighter
+$end: $start + $laps;
+$steer: 9.6deg; // atan(wheelbase / radius) = atan(1.55 / 9.125)
+
+@property --d {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: #{$end + $start};
+}
+
+// The two numbers that scrolling moves.
+@property --laps {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: #{$start}; // where the car is between the start and the end of the laps
+}
+
+@property --away {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0; // -1 at the edge of the screen it comes from, 1 at the edge it leaves by
+}
+
+main {
+  --screen: max(100svh, 36rem); // height of the scene
+  --metre: min(100vw / 42, var(--screen) / 25); // on the screen
+  --reach: calc(0.5 * var(--screen)); // from the crossing to the edge the car comes from
+  --gap: 0px; // from the end of the pencil's line to the edge of the section
+
+  // The track lies on its side here, so the pencil stops at the first circle and goes on after the second.
+  @include tall {
+    --metre: min(100vw / 22.5, var(--screen) / 41);
+    --reach: 50vw;
+    --gap: calc(0.5 * var(--screen) - 19.75 * var(--metre));
+  }
+}
+
+.thread-track {
+  height: calc(80svh + var(--gap));
+  margin-bottom: calc(-1 * var(--gap));
+}
+
+.skidpad {
+  .stage {
+    position: relative;
+    height: var(--screen);
+    overflow: clip;
+  }
+}
+
+.track {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(42 * var(--metre));
+  max-width: none;
+  overflow: visible;
+  translate: -50% -50%;
+
+  @include tall {
+    rotate: 90deg;
+  }
+
+  .edge,
+  .cones,
+  .arm {
+    fill: none;
+    stroke: $paper;
+  }
+
+  .edge {
+    stroke-width: 0.05;
+    opacity: 0.35;
+  }
+
+  // Dots, one per cone: dashes without length, with round ends.
+  .cones {
+    stroke-width: 0.34;
+    stroke-linecap: round;
+    stroke-dasharray: 0 0.9999;
+    opacity: 0.85;
+  }
+
+  .trace {
+    stroke-width: 0.11;
+    stroke-dasharray: #{$end + $start};
+    stroke-dashoffset: calc((#{$end + $start} - var(--d)) * 1px);
+  }
+}
+
+// Its route is in centimetres. Chrome measures small curves roughly, in metres the car ended 1.5 m ahead of its line.
+.car {
+  offset-distance: calc(var(--d) * 100px);
+  scale: 0.01;
+  transform: scale(100);
+
+  .body,
+  .wing {
+    fill: $paper;
+  }
+
+  .wing {
+    fill: #aeb4b0;
+  }
+
+  .tyre {
+    fill: #6d7370;
+  }
+
+  .cockpit {
+    fill: $ground;
+  }
+
+  .arm {
+    stroke-width: 0.035;
+    opacity: 1;
+  }
+
+  // Front wheels: right for two laps, left for two, straight at both ends.
+  .steer {
+    transform-box: fill-box;
+    transform-origin: center;
+    rotate: calc(
+      #{$steer} *
+        (
+          clamp(0, (var(--d) - #{$start - 1.5}) / 1.5, 1) - 2 * clamp(0, (var(--d) - #{$start + $laps * 0.5 - 0.75}) / 1.5, 1) + clamp(0, (var(--d) - #{$end}) / 1.5, 1)
+        )
+    );
+  }
+}
+
+// Text on the grass inside the circles.
+.infield {
+  --shift: calc(9.125 * var(--metre));
+  position: absolute;
+  top: 50%;
+  left: calc(50% - var(--shift));
+  width: calc(10.6 * var(--metre));
+  translate: -50% -50%;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(0.8125rem, 0.87 * var(--metre), clamp(0.9375rem, 0.68 * var(--metre), 1.75rem));
+  line-height: 1.35;
+
+  & + & {
+    left: calc(50% + var(--shift));
+  }
+
+  h2 {
+    margin-bottom: 0.5em;
+    font-size: 1.7em;
+  }
+
+  @include tall {
+    top: calc(50% - var(--shift));
+    left: 50%;
+    width: calc(11.6 * var(--metre));
+
+    & + & {
+      top: calc(50% + var(--shift));
+      left: 50%;
+    }
+  }
+}
+
+@include moves {
+  main {
+    --screen: 100svh;
+  }
+
+  .skidpad {
+    height: 480svh;
+    view-timeline: --fs 50%, --run;
+
+    .stage {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  // The car takes the line over from the pencil in the middle of the screen, drives the run while the
+  // section is pinned, and hands it back in the middle again.
+  .car {
+    animation: appear linear backwards, vanish linear forwards;
+    animation-timeline: --fs;
+    animation-range: cover 0% cover 0.6%, cover 99.4% cover 100%;
+  }
+
+  .thread-track .quill img {
+    animation: put-down linear backwards, lift linear forwards;
+    animation-timeline: --track;
+    animation-range: cover 0% cover 7%, cover 95% cover 100%;
+  }
+
+  .thread-track {
+    view-timeline: --track 50%;
+  }
+
+  .thread-history .quill img {
+    @include scrub(put-down, --fs, cover 98.8% cover 100%);
+  }
+
+  // Keyframes hold plain numbers only: Firefox jumps between two formulas instead of blending them.
+  .track {
+    --d: calc(var(--laps) + var(--away) * tan(atan2(var(--reach), var(--metre))));
+    animation: drive-in linear backwards, drive-laps linear both, drive-out linear forwards;
+    animation-timeline: --run;
+    animation-range: entry 50% entry 100%, contain, exit 0% exit 50%;
+  }
+
+  .infield + .infield {
+    mask: linear-gradient(90deg, #000 40%, #0000 60%) 100% 0 / 250% 100% no-repeat;
+    @include scrub(infield, --run, contain 44% contain 56%);
+  }
+}
+
+@keyframes drive-in {
+  from {
+    --away: -1;
+  }
+}
+
+@keyframes drive-laps {
+  to {
+    --laps: #{$end};
+  }
+}
+
+@keyframes drive-out {
+  to {
+    --away: 1;
+  }
+}
+
+@keyframes infield {
+  to {
+    mask-position: 0 0;
+  }
+}
