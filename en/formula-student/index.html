@@ -59,11 +59,11 @@
     <ol class="road wide">
       <li>
         <h2>Now</h2>
-        <p>The test mule, a small vehicle made of hoverboard parts, can be driven live. The real C code controls it.</p>
+        <p>The test mule, our small vehicle made of hoverboard parts, can be driven live. The C code from the real one, written by a teammate, controls it.</p>
       </li>
       <li>
         <h2>In progress</h2>
-        <p>Parts of the race car: motor with inverter, wheel with gearbox, battery and precharge. Also a comparison of the test mule with the real vehicle, because its mass, friction and battery voltage are still estimates.</p>
+        <p>Simulating parts of the race car: motor with inverter, wheel with gearbox, battery and precharge. Also a comparison of the test mule with the real vehicle, because its mass, friction and battery voltage are still estimates.</p>
       </li>
       <li>
         <h2>The goal</h2>
@@ -106,7 +106,7 @@
     <div class="row">
       <div>
         <h3>The computer decides</h3>
-        <p>The same C code that runs on the chip of the real vehicle checks the safety rules and sends each motor its current, 100 times a second.</p>
+        <p>The C code from the real vehicle, written by a teammate, checks the safety rules and sends each motor its current, 100 times a second.</p>
       </div>
       <div class="plot">
         <svg viewBox="0 0 550 500" preserveAspectRatio="none" role="img" aria-label="Each motor gets 2.4 amps to drive and then 3.6 amps to brake."><g transform="matrix(1 0 0 -1 0 500)"><path d="M0 0H550"/><path class="data other" d="M0 300H20V0H400V360H550"/><path class="data" d="M50 0V240H250V0"/></g></svg>
@@ -116,7 +116,7 @@
     <div class="row">
       <div>
         <h3>The vehicle moves</h3>
-        <p>The motor model turns the current into force at the wheel, and the 3D model works out the contact with the ground, the motion and the speed.</p>
+        <p>The motor model turns the current into force at the wheel, and the physical model of the vehicle works out the contact with the ground, the motion and the speed.</p>
       </div>
       <div class="plot">
         <svg viewBox="0 0 550 1500" preserveAspectRatio="none" role="img" aria-label="The speed rises to 12 kilometres per hour, stays there and falls to zero when braking."><g transform="matrix(1 0 0 -1 0 1500)"><path d="M0 0H550"/><path class="data" d="M0 0H50L250 1200H400L532 10Q536 0 550 0"/></g></svg>
@@ -173,9 +173,9 @@
       <div>
         <h3>Me</h3>
         <ul>
-          <li>the basic model of the test vehicle, and the motor model with current control (FOC)</li>
+          <li>the physics of the test vehicle, and the motor model with current control (FOC)</li>
           <li>the simulation environment, and connecting the C code to the model</li>
-          <li>models of parts of the race car: motor with inverter, wheel with gearbox, battery and precharge</li>
+          <li>simulation models of parts of the race car: motor with inverter, wheel with gearbox, battery and precharge</li>
           <li>reviewing and merging the team’s work</li>
         </ul>
       </div>

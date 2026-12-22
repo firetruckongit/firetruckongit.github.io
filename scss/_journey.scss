@@ -320,29 +320,36 @@ main {
       }
     }
 
-    // The pencil alone, cut out of the first render, over the veil. It is there before the floor is.
+    // The pencil alone, cut out of the first render, over the dark. Its lower end stays in the dark too,
+    // because there it goes into the holder, which you can't see yet.
     .stage::before {
       content: "";
       z-index: 9;
       aspect-ratio: 16 / 9;
       background: url("../img/pencils.avif") 0 0 / 100% 100%;
       clip-path: polygon(13.09% 5.6%, 13.18% 5.6%, 14.2% 7.9%, 15.72% 11.3%, 18.4% 24%, 18.93% 26.6%, 15.95% 24.9%, 13.22% 12.6%, 13.1% 8.4%);
+      mask: linear-gradient(#000 11%, #0000 22%);
       @include place($pencils);
       @include on-camera(
-        (appear, entry 86%, entry 92%),
+        (appear, entry 85%, entry 89%),
         (leave, moment("to speaker", 0.12), moment("to speaker", 0.62))
       );
     }
 
-    // The ground colour over the pictures, until the pencil has arrived.
+    // The ground colour over the pictures. When the pencil has arrived, light spreads from where it went in,
+    // so the pencil and the holder around it are always equally bright.
     .stage::after {
       content: "";
       position: absolute;
       z-index: 8;
       inset: 0;
-      background: $ground;
+      background: radial-gradient(
+        circle at calc(var(--tip-x) + 0.17 * var(--tip-size)) calc(var(--tip-y) + 0.48 * var(--tip-size)),
+        rgb(34 34 34 / 0) calc(var(--light) * 170vmax - 40vmax),
+        $ground calc(var(--light) * 170vmax)
+      );
       pointer-events: none;
-      @include scrub(vanish, --journey, entry 86% contain 3%);
+      @include scrub(light, --journey, entry 95.5% contain 11%); // the other pencil is gone by then
     }
 
     figcaption {
@@ -415,6 +422,19 @@ main {
   syntax: "<percentage>";
   inherits: false;
   initial-value: 0%;
+}
+
+@property --light {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes light {
+  to {
+    --light: 1;
+    visibility: hidden;
+  }
 }
 
 @keyframes soften {

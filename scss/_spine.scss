@@ -32,6 +32,7 @@ body {
 .thread-work {
   --overlap: 0px;
   position: absolute;
+  z-index: 2; // its pencil flies into the next section, which would cover it
   inset: calc(-1 * var(--overlap)) 0 calc(-1 * var(--tip-y)) var(--spine);
 
   .bend-out {
@@ -162,7 +163,7 @@ body {
       img {
         animation: put-down linear backwards, quill-lands linear both, vanish linear forwards;
         animation-timeline: --work, --journey, --journey;
-        animation-range: cover 0% cover 1.5%, entry 58% entry 88%, entry 90% entry 100%;
+        animation-range: cover 0% cover 1.5%, entry 56% entry 86%, entry 88% entry 95%;
       }
     }
   }

@@ -60,11 +60,11 @@
     <ol class="road wide">
       <li>
         <h2>Sad</h2>
-        <p>Test mule, malo vozilo od dijelova hoverboarda, vozi se uživo. Upravlja njime pravi C kod.</p>
+        <p>Test mule, naše malo vozilo od dijelova hoverboarda, vozi se uživo. Upravlja njime C kod sa stvarnog vozila, koji je napravio kolega.</p>
       </li>
       <li>
         <h2>U izradi</h2>
-        <p>Dijelovi bolida: motor s inverterom, kotač s mjenjačem, baterija i prednabijanje. Uz to usporedba test mule s pravim vozilom, jer su masa, trenje i napon baterije zasad procjene.</p>
+        <p>Simulacija dijelova bolida: motor s inverterom, kotač s mjenjačem, baterija i prednabijanje. Uz to usporedba test mule s pravim vozilom, jer su masa, trenje i napon baterije zasad procjene.</p>
       </li>
       <li>
         <h2>Cilj</h2>
@@ -107,7 +107,7 @@
     <div class="row">
       <div>
         <h3>Računalo odlučuje</h3>
-        <p>Isti C kod koji radi na čipu pravog vozila provjeri sigurnosna pravila i svakom motoru pošalje struju, 100 puta u sekundi.</p>
+        <p>C kod sa stvarnog vozila, koji je napravio kolega, provjeri sigurnosna pravila i svakom motoru pošalje struju, 100 puta u sekundi.</p>
       </div>
       <div class="plot">
         <svg viewBox="0 0 550 500" preserveAspectRatio="none" role="img" aria-label="Svaki motor dobiva 2,4 ampera za pogon, a zatim 3,6 ampera za kočenje."><g transform="matrix(1 0 0 -1 0 500)"><path d="M0 0H550"/><path class="data other" d="M0 300H20V0H400V360H550"/><path class="data" d="M50 0V240H250V0"/></g></svg>
@@ -117,7 +117,7 @@
     <div class="row">
       <div>
         <h3>Vozilo se pomakne</h3>
-        <p>Model motora struju pretvara u silu na kotaču, a 3D model računa dodir s podom, gibanje i brzinu.</p>
+        <p>Model motora struju pretvara u silu na kotaču, a fizikalni model vozila računa dodir s podom, gibanje i brzinu.</p>
       </div>
       <div class="plot">
         <svg viewBox="0 0 550 1500" preserveAspectRatio="none" role="img" aria-label="Brzina naraste na 12 kilometara na sat, ostane tamo i pri kočenju padne na nulu."><g transform="matrix(1 0 0 -1 0 1500)"><path d="M0 0H550"/><path class="data" d="M0 0H50L250 1200H400L532 10Q536 0 550 0"/></g></svg>
@@ -174,9 +174,9 @@
       <div>
         <h3>Ja</h3>
         <ul>
-          <li>osnovni model ispitnog vozila i model motora s regulacijom struje (FOC)</li>
+          <li>fizika ispitnog vozila i model motora s regulacijom struje (FOC)</li>
           <li>simulacijsko okruženje i spajanje C koda s modelom</li>
-          <li>modeli dijelova bolida: motor s inverterom, kotač s mjenjačem, baterija i prednabijanje</li>
+          <li>simulacijski modeli dijelova bolida: motor s inverterom, kotač s mjenjačem, baterija i prednabijanje</li>
           <li>pregled i spajanje rada kolega</li>
         </ul>
       </div>
