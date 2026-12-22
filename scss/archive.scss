@@ -20,6 +20,7 @@ $height: 68px;
     repeating-linear-gradient(90deg, $ground 0 1px, #0000 1px calc(100% / #{$years * 12})) 0 0 / 100% 7px no-repeat,
     $paper;
   view-transition-name: years;
+  container-type: inline-size;
 
   a {
     color: inherit;
@@ -44,40 +45,32 @@ $height: 68px;
     padding: 16px 4px 4px;
     translate: -50%;
     font-weight: 600;
+    white-space: nowrap;
 
     &[aria-current] {
       font-weight: 800;
 
-      // The pencil mark: this is the one you are looking at.
+      // The one you are looking at, marked in pencil for as long as it was online.
       &::before {
         content: "";
         position: absolute;
         top: 0;
-        left: calc(50% - 2px);
-        width: 4px;
-        height: 16px;
+        left: calc(50% + (var(--on) - var(--at)) / #{$years} * 100cqw);
+        width: calc((var(--off) - var(--on)) / #{$years} * 100cqw);
+        height: 5px;
         background: $pencil;
       }
     }
   }
 
-  > b,
-  > span {
+  p {
     position: absolute;
     bottom: 6px;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  > b {
     left: 16px;
-  }
-
-  > span {
-    right: 16px;
+    margin: 0;
+    font-size: 14px;
 
     a {
-      margin-left: 12px;
       text-decoration: underline;
       text-underline-offset: 3px;
     }
