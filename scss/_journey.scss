@@ -3,32 +3,24 @@
 @use "sass:math";
 @use "tokens" as *;
 
-// Five renders of the same scene, one camera.
+// Four renders of the same scene, one camera.
 //
 // Every picture has a place in one shared world: x, y and width, where 1 is the width of the last render.
 // I matched them on the things they have in common (the pencil holder, then the speaker on the right).
 $pencils: 0.40256 0.4763 0.06864;
 $speaker: 0.39692 0.41456 0.17246;
 $room: 0.27174 0.12038 0.82125;
-$room-2: 0.27174 0.1084 0.82125;
 $tv: 0 0 1;
-$screen: 0.20938 0.01738 0.56211;
-$screen-crop: 0.2163 0.01738 0.54827; // the 16:9 part of the screen
 
 // How long everything takes, in svh of scrolling.
 $beats: (
-  "pencils": 45,
-  "to speaker": 60,
-  "speaker": 25,
-  "to room": 60,
-  "room": 10,
-  "to room-2": 20,
-  "room-2": 10,
-  "to tv": 45,
-  "tv": 50,
-  "to screen": 55,
-  "screen": 60,
-  "out": 35,
+  "pencils": 40,
+  "to speaker": 50,
+  "speaker": 15,
+  "to room": 50,
+  "room": 5,
+  "to tv": 40,
+  "tv": 45,
 );
 
 @function total() {
@@ -69,27 +61,21 @@ $wide: (
   "speaker": ($speaker, 1.12 0.05 1, 1.08 0.3 0.95 0 0.945),
   // Never further right or down than the last render, which has to fill the screen next.
   "room": ($room, 1.16 0.15 0.68 0 0.8, 1.14 0.08 0.65 0 0.8),
-  "room-2": ($room, 1.14 0.08 0.65 0 0.8, 1.12 0 0.6 0 0.8),
   "tv": ($tv, 1 0.5 0.35, 1.03 0.5 0.3),
-  "screen": ($screen-crop, 1 1 0, 1.04 1 0),
 );
-// On a phone the camera has to turn its head: from the pencils to the speaker, from one side of the screen to the other.
+// On a phone the camera has to turn its head: from the pencils to the speaker.
 $tall: (
   "pencils": ($pencils, 0.7 0.06 0 11, 0.68 0.06 0 11),
   "speaker": ($speaker, 0.66 0 0.32, 0.62 1 0.32),
   "room": ($room, 0.39 0.43 0.36, 0.385 0.43 0.36),
-  "room-2": ($room, 0.385 0.43 0.36, 0.38 0.43 0.36),
   "tv": ($tv, 0.29 0.5 0.36, 0.3 0.5 0.36),
-  "screen": ($screen-crop, 0.42 0.42 0.36, 0.46 1 0.34),
 );
 // Half a desktop screen, or anything else close to a square. Also with the text under the picture.
 $square: (
   "pencils": ($pencils, 0.74 0.06 0 11, 0.72 0.06 0 11),
   "speaker": ($speaker, 0.74 0 0.32, 0.7 1 0.32),
   "room": ($room, 0.74 0.38 0.36, 0.73 0.38 0.36),
-  "room-2": ($room, 0.73 0.38 0.36, 0.72 0.38 0.36),
   "tv": ($tv, 0.54 0.5 0.36, 0.56 0.5 0.36),
-  "screen": ($screen-crop, 0.5 0.5 0.28, 0.54 0.5 0.26),
 );
 
 // Top left corner of a picture at zoom $k.
@@ -186,7 +172,7 @@ $square: (
 
   figure {
     max-width: 80rem;
-    margin: 0 auto 4rem;
+    margin: 0 0 4rem;
   }
 
   figcaption {
@@ -199,45 +185,6 @@ $square: (
     text-wrap: balance;
   }
 
-  // The video starts by itself, so it needs a switch. Stopping it moves its frames out of the box,
-  // and then you see the background: the same picture, standing still.
-  video {
-    width: 100%;
-    background: url("../img/modelling.avif") 0 0 / 100% 100%;
-  }
-
-  &:has(:checked) video {
-    object-position: 0 200vh;
-  }
-
-  .stop {
-    display: flex;
-    gap: 0.5rem;
-    width: fit-content;
-    margin-top: 0.5rem;
-    padding: 0.25rem 0;
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0;
-    cursor: pointer;
-  }
-
-  input {
-    accent-color: $paper;
-    cursor: inherit;
-  }
-
-  // Without the video its caption belongs to the picture above.
-  @media (prefers-reduced-motion: reduce) {
-    video,
-    .stop {
-      display: none;
-    }
-
-    .modelling {
-      margin-top: -4rem;
-    }
-  }
 }
 
 // Where the tip of the first pencil is on the screen, and how much bigger it is than the one that draws.
@@ -252,7 +199,7 @@ $square: (
 
 main {
   --w: min(100vw - 2 * var(--gutter), 80rem);
-  --tip-x: calc(50vw - 0.36875 * var(--w));
+  --tip-x: calc(var(--gutter) + 0.13125 * var(--w));
   --tip-y: calc(20svh + 0.03229 * var(--w));
 }
 
@@ -277,7 +224,6 @@ main {
   .journey {
     height: calc(#{total() * 1svh} + 100svh);
     padding: 0;
-    scroll-margin-top: -40svh; // the link in the nav goes to the first caption, fully written
     view-timeline: --journey;
 
     .stage {
@@ -294,7 +240,6 @@ main {
 
     // Everything the camera sees.
     img,
-    video,
     .stage::before {
       display: block;
       position: absolute;
@@ -341,21 +286,11 @@ main {
     }
 
     .room img {
-      --left: 0%;
+      --left: var(--soft);
       z-index: 4;
       @include place($room);
       @include on-camera(
         (enter, moment("to room"), moment("to room", 0.25)),
-        (leave, moment("to room-2", 0.1), moment("to room-2", 0.9))
-      );
-    }
-
-    .room-2 img {
-      --left: var(--soft);
-      z-index: 3;
-      @include place($room-2);
-      @include on-camera(
-        (enter, moment("to room-2"), moment("to room-2", 0.1)),
         (soften, moment("to tv"), moment("to tv", 0.08)),
         (leave, moment("to tv", 0.08), moment("to tv", 0.55))
       );
@@ -370,14 +305,6 @@ main {
       @include on-camera((enter, moment("to tv"), moment("to tv", 0.08)));
     }
 
-    video {
-      z-index: 2;
-      height: calc(0.5486 * var(--w));
-      object-fit: fill;
-      @include place($screen);
-      @include on-camera((enter, moment("to tv"), moment("to tv", 0.08)));
-    }
-
     @include tall("4/3") {
       .pencils img {
         --bottom: 14%;
@@ -385,7 +312,6 @@ main {
 
       .speaker img,
       .room img,
-      .room-2 img,
       .tv img {
         --left: 3%;
         --right: 3%;
@@ -408,7 +334,7 @@ main {
       );
     }
 
-    // The ground colour over the pictures. It fades away on arrival, at the end the pencil shades it back in.
+    // The ground colour over the pictures, until the pencil has arrived.
     .stage::after {
       content: "";
       position: absolute;
@@ -416,17 +342,7 @@ main {
       inset: 0;
       background: $ground;
       pointer-events: none;
-      @include shaded;
-      animation: vanish linear both, shade-over linear forwards;
-      animation-timeline: --journey;
-      animation-range: entry 86% contain 2.5%, moment("out") contain 100%;
-    }
-
-    .modelling::after {
-      z-index: 7;
-      pointer-events: none;
-      @include outlined;
-      @include scrub(shade, --journey, moment("out") contain 100%);
+      @include scrub(vanish, --journey, entry 86% contain 3%);
     }
 
     figcaption {
@@ -437,33 +353,22 @@ main {
       margin: -1.5rem;
       text-shadow: 0 0 1.25rem rgb(34 34 34 / 0.9), 0 0 0.25rem rgb(34 34 34 / 0.6);
       pointer-events: none;
-      // An opaque window with soft sides, 5 times as wide as the text. Sliding it writes the text and wipes it.
-      mask: linear-gradient(90deg, #0000 30%, #000 40% 60%, #0000 70%) 50% 0 / 500% 100% no-repeat;
-      animation: caption linear both;
-      animation-timeline: --journey;
     }
   }
 
-  // It comes while the camera arrives and goes when it leaves.
-  $captions: (
-    "pencils": moment("pencils") moment("to speaker", 0.28),
-    "speaker": moment("to speaker", 0.7) moment("to room", 0.6),
-    "tv": moment("to tv", 0.7) moment("to screen", 0.28),
-    "modelling": moment("to screen", 0.7) moment("out", 0.28),
-  );
-
-  @each $name, $range in $captions {
-    .journey .#{$name} figcaption {
-      animation-range: $range;
+  // A caption comes while the camera arrives and goes when it leaves.
+  .journey {
+    .pencils figcaption {
+      @include written(--journey, moment("pencils") moment("to speaker", 0.28));
     }
-  }
 
-  // Tab only stops at the switch while you can see it.
-  .stop {
-    pointer-events: auto;
-    animation: present linear both;
-    animation-timeline: --journey;
-    animation-range: map.get($captions, "modelling");
+    .speaker figcaption {
+      @include written(--journey, moment("to speaker", 0.7) moment("to room", 0.6));
+    }
+
+    .tv figcaption {
+      @include written(--journey, moment("to tv", 0.7) contain 100%, caption-stays);
+    }
   }
 
   // Each caption sits where its picture leaves room.
@@ -491,11 +396,6 @@ main {
       font-size: clamp(1.25rem, 2.2vw, 2.25rem);
     }
 
-    .journey .modelling figcaption {
-      top: auto;
-      bottom: 12svh;
-    }
-
   }
 
   @include tall("4/3") {
@@ -504,34 +404,6 @@ main {
       max-width: calc(26ch + 3rem);
       font-size: clamp(1.375rem, 5.6vw, 2.5rem);
     }
-  }
-
-  // The landing: the pencil that drew the line turns over and drops into the holder.
-  .thread-about .quill {
-    --out-by: calc(var(--line-x) - var(--tail-x));
-    --in-by: calc(var(--tip-x) - var(--line-x));
-    left: var(--tail-x);
-    animation: quill-out linear both, quill-in linear both;
-    animation-timeline: --bend-out, --bend-in;
-    animation-composition: replace, add;
-
-    img {
-      animation: appear 0s 3.6s both, quill-lands linear both, vanish linear forwards;
-      animation-timeline: auto, --journey, --journey;
-      animation-range: normal, entry 58% entry 88%, entry 90% entry 100%;
-    }
-  }
-
-  .thread-about {
-    timeline-scope: --bend-out, --bend-in;
-  }
-
-  .bend-out {
-    view-timeline: --bend-out 50%;
-  }
-
-  .bend-in {
-    view-timeline: --bend-in 50%;
   }
 }
 
@@ -566,64 +438,9 @@ main {
   }
 }
 
-@keyframes caption {
-  from {
-    mask-position: 87.5% 0;
-  }
-
-  38%,
-  76% {
-    mask-position: 50% 0;
-  }
-
-  to {
-    mask-position: 12.5% 0;
-  }
-}
-
-@keyframes present {
-  from,
-  to {
-    visibility: hidden;
-  }
-
-  1%,
-  99% {
-    visibility: visible;
-  }
-}
-
-@keyframes shade-over {
-  from {
-    --shade: 0;
-    opacity: 1;
-  }
-
-  to {
-    --shade: 1;
-    opacity: 1;
-  }
-}
-
 @keyframes quill-lands {
   to {
     rotate: 123deg;
     scale: tan(atan2(var(--tip-size), var(--quill)));
-  }
-}
-
-@keyframes quill-out {
-  @for $i from 0 through 12 {
-    #{math.percentage(math.div($i, 12))} {
-      translate: calc(#{bend(math.div($i, 12))} * var(--out-by));
-    }
-  }
-}
-
-@keyframes quill-in {
-  @for $i from 0 through 12 {
-    #{math.percentage(math.div($i, 12))} {
-      translate: calc(#{bend(math.div($i, 12))} * var(--in-by));
-    }
   }
 }

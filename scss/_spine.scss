@@ -16,48 +16,57 @@ body {
 }
 
 .spine {
+  --bend-out: 50svh;
+  --bend-in: 45svh;
   position: relative;
-  padding-bottom: 50svh;
+  padding-block: 34svh 30svh;
+
+  // On a still phone the car has left to the side, so there is nothing to come from.
+  @include tall {
+    --bend-out: 0px;
+    padding-top: 4rem;
+  }
 }
 
-// Down past the projects and over to the middle, where the car takes over.
+// From under the vehicle over to the left, down past the projects, and over to the pencil that turns 3D.
 .thread-work {
-  --bend: calc(50svh + var(--gap));
+  --overlap: 0px;
   position: absolute;
-  inset: 0 0 calc(-1 * var(--gap)) var(--spine);
+  inset: calc(-1 * var(--overlap)) 0 calc(-1 * var(--tip-y)) var(--spine);
 
-  .line {
-    inset: 0 auto var(--bend) 0;
-  }
-
-  .bend {
-    bottom: 0;
-    left: 0;
-  }
-}
-
-// From the middle back to the left, and on to the end of the page.
-.thread-site {
-  --bend: calc(var(--gap) + 45svh);
-  position: absolute;
-  inset: calc(-1 * var(--gap)) 0 -50svh var(--spine);
-
-  .line {
-    top: var(--bend);
-    left: 0;
-  }
-
-  .bend {
+  .bend-out {
     top: 0;
     left: 0;
+    width: calc(50vw - var(--spine));
+    height: var(--bend-out);
+  }
+
+  .line {
+    inset: var(--bend-out) auto var(--bend-in) 0;
+  }
+
+  .bend-in {
+    bottom: 0;
+    left: calc(var(--tip-x) - var(--spine));
+    width: calc(var(--spine) - var(--tip-x));
+    height: var(--bend-in);
+
+    // The pencil stands to the right of the line here.
+    @include tall {
+      left: 0;
+      width: calc(var(--tip-x) - var(--spine));
+      scale: -1 1;
+    }
   }
 }
 
-.thread-work,
+// Past the old site and on to the end of the page.
 .thread-site {
-  .bend {
-    width: calc(50vw - var(--spine));
-    height: var(--bend);
+  position: absolute;
+  inset: 0 0 -50svh var(--spine);
+
+  .line {
+    left: 0;
   }
 
   .quill {
@@ -92,7 +101,7 @@ body {
 
 .site {
   position: relative;
-  padding-top: 55svh;
+  margin-top: 14svh;
 }
 
 .more {
@@ -123,52 +132,67 @@ body {
 }
 
 @include moves {
-  .thread-work,
-  .thread-site {
-    timeline-scope: --bend;
-
-    .bend {
-      view-timeline: --bend 50%;
-    }
-  }
-
-  .thread-work .quill {
-    --out-by: calc(50vw - var(--spine));
-    @include scrub(quill-out, --bend, cover);
-
-    img {
-      animation: put-down linear backwards, lift linear forwards;
-      animation-timeline: --work, --bend;
-      animation-range: cover 0% cover 2%, cover 92% cover 100%;
-    }
+  .spine {
+    --bend-out: 50svh;
+    padding-top: 34svh;
   }
 
   .thread-work {
-    timeline-scope: --bend;
+    --overlap: calc(0.09 * var(--film));
+    timeline-scope: --bend-out, --bend-in;
     view-timeline: --work 50%;
+
+    .bend-out {
+      view-timeline: --bend-out 50%;
+    }
+
+    .bend-in {
+      view-timeline: --bend-in 50%;
+    }
+
+    .quill {
+      --out-by: calc(var(--spine) - 50vw);
+      --in-by: calc(var(--tip-x) - var(--spine));
+      left: 50vw;
+      animation: quill-out linear both, quill-in linear both;
+      animation-timeline: --bend-out, --bend-in;
+      animation-composition: replace, add;
+
+      // It turns over and drops into the holder.
+      img {
+        animation: put-down linear backwards, quill-lands linear both, vanish linear forwards;
+        animation-timeline: --work, --journey, --journey;
+        animation-range: cover 0% cover 1.5%, entry 58% entry 88%, entry 90% entry 100%;
+      }
+    }
   }
 
-  .thread-site .quill {
-    --in-by: calc(var(--spine) - 50vw);
-    left: 50vw;
-    animation: quill-in linear both, vanish linear forwards;
-    animation-timeline: --bend, --end;
-    animation-range: cover, contain 0% contain 0.5%;
+  .thread-site {
+    view-timeline: --site 50%;
+
+    .quill {
+      @include scrub(vanish, --end, contain 0% contain 0.5%);
+
+      img {
+        @include scrub(put-down, --site, cover 0% cover 3%);
+      }
+    }
   }
 
-  // No room for the pencil on the right of the line, so it leans to the left, and stands up again to write.
+  // No room for the pencil on the right of the line, so it leans to the left, and stands up again when it has to.
   @include tall {
     .thread-work .quill {
-      animation: quill-out linear both, lean linear both;
-      animation-timeline: --bend;
-      animation-range: cover, cover 0% cover 60%;
-      animation-direction: normal, reverse;
+      animation: quill-out linear both, quill-in linear both, lean linear both, upright linear forwards;
+      animation-timeline: --bend-out, --bend-in, --bend-out, --bend-in;
+      animation-composition: replace, add, replace, replace;
+      animation-range: cover, cover, cover 40% cover 100%, cover 0% cover 60%;
     }
 
     .thread-site .quill {
-      animation: quill-in linear both, lean linear both, upright linear forwards, vanish linear forwards;
-      animation-timeline: --bend, --bend, --end, --end;
-      animation-range: cover, cover 40% cover 100%, entry 55% entry 98%, contain 0% contain 0.5%;
+      rotate: -73deg;
+      animation: upright linear forwards, vanish linear forwards;
+      animation-timeline: --end;
+      animation-range: entry 55% entry 98%, contain 0% contain 0.5%;
     }
   }
 

@@ -1,7 +1,20 @@
 @use "sass:math";
 @use "tokens" as *;
 
-// A skidpad run in metres. --d is how far the car has driven, everything else follows from it.
+// A race car drives a skidpad and draws the line. In the second circle there is a window into the simulation,
+// and after the laps it opens up over the whole screen, with what I did so far.
+
+// How long everything takes, in svh of scrolling.
+$driving: 105;
+$opening: 45;
+$reading: 150;
+$all: $driving + $opening + $reading;
+
+@function after($svh) {
+  @return contain math.percentage(math.div($svh, $all));
+}
+
+// The run in metres. --d is how far the car has driven, everything else follows from it.
 
 $start: 22; // metres from the start of the path to the crossing
 $laps: 2 * 2 * math.$pi * 9.125; // one on each side
@@ -23,29 +36,34 @@ $end: $start + $laps;
 @property --away {
   syntax: "<number>";
   inherits: false;
-  initial-value: 0; // -1 at the edge of the screen it comes from, 1 at the edge it leaves by
+  initial-value: 0; // -1 at the edge of the screen it comes from
 }
 
 main {
   --screen: max(100svh, 36rem); // height of the scene
   --metre: min(100vw / 42, var(--screen) / 25); // on the screen
   --reach: calc(0.5 * var(--screen)); // from the crossing to the edge the car comes from
-  --gap: 0px; // from the end of the pencil's line to the edge of the section
+  --side: calc(9.125 * var(--metre)); // from the crossing to the middle of a circle
+  // The simulation fills the screen, its vehicle always stands in the middle at the bottom.
+  --film: max(var(--screen), 56.25vw); // height of the video
+  --sink: min(0px, 0.45 * (var(--screen) - var(--film))); // in low windows a part of it goes below the edge
 
-  // The track lies on its side here, so the pencil stops at the first circle and goes on after the second.
+  // The track lies on its side here.
   @include tall {
     --metre: min(100vw / 22.5, var(--screen) / 41);
     --reach: 50vw;
-    --gap: calc(0.5 * var(--screen) - 19.75 * var(--metre));
+  }
+
+  // More sky over the video, for the text.
+  @include tall("4/3") {
+    --film: max(0.6 * var(--screen), 56.25vw);
   }
 }
 
-.skidpad {
-  .stage {
-    position: relative;
-    height: var(--screen);
-    overflow: clip;
-  }
+.pad {
+  position: relative;
+  height: var(--screen);
+  overflow: clip;
 }
 
 .track {
@@ -135,12 +153,11 @@ main {
   }
 }
 
-// Text on the grass inside the circles.
+// Text on the grass inside the first circle.
 .infield {
-  --shift: calc(9.125 * var(--metre));
   position: absolute;
   top: 50%;
-  left: calc(50% - var(--shift));
+  left: calc(50% - var(--side));
   width: calc(10.6 * var(--metre));
   translate: -50% -50%;
   text-align: center;
@@ -148,24 +165,94 @@ main {
   font-size: clamp(0.8125rem, 0.87 * var(--metre), clamp(0.9375rem, 0.68 * var(--metre), 1.75rem));
   line-height: 1.35;
 
-  & + & {
-    left: calc(50% + var(--shift));
-  }
-
   h2 {
     margin-bottom: 0.5em;
     font-size: 1.7em;
   }
 
   @include tall {
-    top: calc(50% - var(--shift));
+    top: calc(50% - var(--side));
     left: 50%;
     width: calc(11.6 * var(--metre));
+  }
+}
 
-    & + & {
-      top: calc(50% + var(--shift));
-      left: 50%;
+// The window. As big as the screen, but you only see a circle of it, made small and moved into the second circle.
+.window {
+  --hole: calc(0.43 * var(--film) + 0.5 * var(--sink)); // radius of what you see, in the size of the video
+  --hole-y: calc(var(--screen) - var(--hole));
+  position: absolute;
+  inset: 0;
+  background: $paper;
+  clip-path: circle(var(--hole) at 50% var(--hole-y));
+  transform-origin: 50% var(--hole-y);
+  translate: var(--side) calc(0.5 * var(--screen) - var(--hole-y));
+  scale: tan(atan2(7.1 * var(--metre), var(--hole)));
+
+  @include tall {
+    translate: 0 calc(0.5 * var(--screen) - var(--hole-y) + var(--side));
+  }
+
+  img,
+  video {
+    position: absolute;
+    bottom: var(--sink);
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: var(--film);
+    translate: -50%;
+  }
+
+  @include tall("4/3") {
+    img,
+    video {
+      mask: linear-gradient(#0000, #000 10%);
     }
+  }
+}
+
+// What I did. In the still page it stands under the track, next to the line.
+.notes {
+  position: relative;
+  padding: 2rem var(--gutter) 1rem calc(50vw + 2rem);
+
+  ol {
+    padding: 0;
+    max-width: 34rem;
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 0.75rem;
+  }
+
+  @include wide {
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto -4rem calc(50vw - 0.5 * var(--line)); // past the credit, to where the next line starts
+      width: var(--line);
+      background: $pencil;
+    }
+  }
+
+  @include tall {
+    padding-left: var(--gutter);
+  }
+}
+
+.credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  align-items: center;
+  padding: 0 var(--gutter) 2rem calc(50vw + 2rem);
+  color: $muted;
+  font-size: clamp(0.8125rem, 3.6vw, 0.9375rem);
+
+  @include tall {
+    padding-left: var(--gutter);
   }
 }
 
@@ -175,38 +262,137 @@ main {
   }
 
   .skidpad {
-    height: 280svh;
+    height: #{$all + 100}svh;
     view-timeline: --fs 50%, --run;
 
     .stage {
       position: sticky;
       top: 0;
+      height: 100svh;
+      overflow: clip;
     }
   }
 
-  // The car takes the line over from the pencil in the middle of the screen, drives the run while the
-  // section is pinned, and hands it back in the middle again.
+  // The car takes the line over from the pencil in the middle of the screen.
   .car {
-    animation: appear linear backwards, vanish linear forwards;
-    animation-timeline: --fs;
-    animation-range: cover 0% cover 0.6%, cover 99.4% cover 100%;
-  }
-
-  .thread-site .quill img {
-    @include scrub(put-down, --fs, cover 98.8% cover 100%);
+    @include scrub(appear, --fs, cover 0% cover 0.5%);
   }
 
   // Keyframes hold plain numbers only: Firefox jumps between two formulas instead of blending them.
   .track {
     --d: calc(var(--laps) + var(--away) * tan(atan2(var(--reach), var(--metre))));
-    animation: drive-in linear backwards, drive-laps linear both, drive-out linear forwards;
+    animation: drive-in linear backwards, drive-laps linear both;
     animation-timeline: --run;
-    animation-range: entry 50% entry 100%, contain, exit 0% exit 50%;
+    animation-range: entry 50% entry 100%, after(0) after($driving);
   }
 
-  .infield + .infield {
-    mask: linear-gradient(90deg, #000 40%, #0000 60%) 100% 0 / 250% 100% no-repeat;
-    @include scrub(infield, --run, contain 44% contain 56%);
+  .window {
+    animation: window-comes linear backwards, window-opens cubic-bezier(0.4, 0, 0.6, 1) forwards;
+    animation-timeline: --run;
+    animation-range: entry 55% entry 100%, after($driving - 5) after($driving + $opening);
+  }
+
+  // Written into the sky of the simulation.
+  .notes {
+    position: absolute;
+    top: max(12svh, 4.75rem);
+    left: var(--gutter);
+    width: calc(50vw - var(--gutter) - 0.15 * var(--film) - 1rem);
+    padding: 0;
+    color: $ground;
+    background: $paper;
+    box-shadow: 0 0 1rem 0.5rem $paper; // if the sky is too small for it
+    font-size: clamp(1.0625rem, min(2.4vw, 4svh), 2.75rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    @include scrub(notes, --run, after($driving + $opening - 12) after($driving + $opening - 4));
+
+    &::before {
+      content: none;
+    }
+
+    ol {
+      display: grid;
+      max-width: 19em;
+    }
+
+    li {
+      grid-area: 1 / 1;
+      margin: 0;
+
+      @for $i from 1 through 3 {
+        $from: $driving + $opening - 12 + ($i - 1) * math.div($reading, 3);
+
+        &:nth-child(#{$i}) {
+          @include written(--run, after($from) after(min($from + math.div($reading, 3) + 5, $all)), if(sass($i == 3): caption-stays; else: caption));
+        }
+      }
+    }
+
+    .more {
+      color: inherit;
+      font-size: 1.125rem;
+      letter-spacing: 0;
+    }
+
+    @include tall("4/3") {
+      width: auto;
+      right: var(--gutter);
+      font-size: clamp(1.375rem, 5.2vw, 2.5rem);
+    }
+  }
+
+  .credit {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 0.5rem 1rem 0.5rem var(--gutter);
+    background: $ground;
+    @include scrub(notes, --run, after($driving + $opening - 12) after($driving + $opening));
+  }
+
+  // Coming here with the keyboard opens the window.
+  .skidpad .stage:has(:is(.notes, .credit) :focus-visible) {
+    .window {
+      translate: none;
+      scale: 1;
+      clip-path: none;
+      animation: none;
+    }
+
+    .notes,
+    .credit {
+      animation: none;
+    }
+  }
+}
+
+@keyframes window-comes {
+  from {
+    clip-path: circle(0 at 50% var(--hole-y));
+  }
+}
+
+// First it comes closer, then it opens. Both at once would show the bottom edge of the video.
+@keyframes window-opens {
+  50% {
+    translate: 0 0;
+    scale: 1;
+    clip-path: circle(var(--hole) at 50% var(--hole-y));
+  }
+
+  to {
+    translate: 0 0;
+    scale: 1;
+    clip-path: circle(hypot(50vw, var(--hole-y)) at 50% var(--hole-y));
+  }
+}
+
+@keyframes notes {
+  from {
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
@@ -219,17 +405,5 @@ main {
 @keyframes drive-laps {
   to {
     --laps: #{$end};
-  }
-}
-
-@keyframes drive-out {
-  to {
-    --away: 1;
-  }
-}
-
-@keyframes infield {
-  to {
-    mask-position: 0 0;
   }
 }

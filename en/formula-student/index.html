@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formula Student – Dino</title>
+  <meta name="description" content="A MATLAB simulation of an electric vehicle, where the TVZ Racing Team tries out the program that controls its motors.">
+  <link rel="alternate" hreflang="hr" href="https://firetruckongit.github.io/formula-student/">
+  <link rel="alternate" hreflang="en" href="https://firetruckongit.github.io/en/formula-student/">
+  <link rel="alternate" hreflang="x-default" href="https://firetruckongit.github.io/en/formula-student/">
+  <meta name="theme-color" content="#222222">
+  <meta property="og:title" content="Formula Student – Dino">
+  <meta property="og:description" content="A MATLAB simulation of an electric vehicle, where the TVZ Racing Team tries out the program that controls its motors.">
+  <meta property="og:url" content="https://firetruckongit.github.io/en/formula-student/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://firetruckongit.github.io/img/share-en.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/hubot-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+
+<!-- The menu. A new project goes into the list below, on every page. -->
+<nav class="nav" aria-label="Main menu">
+  <a class="home" href="../../en/">Dino</a>
+  <button type="button" popovertarget="projects">Projects</button>
+  <span class="lang"><a href="../../formula-student/" lang="hr" hreflang="hr" title="Hrvatski">HR</a> <a href="../../en/formula-student/" lang="en" hreflang="en" title="English" aria-current="true">EN</a></span>
+</nav>
+<div class="menu" id="projects" popover>
+  <ul>
+    <li><a href="../../en/formula-student/" aria-current="page"><img style="--shot:shot-fs" src="../../img/menu-fs.avif" width="480" height="270" alt="" loading="lazy"><b>Formula Student</b> <span>Vehicle simulation, since 2026</span></a></li>
+    <li><a href="../../en/thesis/"><img style="--shot:shot-thesis" src="../../img/menu-thesis.avif" width="480" height="270" alt="" loading="lazy"><b>Thesis</b> <span>Smart charging station, 2025</span></a></li>
+    <li><a href="../../en/zvucne-novosti/"><img style="--shot:shot-zn" src="../../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Website of a Hi-Fi shop, 2026</span></a></li>
+    <li><a href="../../en/blender/"><img style="--shot:shot-blender" src="../../img/menu-blender.avif" width="480" height="270" alt="" loading="lazy"><b>Blender</b> <span>Renders, since 2017</span></a></li>
+    <li><a href="../../archive/2024/"><img style="--shot:shot-old" src="../../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>The old site</b> <span>2019 – 2025</span></a></li>
+  </ul>
+</div>
+
+<main>
+
+  <header class="title">
+    <h1>Formula Student
+      <svg class="hand" style="--em:9.35" viewBox="0 0 1000 40" aria-hidden="true">
+        <path pathLength="1" style="--a:0;--d:1" d="M4 23C160 5 330 33 520 17S850 9 992 21"/>
+        <image class="nib" href="../../img/pencil.avif" width="275" height="360" x="-24.668" y="-335.329" style="offset-path:path('M4 23C160 5 330 33 520 17S850 9 992 21')"/>
+      </svg>
+    </h1>
+    <p class="lead">I’m building a simulation where our team will drive the whole race car before it gets on the track. For now we drive a small test vehicle in it.</p>
+    <dl>
+      <div><dt>Team</dt><dd>TVZ Racing Team</dd></div>
+      <div><dt>Role</dt><dd>In charge of the vehicle simulation</dd></div>
+      <div><dt>When</dt><dd>since May 2026</dd></div>
+      <div><dt>Tools</dt><dd>MATLAB/Simulink, Simscape, C, Git</dd></div>
+    </dl>
+  </header>
+
+  <section class="part">
+    <ol class="road wide">
+      <li>
+        <h2>Now</h2>
+        <p>The test mule, a small vehicle made of hoverboard parts, can be driven live. The real C code controls it.</p>
+      </li>
+      <li>
+        <h2>In progress</h2>
+        <p>Parts of the race car: motor with inverter, wheel with gearbox, battery and precharge. Also a comparison of the test mule with the real vehicle, because its mass, friction and battery voltage are still estimates.</p>
+      </li>
+      <li>
+        <h2>The goal</h2>
+        <p>The whole race car in the simulation, with a 3D model and its own control program.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <figure class="wide">
+      <video style="--shot:shot-fs" width="1760" height="764" poster="../../img/mule.avif" controls muted playsinline preload="none" aria-label="Driving the test vehicle in the simulation"><source src="../../img/mule.mp4" type="video/mp4"></video>
+      <figcaption>Driving live. On the left is the interface a teammate made, on the right the vehicle in MATLAB. I connected the two, so the simulation can be driven with the keyboard.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Why</h2>
+      <p>The team is building an electric race car. Trying the program that controls the motors on the real thing first would be risky, so we drive it on a laptop.</p>
+      <p>We started with the test mule. It shows whether the whole chain works, from the pedal to the wheel, before it is the race car’s turn.</p>
+    </div>
+    <figure class="sheet">
+      <img src="../../img/mule-3d.avif" width="1920" height="1080" alt="The test vehicle in 3D: four wheels with motors, a board and a black battery on top." loading="lazy">
+      <figcaption>The test mule in the middle of a simulated drive. A teammate made the 3D parts.</figcaption>
+    </figure>
+  </section>
+
+  <section class="drive" aria-labelledby="drive-title">
+    <h2 id="drive-title">From the pedal to the wheel</h2>
+    <div class="row">
+      <div>
+        <h3>The driver asks</h3>
+        <p>For throttle, brake and turning, from the keyboard or a prepared script.</p>
+      </div>
+      <div class="plot">
+        <svg viewBox="0 0 550 800" preserveAspectRatio="none" role="img" aria-label="Brake 50 percent at the start, throttle 40 percent from 0.5 to 2.5 seconds, brake 60 percent from the fourth second."><g transform="matrix(1 0 0 -1 0 800)"><path d="M0 0H550"/><path class="data other" d="M0 500H20V0H400V600H550"/><path class="data" d="M50 0V400H250V0"/></g></svg>
+        <span style="--x:27;--y:54">throttle 40%</span><span style="--x:87;--y:79">brake 60%</span>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h3>The computer decides</h3>
+        <p>The same C code that runs on the chip of the real vehicle checks the safety rules and sends each motor its current, 100 times a second.</p>
+      </div>
+      <div class="plot">
+        <svg viewBox="0 0 550 500" preserveAspectRatio="none" role="img" aria-label="Each motor gets 2.4 amps to drive and then 3.6 amps to brake."><g transform="matrix(1 0 0 -1 0 500)"><path d="M0 0H550"/><path class="data other" d="M0 300H20V0H400V360H550"/><path class="data" d="M50 0V240H250V0"/></g></svg>
+        <span style="--x:27;--y:52">2.4 A</span><span style="--x:87;--y:76">3.6 A</span>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h3>The vehicle moves</h3>
+        <p>The motor model turns the current into force at the wheel, and the 3D model works out the contact with the ground, the motion and the speed.</p>
+      </div>
+      <div class="plot">
+        <svg viewBox="0 0 550 1500" preserveAspectRatio="none" role="img" aria-label="The speed rises to 12 kilometres per hour, stays there and falls to zero when braking."><g transform="matrix(1 0 0 -1 0 1500)"><path d="M0 0H550"/><path class="data" d="M0 0H50L250 1200H400L532 10Q536 0 550 0"/></g></svg>
+        <span style="--x:59;--y:84">12 km/h</span>
+        <span class="axis" style="--x:0">0&nbsp;s</span><span class="axis" style="--x:18.18">1</span><span class="axis" style="--x:36.36">2</span><span class="axis" style="--x:54.55">3</span><span class="axis" style="--x:72.73">4</span><span class="axis" style="--x:90.91">5</span>
+      </div>
+    </div>
+    <p class="note">One drive of the test mule in the simulation. There are no measurements from the real vehicle yet.</p>
+  </section>
+
+  <section class="part">
+    <figure class="sheet wide" style="--ratio:3.855">
+      <a href="../../img/mule-model.avif"><img src="../../img/mule-model.avif" width="3200" height="830" alt="The physical model of the vehicle in Simscape Multibody: parts of the chassis on the left, four wheels and four motors on the right." loading="lazy"></a>
+      <figcaption>The physical model of the vehicle. The parts of the chassis are on the left, four wheels and four motors on the right. Click for full size.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>What slowed the simulation down</h2>
+      <p>The simulation stuttered when braking and turning, so it couldn’t be driven live. For the turning we first suspected the tyres, the ground and the 3D graphics.</p>
+      <p>Measuring said otherwise. Of 404 interruptions, 379 came from a single block, the motor’s current controller. I changed its anti-windup, and turning is now calculated about five times faster.</p>
+      <p>The lesson: first measure where the problem is, then fix it.</p>
+    </div>
+    <figure>
+      <figcaption>How long 6 seconds of driving take to calculate, before and after</figcaption>
+      <div class="limit" data-limit="real time, 6 s" style="--max:7.7;--limit:6">
+      <table class="bars">
+        <tbody>
+          <tr><th scope="rowgroup">Braking at a standstill</th></tr>
+          <tr><th scope="row">before</th><td style="--v:7.7">7.7 s</td></tr>
+          <tr class="after"><th scope="row">after</th><td style="--v:1.3">1.3 s</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup">Turning</th></tr>
+          <tr><th scope="row">before</th><td style="--v:4.9">4.9 s</td></tr>
+          <tr class="after"><th scope="row">after</th><td style="--v:.9">0.9 s</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+    <figure class="sheet wide" style="--ratio:4.250">
+      <a href="../../img/current-control.avif"><img src="../../img/current-control.avif" width="3200" height="753" alt="The current controller: two PI controllers with a voltage limit, and a note about the fix." loading="lazy"></a>
+      <figcaption>That controller, with my note about the fix, in Croatian.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Who did what</h2>
+      <p>This is a team effort, so here is which part is mine.</p>
+    </div>
+    <div class="facing who">
+      <div>
+        <h3>Me</h3>
+        <ul>
+          <li>the basic model of the test vehicle, and the motor model with current control (FOC)</li>
+          <li>the simulation environment, and connecting the C code to the model</li>
+          <li>models of parts of the race car: motor with inverter, wheel with gearbox, battery and precharge</li>
+          <li>reviewing and merging the team’s work</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Teammates</h3>
+        <ul>
+          <li>the 3D parts of the test vehicle and the estimate of its masses</li>
+          <li>the C code of the control computer, the driving app and the first simulation with that code</li>
+        </ul>
+        <h3>Claude</h3>
+        <ul>
+          <li>helper code to my requests, speed measurements and some of the documentation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <a class="next" href="../../en/thesis/"><span>Next</span> <b>Thesis</b></a>
+
+</main>
+
+</body>
+</html>

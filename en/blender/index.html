@@ -29,10 +29,11 @@
 </nav>
 <div class="menu" id="projects" popover>
   <ul>
-    <li><a href="../../en/zvucne-novosti/"><img style="--shot:shot-zn" src="../../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Website of a Hi-Fi shop, 2026</span></a></li>
+    <li><a href="../../en/formula-student/"><img style="--shot:shot-fs" src="../../img/menu-fs.avif" width="480" height="270" alt="" loading="lazy"><b>Formula Student</b> <span>Vehicle simulation, since 2026</span></a></li>
     <li><a href="../../en/thesis/"><img style="--shot:shot-thesis" src="../../img/menu-thesis.avif" width="480" height="270" alt="" loading="lazy"><b>Thesis</b> <span>Smart charging station, 2025</span></a></li>
+    <li><a href="../../en/zvucne-novosti/"><img style="--shot:shot-zn" src="../../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Website of a Hi-Fi shop, 2026</span></a></li>
     <li><a href="../../en/blender/" aria-current="page"><img style="--shot:shot-blender" src="../../img/menu-blender.avif" width="480" height="270" alt="" loading="lazy"><b>Blender</b> <span>Renders, since 2017</span></a></li>
-    <li><a href="../../archive/2024/"><img style="--shot:shot-old" src="../../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>The old site</b> <span>2019 – 2024</span></a></li>
+    <li><a href="../../archive/2024/"><img style="--shot:shot-old" src="../../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>The old site</b> <span>2019 – 2025</span></a></li>
   </ul>
 </div>
 
@@ -45,65 +46,72 @@
         <image class="nib" href="../../img/pencil.avif" width="275" height="360" x="-24.668" y="-335.329" style="offset-path:path('M4 23C160 5 330 33 520 17S850 9 992 21')"/>
       </svg>
     </h1>
-    <p class="lead">I’ve been building 3D scenes since high school. This room is the first project of my own. It began with a pencil holder, and I kept adding until it was done.</p>
+    <p class="lead">I’ve been building 3D scenes since high school. This was the first: it began with a pencil holder, and I kept adding until it was a whole room.</p>
   </header>
 
-  <!-- The steps: click, or use the arrow keys. -->
+  <!-- The pictures change by themselves. A click on a step stops them there, “Play” starts them again. The arrow keys work too. -->
   <section class="steps" aria-label="How the room came together">
-    <div class="frames">
+    <div class="frames" style="--shot:shot-blender">
       <img src="../../img/pencils.avif" width="1920" height="1080" alt="A holder with two green pencils on a parquet floor." loading="lazy">
       <img src="../../img/speaker.avif" width="1920" height="1080" alt="The same holder, small, in front of a large black speaker." loading="lazy">
       <img src="../../img/room.avif" width="1920" height="1080" alt="A dark room with a white floor, the holder on the left and the speaker on the right." loading="lazy">
       <img src="../../img/room-2.avif" width="1920" height="1080" alt="The same room with a taller speaker." loading="lazy">
-      <img style="--shot:shot-blender" src="../../img/room-finished.avif" width="2560" height="1440" alt="The finished room: a large TV showing a city at night, a shelf and two speakers.">
+      <img src="../../img/room-finished.avif" width="2560" height="1440" alt="The finished room: a large TV showing a city at night, a shelf and two speakers." loading="lazy">
     </div>
     <fieldset>
       <legend class="sr">Step</legend>
+      <label><input type="radio" name="step" checked> Play</label>
       <label><input type="radio" name="step"> First render</label>
-      <label><input type="radio" name="step"> Speaker <time datetime="2019-04-13">13 Apr 2019</time></label>
-      <label><input type="radio" name="step"> Room <time datetime="2019-04-16">16 Apr 2019</time></label>
+      <label><input type="radio" name="step"> Speaker</label>
+      <label><input type="radio" name="step"> Room</label>
       <label><input type="radio" name="step"> Better speaker</label>
-      <label><input type="radio" name="step" checked> Finished</label>
+      <label><input type="radio" name="step"> Finished</label>
     </fieldset>
   </section>
 
   <section class="part">
     <div class="words">
       <h2>How the speaker is made</h2>
-      <p>A recording of the modelling from 2019. It is also what plays on the TV on the home page.</p>
+      <p>A recording of the modelling in Blender, from a plain circle to the finished speaker.</p>
     </div>
-    <video width="1600" height="878" poster="../../img/modelling.avif" controls muted playsinline preload="none" aria-label="Modelling the speaker in Blender"><source src="../../img/modelling.mp4" type="video/mp4"></video>
+    <div class="live">
+      <div class="film" style="aspect-ratio:1600/878">
+        <img src="../../img/modelling.avif" width="1600" height="878" alt="Blender: the cone of the speaker while it is being modelled." loading="lazy">
+        <video width="1600" height="878" autoplay muted loop playsinline aria-hidden="true"><source src="../../img/modelling.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)"></video>
+      </div>
+      <label class="stop"><input type="checkbox"> Stop the video</label>
+    </div>
   </section>
 
   <section class="renders" aria-labelledby="renders-title">
     <h2 id="renders-title">The other renders</h2>
     <figure class="sheet">
-      <a href="../../img/island.avif"><img src="../../img/island.avif" width="1920" height="1080" alt="A rocky island under a sky full of clouds." loading="lazy"></a>
-      <figcaption><b>procedural_island</b></figcaption>
-    </figure>
-    <figure class="sheet">
-      <a href="../../img/mountains.avif"><img src="../../img/mountains.avif" width="1920" height="1080" alt="Outlines of mountains in fog, with a bright sun behind them." loading="lazy"></a>
-      <figcaption><b>testing_volumetric_lighting</b> The mountains from the home page.</figcaption>
-    </figure>
-    <figure class="sheet">
       <a href="../../img/alien-world.avif"><img src="../../img/alien-world.avif" width="1920" height="1080" alt="Pointed rocks in blue fog, with a glowing sphere and a yellow wireframe ball." loading="lazy"></a>
-      <figcaption><b>alien_world_EEVEE</b></figcaption>
+      <figcaption><b>Alien world</b></figcaption>
     </figure>
     <figure class="sheet">
       <a href="../../img/chair.avif"><img src="../../img/chair.avif" width="1920" height="1080" alt="An angular dark armchair with blue light strips, in a room lit by tall lamps." loading="lazy"></a>
-      <figcaption><b>sci-fi(stolica)</b> Stolica is a chair.</figcaption>
+      <figcaption><b>Sci-fi chair</b></figcaption>
+    </figure>
+    <figure class="sheet">
+      <a href="../../img/island.avif"><img src="../../img/island.avif" width="1920" height="1080" alt="A rocky island under a sky full of clouds." loading="lazy"></a>
+      <figcaption><b>Island</b></figcaption>
+    </figure>
+    <figure class="sheet">
+      <a href="../../img/mountains.avif"><img src="../../img/mountains.avif" width="1920" height="1080" alt="Outlines of mountains in fog, with a bright sun behind them." loading="lazy"></a>
+      <figcaption><b>Mountains</b> The same ones are behind my name on the home page.</figcaption>
     </figure>
     <figure class="sheet">
       <a href="../../img/glass.avif"><img src="../../img/glass.avif" width="1920" height="1080" alt="Water poured into a glass with ice cubes, in black and white." loading="lazy"></a>
-      <figcaption><b>glassofwater</b> 18 June 2017, rendered in 1&nbsp;h 39&nbsp;min.</figcaption>
+      <figcaption><b>Glass of water</b> It took 1&nbsp;h 39&nbsp;min to render.</figcaption>
     </figure>
     <figure class="sheet">
       <a href="../../img/cloth.avif"><img src="../../img/cloth.avif" width="1920" height="1080" alt="A green cloth falling over a glass bowl." loading="lazy"></a>
-      <figcaption><b>3_sata_je_trebalo</b> “It took 3 hours.” 16 June 2017, 3&nbsp;h 24&nbsp;min to be exact.</figcaption>
+      <figcaption><b>Cloth</b> It took 3&nbsp;h 24&nbsp;min to render.</figcaption>
     </figure>
     <figure class="sheet">
       <a href="../../img/mug.avif"><img src="../../img/mug.avif" width="960" height="540" alt="A shiny grey mug on a blue table." loading="lazy"></a>
-      <figcaption><b>DDDDDDDDDDDDDDDDD<wbr>cup</b> 16 June 2017, rendered in 2&nbsp;min 13&nbsp;s. Yes, that is the real file name.</figcaption>
+      <figcaption><b>Mug</b></figcaption>
     </figure>
   </section>
 

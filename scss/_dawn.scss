@@ -17,11 +17,15 @@ $handwriting: 2.4s;
   --tail-x: calc(var(--gutter) + var(--end-x) * var(--unit));
   --tail-y: calc(var(--tag-top) + var(--end-y) * var(--unit) - 1px); // a hair higher, so the two lines overlap
   --line-x: 72vw;
+  --car-x: 50vw; // where the car takes over the line
   --bend-out: 34svh;
   --bend-in: 62svh;
 
+  // Here the car comes from the right, so the line leaves there.
   @include tall {
     --line-x: calc(100vw - 2.75rem);
+    --car-x: calc(100vw + 1rem);
+    --bend-in: 40svh;
   }
 }
 
@@ -132,7 +136,7 @@ $handwriting: 2.4s;
 .thread-about {
   position: absolute;
   z-index: 2;
-  inset: var(--tail-y) 0 calc(-1 * var(--tip-y));
+  inset: var(--tail-y) 0 0;
 
   .bend-out {
     top: 0;
@@ -147,9 +151,15 @@ $handwriting: 2.4s;
 
   .bend-in {
     bottom: 0;
-    left: var(--tip-x);
-    width: calc(var(--line-x) - var(--tip-x));
+    left: var(--car-x);
+    width: calc(var(--line-x) - var(--car-x));
     height: var(--bend-in);
+
+    @include tall {
+      left: var(--line-x);
+      width: calc(var(--car-x) - var(--line-x));
+      scale: -1 1;
+    }
   }
 }
 
@@ -189,6 +199,29 @@ $handwriting: 2.4s;
   }
 }
 
+@keyframes hurry {
+  to {
+    --t: 1;
+  }
+}
+
+@keyframes hand-over {
+  0%,
+  99.9% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes present {
+  to {
+    opacity: 1;
+  }
+}
+
 @include moves {
   .sun,
   .glow {
@@ -200,9 +233,45 @@ $handwriting: 2.4s;
     animation-range: normal, 0 90svh;
   }
 
-  // From here on the pencil follows the scroll (see .thread-about), so this one hands over.
+  // Once it is written, the pencil waits for you to scroll and follows (see .thread-about). If you don't wait
+  // for it, it hurries up and finishes while you scroll the first bit.
+  .tagline .hand {
+    animation: write $handwriting linear $delay both, hurry linear forwards;
+    animation-timeline: auto, scroll(root);
+    animation-range: normal, 1px 22svh;
+  }
+
   .tagline .nib {
-    animation: appear 0.4s $delay both, vanish 0s ($delay + $handwriting) forwards;
+    animation: appear 0.4s $delay both, vanish 0s ($delay + $handwriting) forwards, hand-over linear forwards;
+    animation-timeline: auto, auto, scroll(root);
+    animation-range: normal, normal, 1px 22svh;
+  }
+
+  .thread-about {
+    timeline-scope: --bend-out, --bend-in;
+
+    .bend-out {
+      view-timeline: --bend-out 50%;
+    }
+
+    .bend-in {
+      view-timeline: --bend-in 50%;
+    }
+
+    .quill {
+      --out-by: calc(var(--line-x) - var(--tail-x));
+      --in-by: calc(var(--car-x) - var(--line-x));
+      left: var(--tail-x);
+      animation: quill-out linear both, quill-in linear both;
+      animation-timeline: --bend-out, --bend-in;
+      animation-composition: replace, add;
+
+      img {
+        animation: appear 0s ($delay + $handwriting) both, present linear forwards, lift linear forwards;
+        animation-timeline: auto, scroll(root), --bend-in;
+        animation-range: normal, 21.9svh 22svh, cover 92% cover 100%;
+      }
+    }
   }
 
   // No sun, no light on the letters.

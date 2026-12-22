@@ -1,7 +1,7 @@
 @use "tokens" as *;
 
 // tan(atan2(a, b)) is how CSS divides two lengths. Safari only gets it right when it knows they are lengths.
-@each $name in (--quill, --unit, --tip-size, --reach, --metre) {
+@each $name in (--quill, --unit, --tip-size, --reach, --metre, --film, --hole) {
   @property #{$name} {
     syntax: "<length>";
     inherits: true;
@@ -173,5 +173,60 @@ h2 {
 
   to {
     background-size: 100% 2px;
+  }
+}
+
+.projects {
+  view-timeline: --projects 50%;
+}
+
+// A video that starts by itself needs a switch. Stopping it hides it, and the still picture under it shows.
+.live:has(.stop :checked) video {
+  visibility: hidden;
+}
+
+.stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+  cursor: pointer;
+
+  input {
+    accent-color: $paper;
+    cursor: inherit;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live video,
+  .stop {
+    display: none;
+  }
+}
+
+@keyframes caption {
+  from {
+    mask-position: 87.5% 0;
+  }
+
+  38%,
+  76% {
+    mask-position: 50% 0;
+  }
+
+  to {
+    mask-position: 12.5% 0;
+  }
+}
+
+@keyframes caption-stays {
+  from {
+    mask-position: 87.5% 0;
+  }
+
+  38%,
+  to {
+    mask-position: 50% 0;
   }
 }

@@ -278,9 +278,6 @@ $cables: (
 
       li {
         grid-area: 1 / 1;
-        mask: linear-gradient(90deg, #0000 30%, #000 40% 60%, #0000 70%) 50% 0 / 500% 100% no-repeat;
-        animation: caption linear both;
-        animation-timeline: --station;
       }
 
       $beats: 0, 8, 24, 34;
@@ -289,12 +286,8 @@ $cables: (
         li:nth-child(#{$i}) {
           $from: if(sass($i == 1): 2%; else: minute(list.nth($beats, $i)));
           $to: if(sass($i == 4): 100%; else: minute(list.nth($beats, $i + 1)) + 0.5%);
-          animation-range: contain $from contain $to;
+          @include written(--station, contain $from contain $to, if(sass($i == 4): caption-stays; else: caption));
         }
-      }
-
-      li:last-child {
-        animation-name: caption-stays;
       }
     }
 
@@ -357,16 +350,5 @@ $cables: (
     100% {
       clip-path: inset(100% -9px 0);
     }
-  }
-}
-
-@keyframes caption-stays {
-  from {
-    mask-position: 87.5% 0;
-  }
-
-  25%,
-  to {
-    mask-position: 50% 0;
   }
 }

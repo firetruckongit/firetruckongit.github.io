@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dino</title>
-  <meta name="description" content="Dino, student automatizacije na TVZ-&NoBreak;u u Zagrebu. Formula Student, web stranice, simulacije i Blender.">
+  <meta name="description" content="Dino, student automatizacije na TVZ-&NoBreak;u u Zagrebu. Simulacija vozila za Formula Student, pametna punionica i web stranice.">
   <link rel="alternate" hreflang="hr" href="https://firetruckongit.github.io/">
   <link rel="alternate" hreflang="en" href="https://firetruckongit.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://firetruckongit.github.io/en/">
   <meta name="theme-color" content="#222222">
   <meta property="og:title" content="Dino">
-  <meta property="og:description" content="Dino, student automatizacije na TVZ-&NoBreak;u u Zagrebu. Formula Student, web stranice, simulacije i Blender.">
+  <meta property="og:description" content="Dino, student automatizacije na TVZ-&NoBreak;u u Zagrebu. Simulacija vozila za Formula Student, pametna punionica i web stranice.">
   <meta property="og:url" content="https://firetruckongit.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://firetruckongit.github.io/img/share.jpg">
@@ -31,10 +31,11 @@
 </nav>
 <div class="menu" id="projekti" popover>
   <ul>
-    <li><a href="zvucne-novosti/"><img style="--shot:shot-zn" src="img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Stranica za Hi-Fi trgovinu, 2026.</span></a></li>
+    <li><a href="formula-student/"><img style="--shot:shot-fs" src="img/menu-fs.avif" width="480" height="270" alt="" loading="lazy"><b>Formula Student</b> <span>Simulacija vozila, od 2026.</span></a></li>
     <li><a href="zavrsni-rad/"><img style="--shot:shot-thesis" src="img/menu-thesis.avif" width="480" height="270" alt="" loading="lazy"><b>Završni rad</b> <span>Pametna punionica, 2025.</span></a></li>
+    <li><a href="zvucne-novosti/"><img style="--shot:shot-zn" src="img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Stranica za Hi-Fi trgovinu, 2026.</span></a></li>
     <li><a href="blender/"><img style="--shot:shot-blender" src="img/menu-blender.avif" width="480" height="270" alt="" loading="lazy"><b>Blender</b> <span>Renderi, od 2017.</span></a></li>
-    <li><a href="archive/2024/"><img style="--shot:shot-old" src="img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>Stara stranica</b> <span>2019. – 2024.</span></a></li>
+    <li><a href="archive/2024/"><img style="--shot:shot-old" src="img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>Stara stranica</b> <span>2019. – 2025.</span></a></li>
   </ul>
 </div>
 
@@ -64,7 +65,7 @@
 
       <!-- Tekst o tebi. Slobodno mijenjaj. -->
       <section class="about" aria-label="O meni">
-        <p class="statement" id="o-meni"><span class="ink">Studiram industrijsku automatizaciju na TVZ-&NoBreak;u u Zagrebu. U Formula Student timu radim na računalu koje upravlja bolidom, a web stranice i 3D slažem još od srednje&nbsp;škole.</span></p>
+        <p class="statement" id="o-meni"><span class="ink">Studiram industrijsku automatizaciju na TVZ-&NoBreak;u u Zagrebu. U Formula Student timu slažem simulaciju u kojoj ćemo voziti bolid prije nego što izađe na&nbsp;stazu.</span></p>
         <p class="details">Preddiplomski studij završio sam 2025. s radom o punionici koja dijeli snagu između više električnih automobila. Usput sam bio demonstrator na dva kolegija, a danas održavam i stranicu Zvučnih novosti.</p>
       </section>
 
@@ -79,67 +80,56 @@
 
   <div class="projects">
 
-    <!-- Jedna kamera kroz pet rendera iste scene. Slike su skrivene dok ne dođu na red, pa su opisane u tekstu. -->
-    <section class="journey" id="blender" aria-labelledby="blender-title">
-      <h2 class="sr" id="blender-title">Blender</h2>
-      <div class="stage">
-        <figure class="pencils">
-          <img src="img/pencils.avif" width="1920" height="1080" alt="">
-          <figcaption>Moj prvi vlastiti projekt u Blenderu. <span class="sr">Zelena olovka u bijelom držaču na parketu.</span></figcaption>
-        </figure>
-        <figure class="speaker">
-          <img src="img/speaker.avif" width="1920" height="1080" alt="" loading="lazy">
-          <figcaption>Nastavio sam ga dograđivati <span class="sr">Isti držač, sad malen, ispred velikog crnog zvučnika na istom podu.</span></figcaption>
-        </figure>
-        <figure class="room">
-          <img src="img/room.avif" width="1920" height="1080" alt="Tamna soba s bijelim podom. Držač je lijevo, a zvučnik desno." loading="lazy">
-        </figure>
-        <figure class="room-2">
-          <img src="img/room-2.avif" width="1920" height="1080" alt="Ista soba s višim zvučnikom." loading="lazy">
-        </figure>
-        <figure class="tv">
-          <img src="img/tv.avif" width="2560" height="1440" alt="" loading="lazy">
-          <figcaption>dok nije postao cijela soba. <span class="sr">Gotova soba: velik televizor na zidu, zvučnik sa svake strane i držač na polici ispod televizora.</span></figcaption>
-        </figure>
-        <figure class="modelling">
-          <video width="1600" height="878" poster="img/modelling.avif" autoplay muted loop playsinline aria-label="Modeliranje zvučnika u Blenderu">
-            <source src="img/modelling.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
-          </video>
-          <figcaption>Zvučnik sam modelirao 2019. Danas održavam stranicu trgovine koja prodaje prave. <span class="sr">Snimka zaslona Blendera: membrana zvučnika dobiva oblik, a onda kamera obiđe gotov zvučnik.</span>
-            <label class="stop"><input type="checkbox"> Zaustavi video</label></figcaption>
-        </figure>
+    <!-- Skidpad u pravom mjerilu: jedna SVG jedinica je jedan metar. Mjere i čunjevi: FS Rules 2026, D 4.1. -->
+    <section class="skidpad" id="formula-student" aria-labelledby="fs-title">
+      <div class="stage live">
+        <div class="pad">
+          <svg class="track" viewBox="-21 -13 42 26" aria-hidden="true">
+            <path class="edge" d="M-1.5-24V-7.4A10.625 10.625 0 1 0-1.5 7.4V24M1.5-24V-7.4A10.625 10.625 0 1 1 1.5 7.4V24M-1.5 0h3"/>
+            <circle class="edge" cx="-9.125" r="7.625"/>
+            <circle class="edge" cx="9.125" r="7.625"/>
+        <path class="cones" pathLength="14" d="M-2.27 2.84A7.42 7.42 0 1 1 -2.27 -2.84"/>
+        <path class="cones" pathLength="12" d="M-1.602 7.79A10.83 10.83 0 1 1 -1.602 -7.79"/>
+        <path class="cones" pathLength="14" d="M2.27 2.84A7.42 7.42 0 1 0 2.27 -2.84"/>
+        <path class="cones" pathLength="12" d="M1.602 7.79A10.83 10.83 0 1 0 1.602 -7.79"/>
+        <path class="cones" d="M-1.738 .698h0M-1.738 -.698h0M1.738 .698h0M1.738 -.698h0M-1.85 -12.4h0M-1.85 12.4h0M1.85 -12.4h0M1.85 12.4h0"/>
+            <path class="trace" d="M0-22V0A9.125 9.125 0 1 1 -18.25 0A9.125 9.125 0 1 1 0 0A9.125 9.125 0 1 0 18.25 0A9.125 9.125 0 1 0 0 0V22"/>
+            <g class="car" style="offset-path:path('M0-2200V0A912.5 912.5 0 1 1 -1825 0A912.5 912.5 0 1 1 0 0A912.5 912.5 0 1 0 1825 0A912.5 912.5 0 1 0 0 0V2200')">
+          <path class="wing" d="M1.2-.69h.22q.07.69 0 1.38H1.2q.09-.69 0-1.38M-1.4-.46h.36v.92h-.36z"/>
+          <path class="arm" d="M.95-.14.8-.55.6-.18M.95.14.8.55.6.18M-.55-.24-.75-.5-.98-.12M-.55.24-.75.5-.98.12"/>
+          <path class="tyre left" d="M.556-.664 .97-.734 1.004-.536 .59-.466zM.556 .536 .97 .466 1.004 .664 .59 .734z"/>
+          <path class="tyre straight" d="M.57-.7h.42v.2H.57zM.57.5h.42v.2H.57z"/>
+          <path class="tyre right" d="M.59-.734 1.004-.664 .97-.466 .556-.536zM.59 .466 1.004 .536 .97 .734 .556 .664z"/>
+          <path class="tyre" d="M-1-.69h.46v.22H-1zM-1 .47h.46v.22H-1z"/>
+          <path class="body" d="M.22-.26C.18-.56.05-.62-.08-.62H-.4C-.5-.62-.5-.4-.56-.26V.26C-.5.4-.5.62-.4.62h.32C.05.62.18.56.22.26z"/>
+          <path class="body" d="M1.36 0c0-.08-.06-.1-.16-.115L.78-.17C.5-.21.35-.27.1-.285h-.45C-.6-.28-.78-.2-1.06-.1v.2c.28.1.46.18.71.185H.1C.35.27.5.21.78.17l.42-.055C1.3.1 1.36.08 1.36 0z"/>
+          <path class="cockpit" d="M.42 0C.42-.12.3-.19.1-.19h-.36c-.06 0-.1.05-.1.12v.14c0 .07.04.12.1.12H.1C.3.19.42.12.42 0z"/>
+          <circle class="body" cx="-.12" r=".125"/>
+            </g>
+          </svg>
+          <div class="infield">
+            <h2 id="fs-title">Formula Student</h2>
+            <p>TVZ Racing Team gradi električni trkaći bolid. Glavni sam za njegovu simulaciju.</p>
+          </div>
+          <!-- Prozor u simulaciju, u drugom krugu. Kasnije se otvori preko cijelog ekrana. -->
+          <div class="window">
+            <img src="img/live.avif" width="1600" height="900" alt="Malo električno vozilo vozi po kockastom podu simulacije. Iznad njega su tipke W, A, S i D, stisnuta je W.">
+            <video width="1600" height="900" autoplay muted loop playsinline aria-hidden="true">
+              <source src="img/live.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+            </video>
+          </div>
+        </div>
+        <div class="notes">
+          <ol class="beats">
+            <li>Zasad u njoj vozim test mule, naše malo ispitno vozilo. Tipkovnicom i uživo.</li>
+            <li>Složio sam model vozila i motora. Upravlja im isti C kod koji ide na pravo vozilo.</li>
+            <li>Kad je simulacija zapinjala, našao sam što je koči. Skretanje sad računa pet puta brže.</li>
+          </ol>
+          <p class="more"><a href="formula-student/">Pogledaj projekt</a></p>
+        </div>
+        <p class="credit">3D dijelovi: kolega iz tima
+          <label class="stop"><input type="checkbox"> Zaustavi video</label></p>
       </div>
-    </section>
-
-    <section class="folder" aria-labelledby="folder-title">
-      <div class="folder-head">
-        <h2 id="folder-title">Ostatak mape</h2>
-        <p><a href="blender/">Svi renderi i kako su nastali</a></p>
-      </div>
-      <figure class="sheet">
-        <img src="img/island.avif" width="1920" height="1080" alt="Kameniti otok pod nebom punim oblaka." loading="lazy">
-        <figcaption><b>procedural_island</b></figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="img/mug.avif" width="960" height="540" alt="Sjajna siva šalica na plavom stolu." loading="lazy">
-        <figcaption><b>DDDDDDDDDDDDDDDDD<wbr>cup</b> Da, datoteka se stvarno tako zove.</figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="img/glass.avif" width="1920" height="1080" alt="Voda se toči u čašu s ledom, crno-bijelo." loading="lazy">
-        <figcaption><b>glassofwater</b></figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="img/alien-world.avif" width="1920" height="1080" alt="Šiljaste stijene u plavoj magli, svijetleća kugla i žuta žičana lopta." loading="lazy">
-        <figcaption><b>alien_world_EEVEE</b></figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="img/chair.avif" width="1920" height="1080" alt="Uglata tamna stolica s plavim svjetlima u sobi s visokim lampama." loading="lazy">
-        <figcaption><b>sci-fi(stolica)</b></figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="img/cloth.avif" width="1920" height="1080" alt="Zelena tkanina pada preko staklene zdjele." loading="lazy">
-        <figcaption><b>3_sata_je_trebalo</b> Zapravo 3 sata i 24 minute.</figcaption>
-      </figure>
     </section>
 
     <div class="spine">
@@ -172,65 +162,60 @@
 
       <section class="piece" aria-labelledby="shop-title">
         <figure class="sheet screens">
-          <img src="img/zn-home.avif" width="1440" height="900" alt="Naslovnica stranice Zvučne novosti: tamna podloga, žuti naglasci i velik drveni zvučnik." loading="lazy">
-          <img src="img/zn-phone.avif" width="780" height="1688" alt="Ista stranica na mobitelu." loading="lazy">
+          <img src="img/zn-home.avif" width="1600" height="1000" alt="Naslovnica stranice Zvučne novosti: tamna podloga, žuti naglasci i velik drveni zvučnik." loading="lazy">
+          <img src="img/zn-phone.avif" width="585" height="1266" alt="Ista stranica na mobitelu." loading="lazy">
         </figure>
         <h2 id="shop-title">Zvučne novosti</h2>
         <div>
-          <p>Stranica trgovine Hi-Fi opremom. WordPress temu napisao sam sam i postavio je na server, a i dalje je održavam.</p>
+          <p>Stranica trgovine Hi-Fi opremom. WordPress temu napravio sam uz pomoć Claudea i postavio je na server, a i dalje je održavam.</p>
           <p class="more"><a href="zvucne-novosti/">Pogledaj stranicu</a></p>
         </div>
       </section>
 
       <div class="thread thread-work" aria-hidden="true">
+        <svg class="bend bend-out" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
         <div class="line"></div>
-        <svg class="bend" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0C0 55 100 45 100 100"/></svg>
+        <svg class="bend bend-in" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
         <div class="quill"><img src="img/pencil.avif" width="536" height="702" alt="" loading="lazy"></div>
       </div>
     </div>
 
-    <!-- Skidpad u pravom mjerilu: jedna SVG jedinica je jedan metar. Mjere i čunjevi: FS Rules 2026, D 4.1. -->
-    <section class="skidpad" id="formula-student" aria-labelledby="fs-title">
+    <!-- Jedna kamera kroz četiri rendera iste scene. Olovka koja je crtala stranicu ovdje postane 3D. Slike su skrivene dok ne dođu na red, pa su opisane u tekstu. -->
+    <section class="journey" id="blender" aria-labelledby="blender-title">
+      <h2 class="sr" id="blender-title">Blender</h2>
       <div class="stage">
-        <svg class="track" viewBox="-21 -13 42 26" aria-hidden="true">
-          <path class="edge" d="M-1.5-24V-7.4A10.625 10.625 0 1 0-1.5 7.4V24M1.5-24V-7.4A10.625 10.625 0 1 1 1.5 7.4V24M-1.5 0h3"/>
-          <circle class="edge" cx="-9.125" r="7.625"/>
-          <circle class="edge" cx="9.125" r="7.625"/>
-        <path class="cones" pathLength="14" d="M-2.27 2.84A7.42 7.42 0 1 1 -2.27 -2.84"/>
-        <path class="cones" pathLength="12" d="M-1.602 7.79A10.83 10.83 0 1 1 -1.602 -7.79"/>
-        <path class="cones" pathLength="14" d="M2.27 2.84A7.42 7.42 0 1 0 2.27 -2.84"/>
-        <path class="cones" pathLength="12" d="M1.602 7.79A10.83 10.83 0 1 0 1.602 -7.79"/>
-        <path class="cones" d="M-1.738 .698h0M-1.738 -.698h0M1.738 .698h0M1.738 -.698h0M-1.85 -12.4h0M-1.85 12.4h0M1.85 -12.4h0M1.85 12.4h0"/>
-          <path class="trace" d="M0-22V0A9.125 9.125 0 1 1 -18.25 0A9.125 9.125 0 1 1 0 0A9.125 9.125 0 1 0 18.25 0A9.125 9.125 0 1 0 0 0V22"/>
-          <g class="car" style="offset-path:path('M0-2200V0A912.5 912.5 0 1 1 -1825 0A912.5 912.5 0 1 1 0 0A912.5 912.5 0 1 0 1825 0A912.5 912.5 0 1 0 0 0V2200')">
-          <path class="wing" d="M1.2-.69h.22q.07.69 0 1.38H1.2q.09-.69 0-1.38M-1.4-.46h.36v.92h-.36z"/>
-          <path class="arm" d="M.95-.14.8-.55.6-.18M.95.14.8.55.6.18M-.55-.24-.75-.5-.98-.12M-.55.24-.75.5-.98.12"/>
-          <path class="tyre left" d="M.556-.664 .97-.734 1.004-.536 .59-.466zM.556 .536 .97 .466 1.004 .664 .59 .734z"/>
-          <path class="tyre straight" d="M.57-.7h.42v.2H.57zM.57.5h.42v.2H.57z"/>
-          <path class="tyre right" d="M.59-.734 1.004-.664 .97-.466 .556-.536zM.59 .466 1.004 .536 .97 .734 .556 .664z"/>
-          <path class="tyre" d="M-1-.69h.46v.22H-1zM-1 .47h.46v.22H-1z"/>
-          <path class="body" d="M.22-.26C.18-.56.05-.62-.08-.62H-.4C-.5-.62-.5-.4-.56-.26V.26C-.5.4-.5.62-.4.62h.32C.05.62.18.56.22.26z"/>
-          <path class="body" d="M1.36 0c0-.08-.06-.1-.16-.115L.78-.17C.5-.21.35-.27.1-.285h-.45C-.6-.28-.78-.2-1.06-.1v.2c.28.1.46.18.71.185H.1C.35.27.5.21.78.17l.42-.055C1.3.1 1.36.08 1.36 0z"/>
-          <path class="cockpit" d="M.42 0C.42-.12.3-.19.1-.19h-.36c-.06 0-.1.05-.1.12v.14c0 .07.04.12.1.12H.1C.3.19.42.12.42 0z"/>
-          <circle class="body" cx="-.12" r=".125"/>
-          </g>
-        </svg>
-        <!-- U krug stane oko 90 znakova. -->
-        <div class="infield">
-          <h2 id="fs-title">Sad radim na<br>Formuli Student</h2>
-          <p>U timu TVZ Racing Team radim na računalu koje upravlja bolidom.</p>
-        </div>
-        <div class="infield">
-          <p>Slažem simulaciju u kojoj ćemo voziti cijeli bolid. Zasad vozi malo ispitno vozilo.</p>
-        </div>
+        <figure class="pencils">
+          <img src="img/pencils.avif" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption>Zanimalo me i 3D. Ovo mi je prvi projekt u Blenderu. <span class="sr">Zelena olovka u bijelom držaču na parketu.</span></figcaption>
+        </figure>
+        <figure class="speaker">
+          <img src="img/speaker.avif" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption>Nastavio sam ga dograđivati <span class="sr">Isti držač, sad malen, ispred velikog crnog zvučnika na istom podu.</span></figcaption>
+        </figure>
+        <figure class="room">
+          <img src="img/room.avif" width="1920" height="1080" alt="Tamna soba s bijelim podom. Držač je lijevo, a zvučnik desno." loading="lazy">
+        </figure>
+        <figure class="tv">
+          <img src="img/room-finished.avif" width="2560" height="1440" alt="" loading="lazy">
+          <figcaption>dok nije postao cijela soba. <span class="sr">Gotova soba: velik televizor s noćnim gradom, zvučnik sa svake strane i držač na polici ispod televizora.</span></figcaption>
+        </figure>
       </div>
+    </section>
+
+    <section class="folder" aria-label="Ostali renderi">
+      <a class="strip" href="blender/" tabindex="-1" aria-hidden="true">
+        <span class="sheet"><img src="img/alien-world.avif" width="1920" height="1080" alt="" loading="lazy"></span>
+        <span class="sheet"><img src="img/chair.avif" width="1920" height="1080" alt="" loading="lazy"></span>
+        <span class="sheet"><img src="img/island.avif" width="1920" height="1080" alt="" loading="lazy"></span>
+        <span class="sheet"><img src="img/glass.avif" width="1920" height="1080" alt="" loading="lazy"></span>
+      </a>
+      <p class="more"><a href="blender/">Svi renderi</a></p>
     </section>
 
   </div>
 
   <section class="piece site" aria-labelledby="site-title">
     <div class="thread thread-site" aria-hidden="true">
-      <svg class="bend" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
       <div class="line"></div>
       <div class="quill"><img src="img/pencil.avif" width="536" height="702" alt="" loading="lazy"></div>
     </div>

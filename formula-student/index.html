@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formula Student – Dino</title>
+  <meta name="description" content="Simulacija električnog vozila u MATLAB-u na kojoj TVZ Racing Team isprobava program za upravljanje motorima.">
+  <link rel="alternate" hreflang="hr" href="https://firetruckongit.github.io/formula-student/">
+  <link rel="alternate" hreflang="en" href="https://firetruckongit.github.io/en/formula-student/">
+  <link rel="alternate" hreflang="x-default" href="https://firetruckongit.github.io/en/formula-student/">
+  <meta name="theme-color" content="#222222">
+  <meta property="og:title" content="Formula Student – Dino">
+  <meta property="og:description" content="Simulacija električnog vozila u MATLAB-u na kojoj TVZ Racing Team isprobava program za upravljanje motorima.">
+  <meta property="og:url" content="https://firetruckongit.github.io/formula-student/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://firetruckongit.github.io/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/hubot-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/hubot-sans-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/main.css">
+</head>
+<body>
+
+<!-- Izbornik. Novi projekt dodaj u popis ispod, na svakoj stranici. -->
+<nav class="nav" aria-label="Glavni izbornik">
+  <a class="home" href="../">Dino</a>
+  <button type="button" popovertarget="projekti">Projekti</button>
+  <span class="lang"><a href="../formula-student/" lang="hr" hreflang="hr" title="Hrvatski" aria-current="true">HR</a> <a href="../en/formula-student/" lang="en" hreflang="en" title="English">EN</a></span>
+</nav>
+<div class="menu" id="projekti" popover>
+  <ul>
+    <li><a href="../formula-student/" aria-current="page"><img style="--shot:shot-fs" src="../img/menu-fs.avif" width="480" height="270" alt="" loading="lazy"><b>Formula Student</b> <span>Simulacija vozila, od 2026.</span></a></li>
+    <li><a href="../zavrsni-rad/"><img style="--shot:shot-thesis" src="../img/menu-thesis.avif" width="480" height="270" alt="" loading="lazy"><b>Završni rad</b> <span>Pametna punionica, 2025.</span></a></li>
+    <li><a href="../zvucne-novosti/"><img style="--shot:shot-zn" src="../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Stranica za Hi-Fi trgovinu, 2026.</span></a></li>
+    <li><a href="../blender/"><img style="--shot:shot-blender" src="../img/menu-blender.avif" width="480" height="270" alt="" loading="lazy"><b>Blender</b> <span>Renderi, od 2017.</span></a></li>
+    <li><a href="../archive/2024/"><img style="--shot:shot-old" src="../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>Stara stranica</b> <span>2019. – 2025.</span></a></li>
+  </ul>
+</div>
+
+<main>
+
+  <header class="title">
+    <h1>Formula Student
+      <svg class="hand" style="--em:9.35" viewBox="0 0 1000 40" aria-hidden="true">
+        <path pathLength="1" style="--a:0;--d:1" d="M4 23C160 5 330 33 520 17S850 9 992 21"/>
+        <image class="nib" href="../img/pencil.avif" width="275" height="360" x="-24.668" y="-335.329" style="offset-path:path('M4 23C160 5 330 33 520 17S850 9 992 21')"/>
+      </svg>
+    </h1>
+    <p class="lead">Slažem simulaciju u kojoj će naš tim voziti cijeli bolid prije nego što izađe na stazu. Zasad u njoj vozimo malo ispitno vozilo.</p>
+    <dl>
+      <div><dt>Tim</dt><dd>TVZ Racing Team</dd></div>
+      <div><dt>Uloga</dt><dd>glavni za simulaciju vozila</dd></div>
+      <div><dt>Kada</dt><dd>od svibnja 2026.</dd></div>
+      <div><dt>Alati</dt><dd>MATLAB/Simulink, Simscape, C, Git</dd></div>
+    </dl>
+  </header>
+
+  <section class="part">
+    <ol class="road wide">
+      <li>
+        <h2>Sad</h2>
+        <p>Test mule, malo vozilo od dijelova hoverboarda, vozi se uživo. Upravlja njime pravi C kod.</p>
+      </li>
+      <li>
+        <h2>U izradi</h2>
+        <p>Dijelovi bolida: motor s inverterom, kotač s mjenjačem, baterija i prednabijanje. Uz to usporedba test mule s pravim vozilom, jer su masa, trenje i napon baterije zasad procjene.</p>
+      </li>
+      <li>
+        <h2>Cilj</h2>
+        <p>Cijeli bolid u simulaciji, s 3D modelom i svojim upravljačkim programom.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="part">
+    <figure class="wide">
+      <video style="--shot:shot-fs" width="1760" height="764" poster="../img/mule.avif" controls muted playsinline preload="none" aria-label="Vožnja ispitnog vozila u simulaciji"><source src="../img/mule.mp4" type="video/mp4"></video>
+      <figcaption>Vožnja uživo. Lijevo je sučelje koje je napravio kolega, a desno vozilo u MATLAB-u. Spojio sam ih, pa se simulacija vozi tipkovnicom.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Zašto</h2>
+      <p>Tim gradi električni trkaći bolid. Program koji upravlja motorima rizično je prvi put isprobati na pravom vozilu, zato ga prvo vozimo na laptopu.</p>
+      <p>Krenuli smo od test mule. Na njoj se vidi radi li cijeli lanac, od pedale do kotača, prije nego što dođe na red bolid.</p>
+    </div>
+    <figure class="sheet">
+      <img src="../img/mule-3d.avif" width="1920" height="1080" alt="Ispitno vozilo u 3D-u: četiri kotača s motorima, daska i na njoj crna baterija." loading="lazy">
+      <figcaption>Test mule usred simulirane vožnje. 3D dijelove izradio je kolega iz tima.</figcaption>
+    </figure>
+  </section>
+
+  <section class="drive" aria-labelledby="drive-title">
+    <h2 id="drive-title">Od pedale do kotača</h2>
+    <div class="row">
+      <div>
+        <h3>Vozač traži</h3>
+        <p>Gas, kočnicu i skretanje, tipkovnicom ili po scenariju.</p>
+      </div>
+      <div class="plot">
+        <svg viewBox="0 0 550 800" preserveAspectRatio="none" role="img" aria-label="Kočnica 50 posto na početku, gas 40 posto od 0,5 do 2,5 sekundi, kočnica 60 posto od četvrte sekunde."><g transform="matrix(1 0 0 -1 0 800)"><path d="M0 0H550"/><path class="data other" d="M0 500H20V0H400V600H550"/><path class="data" d="M50 0V400H250V0"/></g></svg>
+        <span style="--x:27;--y:54">gas 40&nbsp;%</span><span style="--x:87;--y:79">kočnica 60&nbsp;%</span>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h3>Računalo odlučuje</h3>
+        <p>Isti C kod koji radi na čipu pravog vozila provjeri sigurnosna pravila i svakom motoru pošalje struju, 100 puta u sekundi.</p>
+      </div>
+      <div class="plot">
+        <svg viewBox="0 0 550 500" preserveAspectRatio="none" role="img" aria-label="Svaki motor dobiva 2,4 ampera za pogon, a zatim 3,6 ampera za kočenje."><g transform="matrix(1 0 0 -1 0 500)"><path d="M0 0H550"/><path class="data other" d="M0 300H20V0H400V360H550"/><path class="data" d="M50 0V240H250V0"/></g></svg>
+        <span style="--x:27;--y:52">2,4 A</span><span style="--x:87;--y:76">3,6 A</span>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <h3>Vozilo se pomakne</h3>
+        <p>Model motora struju pretvara u silu na kotaču, a 3D model računa dodir s podom, gibanje i brzinu.</p>
+      </div>
+      <div class="plot">
+        <svg viewBox="0 0 550 1500" preserveAspectRatio="none" role="img" aria-label="Brzina naraste na 12 kilometara na sat, ostane tamo i pri kočenju padne na nulu."><g transform="matrix(1 0 0 -1 0 1500)"><path d="M0 0H550"/><path class="data" d="M0 0H50L250 1200H400L532 10Q536 0 550 0"/></g></svg>
+        <span style="--x:59;--y:84">12 km/h</span>
+        <span class="axis" style="--x:0">0&nbsp;s</span><span class="axis" style="--x:18.18">1</span><span class="axis" style="--x:36.36">2</span><span class="axis" style="--x:54.55">3</span><span class="axis" style="--x:72.73">4</span><span class="axis" style="--x:90.91">5</span>
+      </div>
+    </div>
+    <p class="note">Jedna vožnja test mule u simulaciji. Mjerenja na pravom vozilu još nema.</p>
+  </section>
+
+  <section class="part">
+    <figure class="sheet wide" style="--ratio:3.855">
+      <a href="../img/mule-model.avif"><img src="../img/mule-model.avif" width="3200" height="830" alt="Fizikalni model vozila u Simscape Multibodyju: dijelovi šasije lijevo, četiri kotača i četiri motora desno." loading="lazy"></a>
+      <figcaption>Fizikalni model vozila. Lijevo su dijelovi šasije, desno četiri kotača i četiri motora. Klikni za punu veličinu.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Tko koči simulaciju</h2>
+      <p>Pri kočenju i skretanju simulacija je zapinjala, pa se nije dala voziti uživo. Kod skretanja smo prvo sumnjali na gume, podlogu i 3D grafiku.</p>
+      <p>Mjerenje je pokazalo drugo. Od 404 prekida računanja 379 je došlo iz jednog bloka, regulatora struje motora. Promijenio sam mu anti-windup i skretanje se računa oko pet puta brže.</p>
+      <p>Pouka: prvo izmjeri gdje je problem, pa tek onda popravljaj.</p>
+    </div>
+    <figure>
+      <figcaption>Koliko se računa 6 sekundi vožnje, prije i poslije</figcaption>
+      <div class="limit" data-limit="stvarno vrijeme, 6 s" style="--max:7.7;--limit:6">
+      <table class="bars">
+        <tbody>
+          <tr><th scope="rowgroup">Kočenje u mirovanju</th></tr>
+          <tr><th scope="row">prije</th><td style="--v:7.7">7,7 s</td></tr>
+          <tr class="after"><th scope="row">poslije</th><td style="--v:1.3">1,3 s</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup">Skretanje</th></tr>
+          <tr><th scope="row">prije</th><td style="--v:4.9">4,9 s</td></tr>
+          <tr class="after"><th scope="row">poslije</th><td style="--v:.9">0,9 s</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </figure>
+    <figure class="sheet wide" style="--ratio:4.250">
+      <a href="../img/current-control.avif"><img src="../img/current-control.avif" width="3200" height="753" alt="Regulator struje: dva PI regulatora s granicom napona i bilješka o popravku." loading="lazy"></a>
+      <figcaption>Taj regulator, s mojom bilješkom o popravku.</figcaption>
+    </figure>
+  </section>
+
+  <section class="part">
+    <div class="words">
+      <h2>Tko je što napravio</h2>
+      <p>Ovo je timski posao, pa da bude jasno što je moje.</p>
+    </div>
+    <div class="facing who">
+      <div>
+        <h3>Ja</h3>
+        <ul>
+          <li>osnovni model ispitnog vozila i model motora s regulacijom struje (FOC)</li>
+          <li>simulacijsko okruženje i spajanje C koda s modelom</li>
+          <li>modeli dijelova bolida: motor s inverterom, kotač s mjenjačem, baterija i prednabijanje</li>
+          <li>pregled i spajanje rada kolega</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Kolege</h3>
+        <ul>
+          <li>3D dijelovi ispitnog vozila i procjena masa</li>
+          <li>C kod upravljačkog računala, aplikacija za vožnju i prva simulacija s tim kodom</li>
+        </ul>
+        <h3>Claude</h3>
+        <ul>
+          <li>pomoćni kod po mojim zahtjevima, mjerenja brzine i dio dokumentacije</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <a class="next" href="../zavrsni-rad/"><span>Sljedeće</span> <b>Završni rad</b></a>
+
+</main>
+
+</body>
+</html>

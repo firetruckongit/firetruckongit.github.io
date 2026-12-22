@@ -97,6 +97,23 @@
   }
 }
 
+// Along a bend, as far as the bend goes sideways.
+@keyframes quill-out {
+  @for $i from 0 through 12 {
+    #{math.percentage(math.div($i, 12))} {
+      translate: calc(#{bend(math.div($i, 12))} * var(--out-by));
+    }
+  }
+}
+
+@keyframes quill-in {
+  @for $i from 0 through 12 {
+    #{math.percentage(math.div($i, 12))} {
+      translate: calc(#{bend(math.div($i, 12))} * var(--in-by));
+    }
+  }
+}
+
 @keyframes draw-down {
   from {
     scale: 1 0;

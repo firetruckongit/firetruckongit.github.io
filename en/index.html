@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dino</title>
-  <meta name="description" content="Dino, an automation student at TVZ in Zagreb. Formula Student, websites, simulations and Blender.">
+  <meta name="description" content="Dino, an automation student at TVZ in Zagreb. Vehicle simulation for Formula Student, a smart charging station and websites.">
   <link rel="alternate" hreflang="hr" href="https://firetruckongit.github.io/">
   <link rel="alternate" hreflang="en" href="https://firetruckongit.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://firetruckongit.github.io/en/">
   <meta name="theme-color" content="#222222">
   <meta property="og:title" content="Dino">
-  <meta property="og:description" content="Dino, an automation student at TVZ in Zagreb. Formula Student, websites, simulations and Blender.">
+  <meta property="og:description" content="Dino, an automation student at TVZ in Zagreb. Vehicle simulation for Formula Student, a smart charging station and websites.">
   <meta property="og:url" content="https://firetruckongit.github.io/en/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://firetruckongit.github.io/img/share-en.jpg">
@@ -30,10 +30,11 @@
 </nav>
 <div class="menu" id="projects" popover>
   <ul>
-    <li><a href="../en/zvucne-novosti/"><img style="--shot:shot-zn" src="../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Website of a Hi-Fi shop, 2026</span></a></li>
+    <li><a href="../en/formula-student/"><img style="--shot:shot-fs" src="../img/menu-fs.avif" width="480" height="270" alt="" loading="lazy"><b>Formula Student</b> <span>Vehicle simulation, since 2026</span></a></li>
     <li><a href="../en/thesis/"><img style="--shot:shot-thesis" src="../img/menu-thesis.avif" width="480" height="270" alt="" loading="lazy"><b>Thesis</b> <span>Smart charging station, 2025</span></a></li>
+    <li><a href="../en/zvucne-novosti/"><img style="--shot:shot-zn" src="../img/menu-zn.avif" width="480" height="270" alt="" loading="lazy"><b>Zvučne novosti</b> <span>Website of a Hi-Fi shop, 2026</span></a></li>
     <li><a href="../en/blender/"><img style="--shot:shot-blender" src="../img/menu-blender.avif" width="480" height="270" alt="" loading="lazy"><b>Blender</b> <span>Renders, since 2017</span></a></li>
-    <li><a href="../archive/2024/"><img style="--shot:shot-old" src="../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>The old site</b> <span>2019 – 2024</span></a></li>
+    <li><a href="../archive/2024/"><img style="--shot:shot-old" src="../img/menu-old.avif" width="480" height="270" alt="" loading="lazy"><b>The old site</b> <span>2019 – 2025</span></a></li>
   </ul>
 </div>
 
@@ -63,7 +64,7 @@
 
       <!-- About me. -->
       <section class="about" aria-label="About me">
-        <p class="statement" id="about"><span class="ink">I study industrial automation at TVZ in Zagreb. On the Formula Student team I work on the computer that controls the race car, and I’ve been making websites and 3D scenes since high&nbsp;school.</span></p>
+        <p class="statement" id="about"><span class="ink">I study industrial automation at TVZ in Zagreb. On the Formula Student team I’m building the simulation where we’ll drive the race car before it gets on the&nbsp;track.</span></p>
         <p class="details">I finished my bachelor’s in 2025 with a thesis on a charging station that shares its power between several electric cars. Along the way I was a student assistant in the labs of two courses, and today I also look after the Zvučne novosti website.</p>
       </section>
 
@@ -78,67 +79,56 @@
 
   <div class="projects">
 
-    <!-- One camera pulls back through five renders of the same scene. Pictures are hidden until their moment, so they are described in the captions. -->
-    <section class="journey" id="blender" aria-labelledby="blender-title">
-      <h2 class="sr" id="blender-title">Blender</h2>
-      <div class="stage">
-        <figure class="pencils">
-          <img src="../img/pencils.avif" width="1920" height="1080" alt="">
-          <figcaption>The first Blender project I did on my own. <span class="sr">A green pencil in a white, slotted pencil holder on a parquet floor.</span></figcaption>
-        </figure>
-        <figure class="speaker">
-          <img src="../img/speaker.avif" width="1920" height="1080" alt="" loading="lazy">
-          <figcaption>I kept adding to it <span class="sr">The same pencil holder, now small, in front of a large black speaker on the same floor.</span></figcaption>
-        </figure>
-        <figure class="room">
-          <img src="../img/room.avif" width="1920" height="1080" alt="A dark room with a white floor. The pencil holder stands on the left, the speaker on the right." loading="lazy">
-        </figure>
-        <figure class="room-2">
-          <img src="../img/room-2.avif" width="1920" height="1080" alt="The same room with a taller speaker." loading="lazy">
-        </figure>
-        <figure class="tv">
-          <img src="../img/tv.avif" width="2560" height="1440" alt="" loading="lazy">
-          <figcaption>until it was a whole room. <span class="sr">The finished room: a large TV on the wall, a speaker on each side, and the pencil holder on a shelf under the TV.</span></figcaption>
-        </figure>
-        <figure class="modelling">
-          <video width="1600" height="878" poster="../img/modelling.avif" autoplay muted loop playsinline aria-label="Modelling the speaker in Blender">
-            <source src="../img/modelling.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
-          </video>
-          <figcaption>I modelled the speaker in 2019. Today I look after the website of a shop that sells real ones. <span class="sr">A screen recording of Blender: the cone of the speaker takes shape, then the view flies around the finished speaker.</span>
-            <label class="stop"><input type="checkbox"> Stop the video</label></figcaption>
-        </figure>
+    <!-- Skidpad to scale: one SVG unit is one metre. Sizes and cones: FS Rules 2026, D 4.1. -->
+    <section class="skidpad" id="formula-student" aria-labelledby="fs-title">
+      <div class="stage live">
+        <div class="pad">
+          <svg class="track" viewBox="-21 -13 42 26" aria-hidden="true">
+            <path class="edge" d="M-1.5-24V-7.4A10.625 10.625 0 1 0-1.5 7.4V24M1.5-24V-7.4A10.625 10.625 0 1 1 1.5 7.4V24M-1.5 0h3"/>
+            <circle class="edge" cx="-9.125" r="7.625"/>
+            <circle class="edge" cx="9.125" r="7.625"/>
+        <path class="cones" pathLength="14" d="M-2.27 2.84A7.42 7.42 0 1 1 -2.27 -2.84"/>
+        <path class="cones" pathLength="12" d="M-1.602 7.79A10.83 10.83 0 1 1 -1.602 -7.79"/>
+        <path class="cones" pathLength="14" d="M2.27 2.84A7.42 7.42 0 1 0 2.27 -2.84"/>
+        <path class="cones" pathLength="12" d="M1.602 7.79A10.83 10.83 0 1 0 1.602 -7.79"/>
+        <path class="cones" d="M-1.738 .698h0M-1.738 -.698h0M1.738 .698h0M1.738 -.698h0M-1.85 -12.4h0M-1.85 12.4h0M1.85 -12.4h0M1.85 12.4h0"/>
+            <path class="trace" d="M0-22V0A9.125 9.125 0 1 1 -18.25 0A9.125 9.125 0 1 1 0 0A9.125 9.125 0 1 0 18.25 0A9.125 9.125 0 1 0 0 0V22"/>
+            <g class="car" style="offset-path:path('M0-2200V0A912.5 912.5 0 1 1 -1825 0A912.5 912.5 0 1 1 0 0A912.5 912.5 0 1 0 1825 0A912.5 912.5 0 1 0 0 0V2200')">
+          <path class="wing" d="M1.2-.69h.22q.07.69 0 1.38H1.2q.09-.69 0-1.38M-1.4-.46h.36v.92h-.36z"/>
+          <path class="arm" d="M.95-.14.8-.55.6-.18M.95.14.8.55.6.18M-.55-.24-.75-.5-.98-.12M-.55.24-.75.5-.98.12"/>
+          <path class="tyre left" d="M.556-.664 .97-.734 1.004-.536 .59-.466zM.556 .536 .97 .466 1.004 .664 .59 .734z"/>
+          <path class="tyre straight" d="M.57-.7h.42v.2H.57zM.57.5h.42v.2H.57z"/>
+          <path class="tyre right" d="M.59-.734 1.004-.664 .97-.466 .556-.536zM.59 .466 1.004 .536 .97 .734 .556 .664z"/>
+          <path class="tyre" d="M-1-.69h.46v.22H-1zM-1 .47h.46v.22H-1z"/>
+          <path class="body" d="M.22-.26C.18-.56.05-.62-.08-.62H-.4C-.5-.62-.5-.4-.56-.26V.26C-.5.4-.5.62-.4.62h.32C.05.62.18.56.22.26z"/>
+          <path class="body" d="M1.36 0c0-.08-.06-.1-.16-.115L.78-.17C.5-.21.35-.27.1-.285h-.45C-.6-.28-.78-.2-1.06-.1v.2c.28.1.46.18.71.185H.1C.35.27.5.21.78.17l.42-.055C1.3.1 1.36.08 1.36 0z"/>
+          <path class="cockpit" d="M.42 0C.42-.12.3-.19.1-.19h-.36c-.06 0-.1.05-.1.12v.14c0 .07.04.12.1.12H.1C.3.19.42.12.42 0z"/>
+          <circle class="body" cx="-.12" r=".125"/>
+            </g>
+          </svg>
+          <div class="infield">
+            <h2 id="fs-title">Formula Student</h2>
+            <p>The TVZ Racing Team is building an electric race car. I’m in charge of its simulation.</p>
+          </div>
+          <!-- A window into the simulation, in the second circle. Later it opens up over the whole screen. -->
+          <div class="window">
+            <img src="../img/live.avif" width="1600" height="900" alt="A small electric vehicle driving over the checkered floor of the simulation. Above it are the keys W, A, S and D, with W pressed.">
+            <video width="1600" height="900" autoplay muted loop playsinline aria-hidden="true">
+              <source src="../img/live.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+            </video>
+          </div>
+        </div>
+        <div class="notes">
+          <ol class="beats">
+            <li>For now I drive our test mule in it, a small test vehicle. Live, with the keyboard.</li>
+            <li>I built the model of the vehicle and its motors. The same C code that goes on the real one controls them.</li>
+            <li>When the simulation stuttered, I found what was slowing it down. Turning is now calculated five times faster.</li>
+          </ol>
+          <p class="more"><a href="formula-student/">See the project</a></p>
+        </div>
+        <p class="credit">3D parts: a teammate
+          <label class="stop"><input type="checkbox"> Stop the video</label></p>
       </div>
-    </section>
-
-    <section class="folder" aria-labelledby="folder-title">
-      <div class="folder-head">
-        <h2 id="folder-title">The rest of the folder</h2>
-        <p><a href="blender/">All the renders and how they were made</a></p>
-      </div>
-      <figure class="sheet">
-        <img src="../img/island.avif" width="1920" height="1080" alt="A rocky island under a sky full of clouds." loading="lazy">
-        <figcaption><b>procedural_island</b></figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="../img/mug.avif" width="960" height="540" alt="A shiny grey mug on a blue table." loading="lazy">
-        <figcaption><b>DDDDDDDDDDDDDDDDD<wbr>cup</b> Yes, that is the real file name.</figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="../img/glass.avif" width="1920" height="1080" alt="Water poured into a glass with ice cubes, in black and white." loading="lazy">
-        <figcaption><b>glassofwater</b></figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="../img/alien-world.avif" width="1920" height="1080" alt="Pointed rocks in blue fog, with a glowing sphere and a yellow wireframe ball." loading="lazy">
-        <figcaption><b>alien_world_EEVEE</b></figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="../img/chair.avif" width="1920" height="1080" alt="An angular dark armchair with blue light strips, in a room lit by tall lamps." loading="lazy">
-        <figcaption><b>sci-fi(stolica)</b> Stolica is a chair.</figcaption>
-      </figure>
-      <figure class="sheet">
-        <img src="../img/cloth.avif" width="1920" height="1080" alt="A green cloth falling over a glass bowl." loading="lazy">
-        <figcaption><b>3_sata_je_trebalo</b> “It took 3 hours.” 3 hours and 24 minutes, to be exact.</figcaption>
-      </figure>
     </section>
 
     <div class="spine">
@@ -171,65 +161,60 @@
 
       <section class="piece" aria-labelledby="shop-title">
         <figure class="sheet screens">
-          <img src="../img/zn-home.avif" width="1440" height="900" alt="The Zvučne novosti home page: dark, with yellow accents and a large wooden speaker." loading="lazy">
-          <img src="../img/zn-phone.avif" width="780" height="1688" alt="The same page on a phone." loading="lazy">
+          <img src="../img/zn-home.avif" width="1600" height="1000" alt="The Zvučne novosti home page: dark, with yellow accents and a large wooden speaker." loading="lazy">
+          <img src="../img/zn-phone.avif" width="585" height="1266" alt="The same page on a phone." loading="lazy">
         </figure>
         <h2 id="shop-title">Zvučne novosti</h2>
         <div>
-          <p>The website of a Hi-Fi shop. I wrote the WordPress theme myself, put it on the server and still look after it.</p>
+          <p>The website of a Hi-Fi shop. I made the WordPress theme with the help of Claude, put it on the server and still look after it.</p>
           <p class="more"><a href="zvucne-novosti/">See the website</a></p>
         </div>
       </section>
 
       <div class="thread thread-work" aria-hidden="true">
+        <svg class="bend bend-out" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
         <div class="line"></div>
-        <svg class="bend" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0C0 55 100 45 100 100"/></svg>
+        <svg class="bend bend-in" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
         <div class="quill"><img src="../img/pencil.avif" width="536" height="702" alt="" loading="lazy"></div>
       </div>
     </div>
 
-    <!-- Skidpad to scale: one SVG unit is one metre. Sizes and cones: FS Rules 2026, D 4.1. -->
-    <section class="skidpad" id="formula-student" aria-labelledby="fs-title">
+    <!-- One camera pulls back through four renders of the same scene. The pencil that drew the page turns 3D here. Pictures are hidden until their moment, so they are described in the captions. -->
+    <section class="journey" id="blender" aria-labelledby="blender-title">
+      <h2 class="sr" id="blender-title">Blender</h2>
       <div class="stage">
-        <svg class="track" viewBox="-21 -13 42 26" aria-hidden="true">
-          <path class="edge" d="M-1.5-24V-7.4A10.625 10.625 0 1 0-1.5 7.4V24M1.5-24V-7.4A10.625 10.625 0 1 1 1.5 7.4V24M-1.5 0h3"/>
-          <circle class="edge" cx="-9.125" r="7.625"/>
-          <circle class="edge" cx="9.125" r="7.625"/>
-        <path class="cones" pathLength="14" d="M-2.27 2.84A7.42 7.42 0 1 1 -2.27 -2.84"/>
-        <path class="cones" pathLength="12" d="M-1.602 7.79A10.83 10.83 0 1 1 -1.602 -7.79"/>
-        <path class="cones" pathLength="14" d="M2.27 2.84A7.42 7.42 0 1 0 2.27 -2.84"/>
-        <path class="cones" pathLength="12" d="M1.602 7.79A10.83 10.83 0 1 0 1.602 -7.79"/>
-        <path class="cones" d="M-1.738 .698h0M-1.738 -.698h0M1.738 .698h0M1.738 -.698h0M-1.85 -12.4h0M-1.85 12.4h0M1.85 -12.4h0M1.85 12.4h0"/>
-          <path class="trace" d="M0-22V0A9.125 9.125 0 1 1 -18.25 0A9.125 9.125 0 1 1 0 0A9.125 9.125 0 1 0 18.25 0A9.125 9.125 0 1 0 0 0V22"/>
-          <g class="car" style="offset-path:path('M0-2200V0A912.5 912.5 0 1 1 -1825 0A912.5 912.5 0 1 1 0 0A912.5 912.5 0 1 0 1825 0A912.5 912.5 0 1 0 0 0V2200')">
-          <path class="wing" d="M1.2-.69h.22q.07.69 0 1.38H1.2q.09-.69 0-1.38M-1.4-.46h.36v.92h-.36z"/>
-          <path class="arm" d="M.95-.14.8-.55.6-.18M.95.14.8.55.6.18M-.55-.24-.75-.5-.98-.12M-.55.24-.75.5-.98.12"/>
-          <path class="tyre left" d="M.556-.664 .97-.734 1.004-.536 .59-.466zM.556 .536 .97 .466 1.004 .664 .59 .734z"/>
-          <path class="tyre straight" d="M.57-.7h.42v.2H.57zM.57.5h.42v.2H.57z"/>
-          <path class="tyre right" d="M.59-.734 1.004-.664 .97-.466 .556-.536zM.59 .466 1.004 .536 .97 .734 .556 .664z"/>
-          <path class="tyre" d="M-1-.69h.46v.22H-1zM-1 .47h.46v.22H-1z"/>
-          <path class="body" d="M.22-.26C.18-.56.05-.62-.08-.62H-.4C-.5-.62-.5-.4-.56-.26V.26C-.5.4-.5.62-.4.62h.32C.05.62.18.56.22.26z"/>
-          <path class="body" d="M1.36 0c0-.08-.06-.1-.16-.115L.78-.17C.5-.21.35-.27.1-.285h-.45C-.6-.28-.78-.2-1.06-.1v.2c.28.1.46.18.71.185H.1C.35.27.5.21.78.17l.42-.055C1.3.1 1.36.08 1.36 0z"/>
-          <path class="cockpit" d="M.42 0C.42-.12.3-.19.1-.19h-.36c-.06 0-.1.05-.1.12v.14c0 .07.04.12.1.12H.1C.3.19.42.12.42 0z"/>
-          <circle class="body" cx="-.12" r=".125"/>
-          </g>
-        </svg>
-        <!-- About 90 characters fit in a circle. -->
-        <div class="infield">
-          <h2 id="fs-title">Now it’s<br>Formula Student</h2>
-          <p>On the TVZ Racing Team I work on the computer that controls the car.</p>
-        </div>
-        <div class="infield">
-          <p>I’m building a simulation where we’ll drive the whole car. For now it drives a small test vehicle.</p>
-        </div>
+        <figure class="pencils">
+          <img src="../img/pencils.avif" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption>I was curious about 3D too. This is my first project in Blender. <span class="sr">A green pencil in a white, slotted pencil holder on a parquet floor.</span></figcaption>
+        </figure>
+        <figure class="speaker">
+          <img src="../img/speaker.avif" width="1920" height="1080" alt="" loading="lazy">
+          <figcaption>I kept adding to it <span class="sr">The same pencil holder, now small, in front of a large black speaker on the same floor.</span></figcaption>
+        </figure>
+        <figure class="room">
+          <img src="../img/room.avif" width="1920" height="1080" alt="A dark room with a white floor. The pencil holder stands on the left, the speaker on the right." loading="lazy">
+        </figure>
+        <figure class="tv">
+          <img src="../img/room-finished.avif" width="2560" height="1440" alt="" loading="lazy">
+          <figcaption>until it was a whole room. <span class="sr">The finished room: a large TV showing a city at night, a speaker on each side, and the pencil holder on a shelf under the TV.</span></figcaption>
+        </figure>
       </div>
+    </section>
+
+    <section class="folder" aria-label="The other renders">
+      <a class="strip" href="blender/" tabindex="-1" aria-hidden="true">
+        <span class="sheet"><img src="../img/alien-world.avif" width="1920" height="1080" alt="" loading="lazy"></span>
+        <span class="sheet"><img src="../img/chair.avif" width="1920" height="1080" alt="" loading="lazy"></span>
+        <span class="sheet"><img src="../img/island.avif" width="1920" height="1080" alt="" loading="lazy"></span>
+        <span class="sheet"><img src="../img/glass.avif" width="1920" height="1080" alt="" loading="lazy"></span>
+      </a>
+      <p class="more"><a href="blender/">All the renders</a></p>
     </section>
 
   </div>
 
   <section class="piece site" aria-labelledby="site-title">
     <div class="thread thread-site" aria-hidden="true">
-      <svg class="bend" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M100 0C100 55 0 45 0 100"/></svg>
       <div class="line"></div>
       <div class="quill"><img src="../img/pencil.avif" width="536" height="702" alt="" loading="lazy"></div>
     </div>

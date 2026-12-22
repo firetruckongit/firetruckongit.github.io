@@ -37,6 +37,15 @@ $pencil: #2fb347; // sampled from the first render. Only the pencil may be green
   animation-range: $range;
 }
 
+// Text that gets written, stays for a while and gets wiped. An opaque window with soft sides, 5 times as wide as
+// the text, slides over it.
+@mixin written($timeline, $range, $name: caption) {
+  mask: linear-gradient(90deg, #0000 30%, #000 40% 60%, #0000 70%) 50% 0 / 500% 100% no-repeat;
+  animation: $name linear both;
+  animation-timeline: $timeline;
+  animation-range: $range;
+}
+
 // Same x for the same scroll distance: how far along the bend M0 0C0 .55 1 .45 1 1 is at height $y.
 @function bend($y) {
   $lo: 0;
@@ -66,12 +75,12 @@ $strokes: 11px; // from one stroke to the next
   mask-composite: intersect;
 }
 
-// The green lines that go first.
+// The green lines that go first. They are gone when the picture is done.
 @mixin outlined {
   content: "";
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(122deg, $pencil 0 1.5px, #0000 2.5px #{$strokes});
   mask: linear-gradient(122deg, #000 calc(var(--shade) * 170% - 25%), #0000 calc(var(--shade) * 170%));
-  opacity: 0.55;
+  opacity: calc(0.55 * min(1, 5 * (1 - var(--shade))));
 }
